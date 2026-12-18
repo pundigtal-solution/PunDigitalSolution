@@ -1,0 +1,1850 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8ff">
+  <meta name="description" content="Pun Digital Solution วางระบบ พัฒนาเว็บไซต์ แอปพลิเคชัน AI และ Cloud เพื่อขับเคลื่อนธุรกิจด้วยนวัตกรรมดิจิทัล">
+  <title>Pun Digital Solution — Empowering Your Business Through Digital Innovation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f2f8ff;
+      --panel: #ffffff;
+      --panel-2: #eaf4ff;
+      --line: rgba(20, 93, 145, .14);
+      --muted: #607891;
+      --text: #0b2038;
+      --cyan: #078dd0;
+      --violet: #126fc1;
+      --lime: #087b91;
+      --champagne: linear-gradient(110deg, #0875c9 0%, #20c4ef 52%, #4d91ff 100%);
+      --premium-gradient: linear-gradient(110deg, #075dca 0%, #0aaee6 52%, #74dfff 100%);
+      --rainbow: linear-gradient(105deg, #075dca 0%, #078dd0 25%, #10b8df 50%, #36d9ef 75%, #4d91ff 100%);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background:
+        repeating-linear-gradient(135deg, rgba(25, 112, 168, .018) 0 1px, transparent 1px 10px),
+        radial-gradient(ellipse at 82% 8%, rgba(196, 225, 255, .95), transparent 34rem),
+        radial-gradient(ellipse at 10% 35%, rgba(211, 241, 255, .8), transparent 30rem),
+        radial-gradient(ellipse at 82% 68%, rgba(187, 225, 255, .75), transparent 31rem),
+        radial-gradient(ellipse at 15% 92%, rgba(204, 238, 255, .82), transparent 33rem),
+        linear-gradient(125deg, #f8fbff 0%, #eef8ff 34%, #f7fbff 67%, #edf7ff 100%);
+      color: var(--text);
+      font-family: "Kanit", sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+    button:not(:disabled):hover { transform: translateY(-2px) scale(1.015); filter: saturate(1.14); box-shadow: 0 7px 18px rgba(84, 87, 161, .17); }
+    button:not(:disabled):active { transform: translateY(0) scale(.97); filter: saturate(1); box-shadow: none; }
+    button:disabled { cursor: not-allowed; opacity: .62; }
+    .container { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(2, 9, 24, .94);
+      border-bottom: 1px solid rgba(0, 190, 255, .22);
+      box-shadow: 0 10px 34px rgba(0, 15, 40, .22);
+      backdrop-filter: blur(20px) saturate(1.18);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 600; letter-spacing: .2px; }
+    .brand-mark {
+      width: 39px; height: 39px; display: grid; place-items: center; flex: 0 0 auto;
+      border: 1px solid rgba(255,255,255,.8); border-radius: 13px; color: #302b54;
+      background: var(--champagne);
+      box-shadow: 0 6px 18px rgba(181, 150, 87, .22), inset 0 1px 0 rgba(255,255,255,.72);
+    }
+    .brand-mark svg { width: 27px; height: 27px; }
+    .brand-logo { width: 178px; height: 46px; display: block; object-fit: contain; object-position: left center; }
+    .brand-name { color: var(--text); font-size: 18px; font-weight: 600; letter-spacing: .55px; white-space: nowrap; }
+    .brand-name span { color: #9c7d43; }
+    .nav-links { display: flex; align-items: center; gap: 32px; color: #ccd8ea; font-size: 14px; }
+    .nav-links a { transition: color .2s ease, transform .2s ease; }
+    .nav-links a:hover { color: #40d7ff; transform: translateY(-1px); }
+    .button {
+      min-height: 46px; display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      padding: 0 19px; border: 1px solid transparent; border-radius: 12px;
+      background: linear-gradient(135deg, #30243f, #514064) padding-box, var(--champagne) border-box;
+      color: #fffaf0; font-size: 14px; font-weight: 500; cursor: pointer;
+      box-shadow: 0 10px 26px rgba(48, 36, 63, .2), inset 0 1px 0 rgba(255,255,255,.16);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(48, 36, 63, .27), 0 3px 14px rgba(181,150,87,.18); }
+    .topbar .button,
+    .hero .button:not(.button-quiet) {
+      border-color: rgba(56, 215, 255, .5);
+      background: linear-gradient(135deg, #075dc7, #00a8ea);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(0, 132, 223, .26), inset 0 1px 0 rgba(255,255,255,.28);
+    }
+    .hero .button-quiet {
+      border-color: rgba(164, 215, 255, .48);
+      background: rgba(244, 250, 255, .96);
+      color: #073d68;
+    }
+    .button svg { width: 16px; height: 16px; }
+    .button-quiet { border-color: var(--line); background: rgba(255,255,255,.78); color: var(--text); box-shadow: none; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); color: var(--text); cursor: pointer; }
+
+    .hero {
+      position: relative; overflow: hidden; padding: 83px 0 78px;
+      background:
+        radial-gradient(circle at 78% 53%, rgba(0, 144, 255, .18), transparent 28rem),
+        linear-gradient(135deg, #020713 0%, #06152d 52%, #071f3d 100%);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(73, 186, 255, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(73, 186, 255, .035) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to right, transparent, #000 36%, #000);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: ""; position: absolute; width: 440px; height: 440px; right: -210px; top: 0;
+      border: 1px solid rgba(181, 150, 87, .2); border-radius: 50%;
+      box-shadow: 0 0 0 45px rgba(201, 232, 211, .2), 0 0 0 100px rgba(224, 211, 176, .18);
+      pointer-events: none;
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: 55px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; padding: 7px 12px;
+      border: 1px solid rgba(181,150,87,.2); border-radius: 999px;
+      background: rgba(255,255,255,.52); box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+      color: #826a3e; font-size: 11px; font-weight: 400; letter-spacing: 1.35px; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #b08a4c; box-shadow: 0 0 9px rgba(181,150,87,.42); }
+    .hero .eyebrow { border-color: rgba(42, 203, 255, .28); background: rgba(6, 29, 58, .66); color: #74dfff; box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+    .hero .eyebrow::before { background: #37d7ff; box-shadow: 0 0 12px rgba(55,215,255,.7); }
+    h1 { margin: 17px 0 19px; font-size: clamp(42px, 5.2vw, 65px); line-height: 1.2; letter-spacing: -.5px; font-weight: 500; }
+    .hero h1 { color: #f7fbff; text-shadow: 0 8px 32px rgba(0, 24, 57, .35); }
+    h1 .gradient { color: #755f82; background: var(--premium-gradient); background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero h1 .gradient { background: linear-gradient(110deg,#35d6ff,#4a91ff 58%,#9ce9ff); background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-copy { max-width: 505px; margin: 0; color: #596781; font-size: 16px; line-height: 1.9; }
+    .hero .hero-copy { color: #bdd0e7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+    .hero-proof { display: flex; align-items: center; gap: 13px; margin-top: 35px; color: var(--muted); font-size: 12px; }
+    .hero .hero-proof { color: #8ca8c7; }
+    .avatars { display: flex; padding-left: 4px; }
+    .avatar { width: 28px; height: 28px; margin-left: -5px; display: grid; place-items: center; border: 2px solid var(--bg); border-radius: 50%; font-size: 10px; font-weight: 500; color: #28334d; }
+    .avatar:nth-child(1) { background: #a4eddb; } .avatar:nth-child(2) { background: #c7b5ff; } .avatar:nth-child(3) { background: #ffc98d; } .avatar:nth-child(4) { background: #9ed5ff; }
+    .proof-divider { height: 22px; border-left: 1px solid var(--line); margin: 0 2px; }
+    .hero .proof-divider { border-color: rgba(170,208,242,.23); }
+
+    .tech-visual {
+      position: relative; overflow: hidden; min-height: 305px; display: grid; place-items: center;
+      border: 1px solid rgba(55,215,255,.28); border-radius: 22px;
+      background: radial-gradient(circle at 60% 70%, rgba(0,153,255,.3), transparent 18rem), #031020;
+      box-shadow: 0 28px 72px rgba(0,10,32,.42), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .tech-visual::before {
+      content: ""; position: absolute; z-index: 1; inset: 0;
+      background: linear-gradient(110deg, rgba(2,7,19,.72), transparent 43%, rgba(0,124,255,.08));
+      pointer-events: none;
+    }
+    .tech-visual img { width: 100%; height: 100%; min-height: 305px; display: block; object-fit: cover; object-position: center; }
+    .tech-visual-caption {
+      position: absolute; z-index: 2; left: 18px; bottom: 16px; display: flex; align-items: center; gap: 8px;
+      padding: 8px 11px; border: 1px solid rgba(72,216,255,.25); border-radius: 999px;
+      background: rgba(2,11,27,.78); color: #bdefff; font-size: 10px; backdrop-filter: blur(10px);
+    }
+    .tech-visual-caption::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #38d9ff; box-shadow: 0 0 12px #38d9ff; }
+
+    .dashboard-wrap { position: relative; padding: 14px; perspective: 1350px; transform-style: preserve-3d; }
+    .dashboard-wrap::before { content: ""; position: absolute; inset: 14% 5%; border-radius: 40%; background: rgba(143, 105, 229, .2); filter: blur(65px); transform: translateZ(-45px); }
+    .dashboard {
+      position: relative; overflow: hidden; padding: 19px; border: 1px solid rgba(181, 150, 87, .2);
+      border-radius: 20px; background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(245,247,255,.98));
+      box-shadow: 0 28px 78px rgba(48, 38, 78, .16), 0 5px 18px rgba(181, 150, 87, .08), inset 0 1px 0 rgba(255,255,255,.9);
+      transform: rotateY(-5deg) rotateX(2deg);
+      transform-style: preserve-3d;
+      transition: transform .65s cubic-bezier(.2,.7,.2,1), box-shadow .65s ease;
+    }
+    .dashboard::before { content: ""; position: absolute; z-index: 2; inset: 0 12% auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(181,150,87,.6), transparent); pointer-events: none; }
+    .dashboard::after { content: ""; position: absolute; z-index: 2; inset: -35% auto -35% -65%; width: 42%; transform: skewX(-16deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.36), transparent); pointer-events: none; }
+    .dashboard-wrap:hover .dashboard { transform: rotateY(-2deg) rotateX(1deg) translateY(-5px) translateZ(14px); box-shadow: 0 38px 92px rgba(48,38,78,.2), 0 8px 26px rgba(181,150,87,.12), inset 0 1px 0 rgba(255,255,255,.9); }
+    .dashboard-wrap:hover .dashboard::after { animation: dashboard-sheen 1s ease-out; }
+    .dash-top, .dash-body { position: relative; transform: translateZ(12px); }
+    @keyframes dashboard-sheen { to { transform: translateX(390%) skewX(-16deg); } }
+    .dash-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 17px; border-bottom: 1px solid var(--line); }
+    .dash-title { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 400; }
+    .dash-logo { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 8px; color: #168db5; background: #e4f8fc; }
+    .dash-logo svg { width: 15px; }
+    .dash-controls { display: flex; align-items: center; gap: 6px; }
+    .dash-controls i { width: 6px; height: 6px; border-radius: 50%; background: #c7cede; }
+    .dash-controls i:first-child { background: #fd8c8c; } .dash-controls i:nth-child(2) { background: #f4cb70; }
+    .dash-body { display: grid; grid-template-columns: 1fr 1.07fr; gap: 13px; padding-top: 17px; }
+    .dash-greeting { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
+    .dash-greeting strong { display: block; font-size: 16px; font-weight: 400; }
+    .dash-greeting small { color: var(--muted); font-size: 10px; }
+    .date-pill { padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; color: #64718a; font-size: 9px; }
+    .metric { padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .metric-label { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 10px; }
+    .metric-label span:last-child { color: var(--lime); }
+    .metric-value { margin-top: 7px; font-size: 20px; font-weight: 500; }
+    .metric-value small { margin-left: 5px; color: var(--lime); font-size: 9px; font-weight: 300; }
+    .chart-card { grid-column: 1 / -1; padding: 13px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .chart-heading { display: flex; justify-content: space-between; align-items: center; }
+    .chart-heading strong { font-size: 11px; font-weight: 400; }
+    .chart-heading span { color: var(--muted); font-size: 9px; }
+    .chart { height: 107px; margin-top: 10px; }
+    .chart svg { width: 100%; height: 100%; overflow: visible; }
+    .dash-bottom { display: flex; justify-content: space-between; margin-top: 11px; color: var(--muted); font-size: 9px; }
+    .float-note {
+      position: absolute; z-index: 2; right: -13px; bottom: 31px; display: flex; align-items: center; gap: 10px;
+      padding: 12px 15px; border: 1px solid rgba(181, 150, 87, .2); border-radius: 13px;
+      background: rgba(255,255,255,.94); box-shadow: 0 15px 38px rgba(48,38,78,.16), inset 0 1px 0 rgba(255,255,255,.9); backdrop-filter: blur(14px); translate: 0 0 34px; animation: float 4s ease-in-out infinite;
+    }
+    .float-icon { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; color: #4d8419; background: #edf8df; }
+    .float-icon svg { width: 16px; }
+    .float-note strong { display: block; font-size: 11px; font-weight: 400; }
+    .float-note small { color: var(--muted); font-size: 9px; }
+    @keyframes float { 50% { transform: translateY(-7px); } }
+
+    .trust-strip { padding: 23px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(255,255,255,.012); }
+    .trust-inner { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .trust-label { max-width: 180px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .trust-logo { color: #61708c; font-size: 16px; font-weight: 500; letter-spacing: .6px; opacity: .9; }
+    .trust-logo:nth-child(2) { color: #df5366; }
+    .trust-logo:nth-child(3) { color: #d28424; }
+    .trust-logo:nth-child(4) { color: #439356; }
+    .trust-logo:nth-child(5) { color: #287caa; }
+    .trust-logo:nth-child(6) { color: #8052ba; }
+    .trust-logo:nth-last-child(2) { font-weight: 300; letter-spacing: 2px; }
+
+    .section { padding: 91px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 31px; }
+    .section-title { max-width: 590px; }
+    .section-title h2 { margin: 11px 0 8px; font-size: clamp(29px, 3.5vw, 40px); line-height: 1.3; font-weight: 500; }
+    .section-title p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .text-link { display: inline-flex; align-items: center; gap: 7px; padding-bottom: 5px; color: #087eae; font-size: 13px; white-space: nowrap; transition: color .2s ease, transform .2s ease; }
+    .text-link:hover { color: var(--violet); transform: translateY(-1px); }
+    .text-link svg { width: 15px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 19px; }
+    .filter-btn { padding: 8px 15px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.72); color: #5f6c84; font-size: 12px; cursor: pointer; transition: .2s ease; }
+    .filter-btn:hover, .filter-btn.active { border-color: #91bde0; background: #e9f7fc; color: #087eae; }
+    .project-grid { display: flex; gap: 19px; overflow-x: auto; overflow-y: hidden; padding: 10px 4px 18px; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+    .project-grid::-webkit-scrollbar { display: none; }
+    .project-card { position: relative; overflow: hidden; flex: 0 0 calc((100% - 38px) / 3); scroll-snap-align: start; border: 1px solid rgba(181,150,87,.16); border-radius: 17px; background: rgba(255,255,255,.94); box-shadow: 0 12px 34px rgba(53,45,77,.075); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .project-card::before { content: ""; position: absolute; z-index: 2; inset: 0 0 auto; height: 2px; background: var(--champagne); }
+    .project-card:hover { transform: perspective(900px) translateY(-7px) rotateX(1.2deg); border-color: rgba(181,150,87,.34); box-shadow: 0 22px 48px rgba(48,38,78,.15), 0 5px 16px rgba(181,150,87,.08); }
+    .project-card[hidden] { display: none; }
+    .project-image { position: relative; height: 195px; overflow: hidden; background: #edf0fa; }
+    .project-image img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s ease; }
+    .project-card:hover .project-image img { transform: scale(1.055); }
+    .project-image::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(31,39,68,.34)); pointer-events: none; }
+    .project-type { position: absolute; z-index: 1; left: 13px; top: 13px; padding: 5px 10px; border: 1px solid rgba(255,255,255,.72); border-radius: 999px; background: rgba(255,255,255,.9); color: #35415c; backdrop-filter: blur(8px); font-size: 10px; }
+    .project-content { padding: 15px 16px 16px; }
+    .project-content h3 { margin: 0 0 5px; font-size: 17px; font-weight: 400; }
+    .project-content p { min-height: 42px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .project-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .project-tags { display: flex; gap: 6px; color: #586681; font-size: 10px; }
+    .project-tags span { padding: 4px 7px; border-radius: 6px; background: #f0f2f9; }
+    .preview-btn { display: inline-flex; align-items: center; gap: 5px; padding: 0; color: #087eae; font-size: 11px; transition: color .2s ease, transform .2s ease; }
+    .preview-btn:hover { color: var(--violet); transform: translateY(-2px); }
+    .preview-btn svg { width: 14px; transition: transform .2s ease; }
+    .preview-btn:hover svg { transform: translate(2px,-2px); }
+    .carousel-controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 2px; }
+    .carousel-info { display: grid; gap: 4px; }
+    .carousel-status { color: #817a8d; font-size: 11px; letter-spacing: 1.2px; font-variant-numeric: tabular-nums; }
+    .carousel-autoplay { display: flex; align-items: center; gap: 6px; color: #8d7a55; font-size: 10px; }
+    .carousel-autoplay::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #b08a4c; box-shadow: 0 0 8px rgba(181,150,87,.4); }
+    .carousel-autoplay.is-stopped::before { background: #a4a8b3; box-shadow: none; }
+    .carousel-actions { display: flex; align-items: center; gap: 9px; }
+    .carousel-button { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgba(181,150,87,.32); border-radius: 50%; background: rgba(255,255,255,.85); color: #514064; cursor: pointer; box-shadow: 0 6px 17px rgba(48,38,78,.08); transition: transform .2s ease, color .2s ease, background .2s ease, box-shadow .2s ease; }
+    .carousel-button svg { width: 17px; height: 17px; }
+    .carousel-button:hover:not(:disabled) { transform: translateY(-2px); background: #30243f; color: #fffaf0; box-shadow: 0 10px 22px rgba(48,36,63,.18); }
+    .carousel-button:disabled { opacity: .42; cursor: not-allowed; box-shadow: none; }
+    .project-grid.is-resetting { scroll-behavior: auto; }
+
+    .services-section { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(115deg, #e9f7ff, #f7fbff 48%, #eaf5ff); }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 30px; }
+    .service-card { --service-color: #087eae; --service-glow: rgba(8,126,174,.16); --service-soft: #e7f7fb; --service-border: rgba(8,126,174,.18); position: relative; isolation: isolate; overflow: hidden; min-height: 302px; padding: 19px; border: 1px solid rgba(67,81,120,.1); border-radius: 16px; background: rgba(255,255,255,.88); box-shadow: 0 8px 24px rgba(67,81,133,.055); transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease, background .25s ease; }
+    .service-card::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 4px; background: var(--service-color); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; pointer-events: none; }
+    .service-card::after { content: ""; position: absolute; z-index: -1; top: -68px; right: -60px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle, var(--service-glow), transparent 70%); opacity: 0; transform: scale(.7); transition: opacity .3s ease, transform .35s ease; pointer-events: none; }
+    .service-card:hover, .service-card:focus-within { transform: translateY(-7px); border-color: var(--service-color); background: #fff; box-shadow: 0 17px 36px var(--service-glow), 0 7px 18px rgba(67,81,133,.08); }
+    .service-card:hover::before, .service-card:focus-within::before { transform: scaleX(1); }
+    .service-card:hover::after, .service-card:focus-within::after { opacity: 1; transform: scale(1.15); }
+    .service-card:nth-child(2) { --service-color: #078dd0; --service-glow: rgba(7,141,208,.18); --service-soft: #e5f6ff; --service-border: #b6def4; }
+    .service-card:nth-child(3) { --service-color: #087b91; --service-glow: rgba(8,123,145,.18); --service-soft: #e2f7f9; --service-border: #b8e3e8; }
+    .service-card:nth-child(4) { --service-color: #126fc1; --service-glow: rgba(18,111,193,.18); --service-soft: #e8f2ff; --service-border: #bdd4ee; }
+    .service-icon { position: relative; z-index: 1; width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid var(--service-border); border-radius: 12px; background: var(--service-soft); color: var(--service-color); transition: transform .25s ease, box-shadow .25s ease, background .25s ease; }
+    .service-card:hover .service-icon, .service-card:focus-within .service-icon { transform: rotate(-7deg) scale(1.1); box-shadow: 0 5px 14px var(--service-glow); background: #fff; }
+    .service-icon svg { width: 19px; height: 19px; }
+    .service-card-image { width: calc(100% + 38px); height: 126px; display: block; margin: -19px -19px 15px; object-fit: cover; border-bottom: 1px solid rgba(67,81,120,.08); transition: transform .45s ease; }
+    .service-card:hover .service-card-image { transform: scale(1.035); }
+    .service-card h3 { position: relative; z-index: 1; margin: 14px 0 6px; font-size: 15px; font-weight: 400; transition: color .2s ease; }
+    .service-card:hover h3, .service-card:focus-within h3 { color: var(--service-color); }
+    .service-card p { position: relative; z-index: 1; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .packages-section { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(115deg, #eef8ff, #f8fbff 52%, #e9f5ff); }
+    .packages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 30px; }
+    .package-card { position: relative; display: flex; flex-direction: column; min-height: 300px; padding: 22px; border: 1px solid rgba(67,81,120,.12); border-radius: 17px; background: rgba(255,255,255,.92); box-shadow: 0 10px 28px rgba(69,83,133,.065); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+    .package-card:hover { transform: translateY(-6px); border-color: rgba(181,150,87,.38); box-shadow: 0 18px 38px rgba(48,38,78,.12); }
+    .package-card.featured { border-color: rgba(7,141,208,.38); background: linear-gradient(145deg, #fff, #edf8ff); }
+    .package-label { color: #0877bb; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+    .package-card h3 { margin: 10px 0 5px; font-size: 17px; font-weight: 500; }
+    .package-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.75; }
+    .package-price { margin: 18px 0 13px; color: #075c97; font-size: 27px; font-weight: 500; letter-spacing: -.3px; }
+    .package-price small { color: var(--muted); font-size: 10px; font-weight: 300; }
+    .package-list { display: grid; gap: 7px; margin: 0 0 18px; padding: 0; list-style: none; color: #596781; font-size: 10px; line-height: 1.6; }
+    .package-list li { position: relative; padding-left: 15px; }
+    .package-list li::before { content: "✓"; position: absolute; left: 0; color: #4a9668; font-weight: 500; }
+    .package-card .text-link { margin-top: auto; }
+    .package-note { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-top: 16px; padding: 14px 17px; border: 1px solid rgba(181,150,87,.18); border-radius: 13px; background: rgba(255,255,255,.74); color: #596781; font-size: 11px; line-height: 1.7; }
+    .package-note strong { color: #4b4059; }
+    .admin-section { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(125deg, rgba(247,252,255,.78), rgba(225,243,255,.82)); }
+    .admin-layout { display: grid; grid-template-columns: minmax(0,.72fr) minmax(0,1.28fr); align-items: center; gap: 38px; margin-top: 32px; }
+    .admin-copy > p { margin: 16px 0 19px; color: #596781; font-size: 14px; line-height: 1.9; }
+    .admin-highlight { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid rgba(181,150,87,.22); border-radius: 999px; background: rgba(255,255,255,.68); color: #745d34; font-size: 11px; }
+    .admin-highlight svg { width: 15px; height: 15px; }
+    .admin-benefits { display: grid; gap: 13px; margin: 0 0 22px; }
+    .admin-benefit { display: grid; grid-template-columns: 31px 1fr; align-items: start; gap: 10px; }
+    .admin-benefit > span { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid rgba(181,150,87,.2); border-radius: 9px; background: rgba(255,255,255,.75); color: #9c7d43; font-size: 10px; }
+    .admin-benefit strong, .admin-benefit small { display: block; }
+    .admin-benefit strong { margin: 1px 0 3px; font-size: 13px; font-weight: 500; }
+    .admin-benefit small { color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .admin-note { margin: 10px 0 0; color: #7d8494; font-size: 10px; }
+    .admin-preview { overflow: hidden; border: 1px solid rgba(181,150,87,.26); border-radius: 18px; background: #fff; box-shadow: 0 26px 70px rgba(48,38,78,.14), 0 5px 18px rgba(181,150,87,.09); transform: perspective(1400px) rotateY(-1deg); transition: transform .45s ease, box-shadow .45s ease; }
+    .admin-preview:hover { transform: perspective(1400px) rotateY(0) translateY(-4px); box-shadow: 0 34px 82px rgba(48,38,78,.18), 0 8px 24px rgba(181,150,87,.12); }
+    .admin-chrome { min-height: 43px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 15px; border-bottom: 1px solid rgba(43,58,91,.08); color: #6b7282; font-size: 9px; letter-spacing: .45px; }
+    .admin-chrome-brand { display: flex; align-items: center; gap: 8px; color: #3d3451; font-weight: 600; }
+    .admin-chrome-mark { display: grid; width: 22px; height: 22px; place-items: center; border-radius: 7px; background: var(--champagne); color: #493a56; font-size: 8px; }
+    .admin-preview-state { display: inline-flex; align-items: center; gap: 6px; }
+    .admin-preview-state::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #53a477; box-shadow: 0 0 8px rgba(83,164,119,.3); }
+    .admin-window { display: grid; grid-template-columns: 142px minmax(0,1fr); min-height: 402px; }
+    .admin-sidebar { padding: 16px 10px; background: #30243f; color: #f5f0e7; }
+    .admin-sidebar-title { margin: 0 0 18px 8px; color: #d7c9a8; font-size: 9px; letter-spacing: 1.2px; }
+    .admin-sidebar-nav { display: grid; gap: 5px; }
+    .admin-tab { width: 100%; display: flex; align-items: center; gap: 9px; padding: 9px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #c9c1d1; text-align: left; font-size: 10px; cursor: pointer; transition: background .2s ease, color .2s ease; }
+    .admin-tab span { width: 16px; color: #d2bd85; text-align: center; }
+    .admin-tab.active, .admin-tab:not(:disabled):hover { background: rgba(255,255,255,.12); color: #fff; }
+    .admin-tab:not(:disabled):hover { transform: none; filter: none; box-shadow: none; }
+    .admin-main { min-width: 0; padding: 17px; background: #f7f7fa; }
+    .admin-main-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px; }
+    .admin-main-head h3 { margin: 3px 0 0; color: #332b43; font-size: 16px; font-weight: 500; }
+    .admin-overline { color: #8e815f; font-size: 8px; letter-spacing: 1px; }
+    .admin-live { padding: 5px 8px; border: 1px solid #d6e8dc; border-radius: 99px; background: #edf7f0; color: #3f855b; font-size: 8px; white-space: nowrap; }
+    .admin-panel[hidden] { display: none; }
+    .admin-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-bottom: 10px; }
+    .admin-stat, .admin-widget { min-width: 0; padding: 11px; border: 1px solid rgba(67,81,120,.09); border-radius: 10px; background: #fff; box-shadow: 0 4px 12px rgba(48,38,78,.025); }
+    .admin-stat small, .admin-stat strong { display: block; }
+    .admin-stat small { color: #737b8c; font-size: 9px; }
+    .admin-stat strong { margin-top: 5px; color: #393047; font-size: 18px; font-weight: 500; }
+    .admin-stat em { color: #4a9668; font-size: 8px; font-style: normal; }
+    .admin-overview-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 8px; }
+    .admin-overview-lower { display: grid; grid-template-columns: 1.2fr .8fr; gap: 8px; margin-top: 8px; }
+    .admin-widget-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; color: #463e53; font-size: 10px; font-weight: 500; }
+    .admin-widget-title button { padding: 0; border: 0; background: none; color: #8a7040; font-size: 9px; cursor: pointer; }
+    .admin-mini-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px solid rgba(67,81,120,.07); color: #555d6d; font-size: 9px; }
+    .admin-mini-row span:last-child { color: #7a8090; white-space: nowrap; }
+    .admin-chart { height: 128px; display: flex; align-items: end; gap: 10px; padding: 12px 10px 0; border-radius: 8px; background: repeating-linear-gradient(to bottom, transparent 0 29px, rgba(67,81,120,.07) 30px); }
+    .admin-chart span { flex: 1; min-width: 7px; height: var(--bar-height); border-radius: 5px 5px 0 0; background: linear-gradient(180deg,#cbb885,#78658c); box-shadow: 0 4px 10px rgba(120,101,140,.12); }
+    .admin-chart-labels { display: flex; justify-content: space-between; margin-top: 5px; color: #9297a3; font-size: 8px; }
+    .admin-activity-row { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px solid rgba(67,81,120,.07); color: #626978; font-size: 9px; }
+    .admin-activity-row i { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: #b08a4c; }
+    .admin-activity-row small { display: block; margin-top: 3px; color: #9297a3; font-size: 8px; }
+    .admin-quick-actions { display: grid; align-content: start; gap: 7px; }
+    .admin-quick-actions button { padding: 8px; border: 1px solid rgba(181,150,87,.18); border-radius: 8px; background: #fffdfa; color: #665339; text-align: left; font-size: 9px; cursor: pointer; }
+    .admin-quick-actions button:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(48,38,78,.08); }
+    .admin-panel-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; color: #463e53; font-size: 11px; font-weight: 500; }
+    .admin-product-form { display: grid; grid-template-columns: minmax(0,1fr) 100px auto; align-items: end; gap: 7px; margin-bottom: 10px; }
+    .admin-field { display: grid; gap: 4px; color: #6f7483; font-size: 8px; }
+    .admin-field input { width: 100%; min-width: 0; height: 34px; padding: 6px 8px; border: 1px solid rgba(67,81,120,.15); border-radius: 7px; background: #fff; color: #393047; font: inherit; font-size: 10px; }
+    .admin-mini-button { min-height: 32px; padding: 5px 9px; border: 1px solid rgba(181,150,87,.28); border-radius: 7px; background: #fff; color: #705831; font-size: 9px; cursor: pointer; white-space: nowrap; }
+    .admin-mini-button.primary { border-color: #514064; background: #514064; color: #fffaf0; }
+    .admin-product-list { display: grid; gap: 5px; }
+    .admin-product-row { display: grid; grid-template-columns: minmax(0,1fr) 70px 91px; align-items: center; gap: 7px; padding: 8px; border: 1px solid rgba(67,81,120,.08); border-radius: 8px; background: #fff; color: #4e5362; font-size: 9px; }
+    .admin-product-row strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 9px; font-weight: 500; }
+    .admin-product-price { color: #737b8c; text-align: right; white-space: nowrap; }
+    .admin-toggle { padding: 4px 6px; border: 1px solid #d8e8dc; border-radius: 99px; background: #eef7f0; color: #3f855b; font-size: 8px; cursor: pointer; white-space: nowrap; }
+    .admin-toggle.is-hidden { border-color: #e4e0e8; background: #f2f0f4; color: #7c7483; }
+    .admin-content-form { display: grid; gap: 9px; }
+    .admin-content-form input, .admin-content-form textarea { width: 100%; padding: 8px 9px; border: 1px solid rgba(67,81,120,.15); border-radius: 7px; background: #fff; color: #393047; font: inherit; font-size: 10px; }
+    .admin-content-form textarea { min-height: 54px; resize: vertical; }
+    .admin-content-preview { margin-top: 10px; padding: 11px; border: 1px dashed rgba(181,150,87,.36); border-radius: 9px; background: #fffdfa; }
+    .admin-content-preview small { color: #927844; font-size: 8px; letter-spacing: .8px; }
+    .admin-content-preview strong { display: block; margin: 4px 0; color: #393047; font-size: 11px; font-weight: 500; }
+    .admin-content-preview p { margin: 0; color: #747b8a; font-size: 9px; line-height: 1.6; }
+    .admin-order-list { display: grid; gap: 7px; }
+    .admin-order-row { display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: 8px; padding: 9px; border: 1px solid rgba(67,81,120,.08); border-radius: 8px; background: #fff; }
+    .admin-order-row strong, .admin-order-row small { display: block; }
+    .admin-order-row strong { color: #4e5362; font-size: 9px; font-weight: 500; }
+    .admin-order-row small { margin-top: 3px; color: #858b98; font-size: 8px; }
+    .admin-order-status { color: #9b7541; font-size: 8px; white-space: nowrap; }
+    .admin-order-status.is-complete { color: #3f855b; }
+    .admin-demo-status { min-height: 15px; margin: 9px 1px 0; color: #4c855e; font-size: 9px; }
+    .process { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-top: 34px; }
+    .step { position: relative; padding-top: 16px; border-top: 2px solid transparent; border-image: var(--champagne) 1; }
+    .step-no { color: #7550c8; font-size: 11px; letter-spacing: 1px; }
+    .step h3 { margin: 9px 0 5px; font-size: 16px; font-weight: 400; }
+    .step p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .business-section { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(240,248,255,.72); }
+    .business-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 28px; }
+    .business-card { min-height: 205px; padding: 21px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.92); box-shadow: 0 9px 26px rgba(69,83,133,.055); }
+    .business-card .business-kicker { color: #927844; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+    .business-card h3 { margin: 10px 0 7px; font-size: 17px; font-weight: 500; }
+    .business-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.85; }
+    .business-card ul { margin: 12px 0 0; padding-left: 18px; color: #596781; font-size: 11px; line-height: 1.9; }
+    .engagement-note { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 16px; }
+    .engagement-note div { padding: 13px 14px; border: 1px solid rgba(181,150,87,.18); border-radius: 12px; background: #fffdfa; color: #596781; font-size: 10px; line-height: 1.7; }
+    .engagement-note strong { display: block; margin-bottom: 3px; color: #4b4059; font-size: 11px; }
+    .trust-label strong { display: block; color: #4b4059; font-size: 12px; }
+    .trust-item { max-width: 145px; color: #61708c; font-size: 13px; line-height: 1.45; text-align: center; }
+    .trust-item strong { display: block; color: #514064; font-size: 14px; }
+    .trust-item span { color: var(--muted); font-size: 10px; }
+    .why-section { position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(248,252,255,.92), rgba(225,242,255,.82)); }
+    .why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-top: 30px; }
+    .why-card { position: relative; overflow: hidden; min-height: 205px; padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.92); box-shadow: 0 9px 25px rgba(69,83,133,.06); transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease; }
+    .why-card:hover { transform: perspective(900px) translateY(-5px) rotateX(1deg); border-color: rgba(181,150,87,.3); box-shadow: 0 20px 40px rgba(48,38,78,.14), 0 4px 14px rgba(181,150,87,.07); }
+    .why-card::after { content: ""; position: absolute; width: 130px; height: 130px; top: -68px; right: -54px; border-radius: 50%; background: var(--why-glow); transition: transform .3s ease; }
+    .why-card:hover::after { transform: scale(1.35); }
+    .why-card:nth-child(1) { --why-color: #075dca; --why-glow: rgba(7,93,202,.14); }
+    .why-card:nth-child(2) { --why-color: #078dd0; --why-glow: rgba(7,141,208,.14); }
+    .why-card:nth-child(3) { --why-color: #087b91; --why-glow: rgba(8,123,145,.14); }
+    .why-card:nth-child(4) { --why-color: #126fc1; --why-glow: rgba(18,111,193,.14); }
+    .why-no { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 35px; height: 35px; border-radius: 11px; background: var(--why-glow); color: var(--why-color); font-size: 12px; font-weight: 500; }
+    .why-card h3 { position: relative; z-index: 1; margin: 15px 0 6px; font-size: 15px; font-weight: 500; }
+    .why-card p { position: relative; z-index: 1; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.85; }
+    .outcome-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px; margin-top: 21px; padding: 15px 18px; border: 1px solid rgba(7,141,208,.16); border-radius: 13px; background: linear-gradient(100deg, #eef8ff, #f7fbff, #e3f5ff); }
+    .outcome-band strong { font-size: 12px; font-weight: 500; }
+    .outcome-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .outcome-list span { padding: 5px 9px; border: 1px solid rgba(67,81,120,.09); border-radius: 999px; background: rgba(255,255,255,.76); color: #596781; font-size: 10px; }
+    .faq-section { padding-top: 70px; }
+    .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 45px; align-items: start; }
+    .faq-intro { position: sticky; top: 105px; }
+    .faq-intro .section-title { max-width: 390px; }
+    .faq-contact-note { margin-top: 18px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.9); transition: border-color .2s ease, box-shadow .2s ease; }
+    .faq-item[open] { border-color: rgba(117,80,200,.3); box-shadow: 0 8px 22px rgba(69,83,133,.07); }
+    .faq-item summary { position: relative; padding: 16px 48px 16px 17px; cursor: pointer; list-style: none; font-size: 13px; font-weight: 400; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; position: absolute; right: 16px; top: 50%; display: grid; width: 24px; height: 24px; place-items: center; transform: translateY(-50%); border-radius: 8px; background: #f1edfc; color: #7550c8; font-size: 18px; transition: transform .2s ease; }
+    .faq-item[open] summary::after { content: "−"; transform: translateY(-50%) rotate(180deg); }
+    .faq-answer { padding: 0 17px 16px; color: var(--muted); font-size: 12px; line-height: 1.9; }
+
+    .cta-section { padding: 0 0 87px; }
+    .cta-box { position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 38px 43px; border: 1px solid transparent; border-radius: 22px; background: linear-gradient(110deg, #eaf7ff, #f8fbff 48%, #e1f3ff) padding-box, var(--champagne) border-box; box-shadow: 0 18px 48px rgba(18,91,150,.12); }
+    .cta-box::after { content: ""; position: absolute; right: 12%; top: -128px; width: 280px; height: 280px; border: 1px solid rgba(181,150,87,.22); border-radius: 50%; box-shadow: 0 0 0 35px rgba(201,232,211,.13), 0 0 0 75px rgba(224,211,176,.12); }
+    .cta-box h2 { position: relative; z-index: 1; margin: 0 0 5px; font-size: 27px; font-weight: 500; }
+    .cta-box p { position: relative; z-index: 1; margin: 0; color: #596781; font-size: 13px; }
+    .cta-box .button { position: relative; z-index: 1; flex-shrink: 0; }
+    .cta-box .button {
+      border-color: rgba(56, 215, 255, .5);
+      background: linear-gradient(135deg, #075dc7, #00a8ea);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(0, 132, 223, .26), inset 0 1px 0 rgba(255,255,255,.28);
+    }
+    footer { border-top: 1px solid rgba(55,215,255,.18); background: #020917; color: #cbd8e8; }
+    .footer-main { display: flex; justify-content: space-between; gap: 30px; padding: 28px 0; }
+    .footer-copy { max-width: 320px; margin: 11px 0 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .footer-links { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 22px; color: #b8c9dc; font-size: 12px; }
+    .footer-links a { transition: color .2s ease, transform .2s ease; }
+    .footer-links a:hover { color: var(--violet); transform: translateY(-1px); }
+    .copyright { display: flex; justify-content: space-between; gap: 15px; padding: 14px 0 20px; border-top: 1px solid rgba(55,215,255,.14); color: #829bb5; font-size: 10px; }
+
+    .demo-page[hidden] { display: none; }
+    body.demo-page-mode > .topbar, body.demo-page-mode > main:not(.demo-page), body.demo-page-mode > footer { display: none; }
+    .demo-page { min-height: 100vh; padding: 0 0 58px; background: radial-gradient(ellipse at 87% 14%, rgba(160,91,208,.1), transparent 30rem), radial-gradient(ellipse at 5% 42%, rgba(49,173,201,.09), transparent 28rem), var(--bg); }
+    .demo-page-shell { width: min(1080px, calc(100% - 48px)); margin: 0 auto; }
+    .demo-page-nav { min-height: 74px; display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
+    .demo-back { color: #087eae; font-size: 13px; transition: color .2s ease, transform .2s ease; }
+    .demo-back:hover { color: var(--violet); transform: translateX(-3px); }
+    .demo-page-brand { color: var(--text); font-size: 15px; font-weight: 600; letter-spacing: .5px; }
+    .demo-page-brand span { color: var(--violet); }
+    .demo-label { padding: 6px 10px; border: 1px solid rgba(117,80,200,.18); border-radius: 999px; background: #f2edfc; color: #6548b1; font-size: 10px; }
+    .demo-case-hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 34px; padding: 46px 0 28px; }
+    .demo-case-hero h1 { margin: 12px 0 10px; font-size: clamp(32px, 4vw, 46px); line-height: 1.2; }
+    .demo-case-hero p { max-width: 580px; color: #596781; font-size: 14px; line-height: 1.9; }
+    .demo-case-image { width: 100%; height: 250px; display: block; object-fit: cover; border: 1px solid rgba(67,81,120,.12); border-radius: 18px; box-shadow: 0 18px 45px rgba(69,83,133,.14); }
+    .demo-case-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 20px; }
+    .demo-case-tags span { padding: 5px 9px; border-radius: 7px; background: #f0f2f9; color: #586681; font-size: 10px; }
+    .demo-detail-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 0 0 35px; }
+    .demo-detail-card { padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.88); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .demo-detail-card:hover { transform: translateY(-3px); border-color: rgba(117,80,200,.3); box-shadow: 0 10px 24px rgba(69,83,133,.1); }
+    .demo-detail-card strong { display: block; margin-bottom: 6px; color: #7550c8; font-size: 12px; font-weight: 500; }
+    .demo-detail-card p { margin: 0; color: #596781; font-size: 11px; line-height: 1.8; }
+    .demo-live { scroll-margin-top: 18px; padding: 25px; border: 1px solid rgba(117,80,200,.15); border-radius: 20px; background: rgba(255,255,255,.8); box-shadow: 0 16px 42px rgba(69,83,133,.08); }
+    .demo-live-head { display: flex; justify-content: space-between; align-items: end; gap: 14px; margin-bottom: 16px; }
+    .demo-live-head h2, .demo-feature-title { margin: 8px 0 0; font-size: 24px; font-weight: 500; }
+    .demo-live-head p { margin: 0; color: var(--muted); font-size: 11px; }
+    .demo-app { padding: 16px; border: 1px solid rgba(67,81,120,.12); border-radius: 14px; background: #f7f8fc; animation: demo-enter .4s ease both; }
+    @keyframes demo-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .experience-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -16px -16px 15px; padding: 13px 16px; border-bottom: 1px solid var(--line); border-radius: 14px 14px 0 0; background: #fff; }
+    .experience-brand { display: flex; align-items: center; gap: 9px; white-space: nowrap; }
+    .experience-brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px; background: var(--app-soft, #f1edfc); color: var(--app-accent, #6552b5); font-size: 11px; font-weight: 600; }
+    .experience-brand strong { display: block; font-size: 12px; font-weight: 600; letter-spacing: .3px; }
+    .experience-brand small { display: block; color: var(--muted); font-size: 8px; letter-spacing: 1px; }
+    .experience-nav { display: flex; align-items: center; gap: 5px; overflow-x: auto; }
+    .experience-nav button { flex: 0 0 auto; padding: 7px 10px; border: 0; border-radius: 8px; background: transparent; color: #64718a; font-size: 10px; cursor: pointer; }
+    .experience-nav button:hover, .experience-nav button.selected { background: var(--app-soft, #f1edfc); color: var(--app-accent, #6552b5); }
+    .experience-panel[hidden] { display: none; }
+    .experience-panel { animation: demo-enter .25s ease both; }
+    .experience-welcome { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin: 0 0 14px; padding: 19px; border: 1px solid var(--app-border, #e1dcf3); border-radius: 13px; background: linear-gradient(110deg, var(--app-soft, #f1edfc), #fff 75%); }
+    .experience-welcome h3 { margin: 4px 0; font-size: 19px; font-weight: 500; }
+    .experience-welcome p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .experience-welcome img { width: 132px; height: 90px; flex: 0 0 auto; object-fit: cover; border-radius: 10px; }
+    .experience-eyebrow { color: var(--app-accent, #6552b5); font-size: 9px; font-weight: 500; letter-spacing: 1px; }
+    .experience-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+    .experience-heading { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin: 17px 0 10px; }
+    .experience-heading h3 { margin: 0; font-size: 14px; font-weight: 500; }
+    .experience-heading p { margin: 3px 0 0; color: var(--muted); font-size: 10px; }
+    .experience-card-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
+    .experience-card { overflow: hidden; border: 1px solid rgba(67,81,120,.11); border-radius: 11px; background: #fff; transition: transform .2s ease, box-shadow .2s ease; }
+    .experience-card:hover { transform: translateY(-3px); box-shadow: 0 9px 20px rgba(69,83,133,.1); }
+    .experience-card img { width: 100%; height: 94px; display: block; object-fit: cover; }
+    .experience-card-content { padding: 10px; }
+    .experience-card-content strong { display: block; font-size: 11px; font-weight: 500; }
+    .experience-card-content p { margin: 4px 0 8px; color: var(--muted); font-size: 9px; line-height: 1.6; }
+    .experience-card-content .demo-btn { min-height: 29px; padding: 4px 8px; }
+    .experience-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .experience-pills span { padding: 4px 7px; border-radius: 99px; background: #fff; color: #596781; font-size: 9px; }
+    .experience-table { overflow-x: auto; border: 1px solid rgba(67,81,120,.1); border-radius: 10px; background: #fff; }
+    .experience-table table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+    .experience-table th, .experience-table td { padding: 9px 11px; border-bottom: 1px solid rgba(67,81,120,.08); font-size: 9px; }
+    .experience-table th { color: var(--muted); font-weight: 400; background: #fafbfe; }
+    .experience-table tr:last-child td { border-bottom: 0; }
+    .experience-status { display: inline-block; padding: 3px 7px; border-radius: 99px; background: #eaf7ed; color: #328347; font-size: 8px; }
+    .experience-empty { padding: 22px; border: 1px dashed rgba(67,81,120,.2); border-radius: 10px; color: var(--muted); text-align: center; font-size: 11px; }
+    .experience-cart-list { display: grid; gap: 8px; }
+    .demo-cart-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid rgba(67,81,120,.1); border-radius: 10px; background: #fff; }
+    .demo-cart-item strong, .demo-cart-item small { display: block; }
+    .demo-cart-item strong { font-size: 11px; font-weight: 500; }
+    .demo-cart-item small { margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .experience-board { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; }
+    .experience-column { min-height: 100px; padding: 10px; border-radius: 10px; background: #f0f2f8; }
+    .experience-column h4 { margin: 0 0 8px; font-size: 10px; font-weight: 500; }
+    .experience-column article { margin-top: 6px; padding: 9px; border: 1px solid rgba(67,81,120,.09); border-radius: 8px; background: #fff; font-size: 9px; }
+    .experience-column article small { display: block; margin-top: 5px; color: var(--muted); }
+    #demoApp[data-demo] { background: var(--app-page); border-color: var(--app-border); }
+    #demoApp[data-demo="analytics"] {
+      --app-accent: #159fc5; --app-soft: #e0f4fa; --app-border: #d1e4ee; --app-page: #eff6fa; --app-surface: #fff;
+      --app-header: #152942; --app-header-border: #2b3c55; --app-header-muted: #a9bacd; --app-text: #f5f9ff; --app-hero: linear-gradient(115deg,#dff3fa,#f9fcff 76%);
+      --app-chart: linear-gradient(180deg,#168bbd,#55d2bd); --app-progress: linear-gradient(90deg,#168bbd,#55d2bd); --app-status: #26866c; --app-status-soft: #e5f5ee;
+    }
+    #demoApp[data-demo="finance"] {
+      --app-accent: #9a6a1d; --app-soft: #f8efd9; --app-border: #e9dcb9; --app-page: #faf7ee; --app-surface: #fffefa;
+      --app-header: #294237; --app-header-border: #40584a; --app-header-muted: #d0dacd; --app-text: #f7f5e9; --app-hero: linear-gradient(115deg,#f6edcf,#fffaf0 70%,#e8f0df);
+      --app-chart: linear-gradient(180deg,#a77520,#31795f); --app-progress: linear-gradient(90deg,#a77520,#31795f); --app-status: #27754d; --app-status-soft: #e8f3e7;
+    }
+    #demoApp[data-demo="appointment"] {
+      --app-accent: #168a82; --app-soft: #def5ef; --app-border: #cce8df; --app-page: #eef9f5; --app-surface: #fff;
+      --app-header: #fafffc; --app-header-muted: #668780; --app-text: #25423e; --app-hero: linear-gradient(115deg,#d9f3ea,#fff2f1 76%);
+      --app-chart: linear-gradient(180deg,#168a82,#80cbb2); --app-progress: linear-gradient(90deg,#168a82,#80cbb2); --app-status: #287c64; --app-status-soft: #e3f4ea;
+    }
+    #demoApp[data-demo="shop"] {
+      --app-accent: #e86b4e; --app-soft: #fff0e6; --app-border: #f0d7c8; --app-page: #fff8f1; --app-surface: #fffefa;
+      --app-header: #442b2d; --app-header-border: #634247; --app-header-muted: #e8c9bc; --app-text: #fff9f2; --app-hero: linear-gradient(115deg,#ffe1ce,#fff1d2 55%,#fce5e6);
+      --app-chart: linear-gradient(180deg,#e86b4e,#f2b64c); --app-progress: linear-gradient(90deg,#e86b4e,#f2b64c); --app-status: #43835d; --app-status-soft: #e8f4e8;
+    }
+    #demoApp[data-demo="learning"] {
+      --app-accent: #7256d7; --app-soft: #eee9ff; --app-border: #ded7f5; --app-page: #f6f3ff; --app-surface: #fff;
+      --app-header: #30264e; --app-header-border: #483d67; --app-header-muted: #c4b8e4; --app-text: #fbf9ff; --app-hero: linear-gradient(115deg,#e8e2ff,#fff4d8 78%);
+      --app-chart: linear-gradient(90deg,#7256d7,#b477e8,#f0c64c); --app-progress: linear-gradient(90deg,#7256d7,#b477e8,#f0c64c); --app-status: #6552b5; --app-status-soft: #eee9ff;
+    }
+    #demoApp[data-demo="tasks"] {
+      --app-accent: #3673b5; --app-soft: #e4effa; --app-border: #d2e0ef; --app-page: #f0f5fb; --app-surface: #fff;
+      --app-header: #1d3554; --app-header-border: #2c4565; --app-header-muted: #b7c8dc; --app-text: #f8fbff; --app-hero: linear-gradient(115deg,#e0ecfb,#fff0df 78%);
+      --app-chart: linear-gradient(90deg,#3673b5,#70b8d5,#eda452); --app-progress: linear-gradient(90deg,#3673b5,#70b8d5,#eda452); --app-status: #2f7c5c; --app-status-soft: #e5f3e9;
+    }
+    #demoApp[data-demo] .experience-header { color: var(--app-text); background: var(--app-header); border-bottom-color: var(--app-header-border, var(--app-border)); }
+    #demoApp[data-demo] .experience-header .demo-muted { color: var(--app-header-muted); }
+    #demoApp[data-demo] .experience-brand small,
+    #demoApp[data-demo] .experience-nav button { color: var(--app-header-muted); }
+    #demoApp[data-demo] .experience-nav button:hover,
+    #demoApp[data-demo] .experience-nav button.selected { color: var(--app-accent); }
+    #demoApp[data-demo] .experience-brand-mark { background: var(--app-soft); color: var(--app-accent); }
+    #demoApp[data-demo] .experience-welcome { background: var(--app-hero); border-color: var(--app-border); }
+    #demoApp[data-demo] .experience-welcome h3 { color: var(--app-accent); }
+    #demoApp[data-demo] .experience-card,
+    #demoApp[data-demo] .demo-stat,
+    #demoApp[data-demo] .demo-rich-panel,
+    #demoApp[data-demo] .experience-table,
+    #demoApp[data-demo] .experience-column article,
+    #demoApp[data-demo] .demo-task,
+    #demoApp[data-demo] .demo-cart-item,
+    #demoApp[data-demo] .demo-product { background: var(--app-surface); border-color: var(--app-border); }
+    #demoApp[data-demo] .experience-table th { background: var(--app-soft); }
+    #demoApp[data-demo] .experience-column { background: var(--app-soft); }
+    #demoApp[data-demo] .experience-pills span,
+    #demoApp[data-demo] .demo-chips span { background: var(--app-soft); color: var(--app-accent); }
+    #demoApp[data-demo] .demo-btn:hover,
+    #demoApp[data-demo] .demo-btn.selected { border-color: var(--app-accent); background: var(--app-soft); color: var(--app-accent); }
+    #demoApp[data-demo] .demo-btn.primary { border-color: var(--app-accent); background: var(--app-accent); color: #fff; }
+    #demoApp[data-demo] .demo-btn.primary:hover { filter: brightness(.94); }
+    #demoApp[data-demo] .demo-bars { background: var(--app-surface); }
+    #demoApp[data-demo] .demo-bars i { background: var(--app-chart); }
+    #demoApp[data-demo] .demo-progress span { background: var(--app-progress); }
+    #demoApp[data-demo] .demo-task input { accent-color: var(--app-accent); }
+    #demoApp[data-demo] .experience-status { background: var(--app-status-soft); color: var(--app-status); }
+    #demoApp[data-demo] .demo-field { color: var(--app-accent); }
+    #demoApp[data-demo] .demo-field input,
+    #demoApp[data-demo] .demo-field select { border-color: var(--app-border); }
+    #demoApp[data-demo] .demo-rich-content small,
+    #demoApp[data-demo] .experience-eyebrow { color: var(--app-accent); }
+    #demoApp[data-demo] :focus-visible { outline-color: var(--app-accent); }
+    #demoApp[data-demo="appointment"] .demo-btn.primary { border-radius: 999px; }
+    #demoApp[data-demo="shop"] .demo-product { border-radius: 15px; }
+    #demoApp[data-demo="shop"] .demo-product-photo { border-radius: 11px; }
+    #demoApp[data-demo="learning"] .demo-progress { height: 11px; background: #e6e0fa; }
+    #demoApp[data-demo="tasks"] .experience-column:nth-child(1) { background: #fff1dd; }
+    #demoApp[data-demo="tasks"] .experience-column:nth-child(2) { background: #e5f0fc; }
+    #demoApp[data-demo="tasks"] .experience-column:nth-child(3) { background: #e5f3e8; }
+    .demo-rich-panel { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .demo-rich-panel:hover { transform: translateY(-2px); border-color: rgba(117,80,200,.24); box-shadow: 0 8px 20px rgba(69,83,133,.08); }
+    .demo-feature-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; padding: 0; margin: 18px 0 0; list-style: none; }
+    .demo-feature-list li { position: relative; padding: 12px 13px 12px 34px; border: 1px solid var(--line); border-radius: 10px; background: rgba(255,255,255,.86); color: #4f5c76; font-size: 12px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .demo-feature-list li:hover { transform: translateX(3px); border-color: rgba(72,185,118,.35); box-shadow: 0 5px 15px rgba(69,83,133,.07); }
+    .demo-feature-list li::before { content: "✓"; position: absolute; left: 13px; color: #328347; font-weight: 600; }
+    .demo-page-footer { margin-top: 30px; padding-top: 17px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    .demo-app { padding: 16px; border: 1px solid rgba(67,81,120,.12); border-radius: 14px; background: #f7f8fc; }
+    .demo-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px; }
+    .demo-toolbar strong { font-size: 13px; font-weight: 500; }
+    .demo-toolbar small, .demo-muted { color: var(--muted); font-size: 11px; }
+    .demo-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .demo-btn { min-height: 34px; padding: 6px 12px; border: 1px solid rgba(67,81,120,.15); border-radius: 9px; background: #fff; color: #485671; font-size: 11px; cursor: pointer; transition: .18s ease; }
+    .demo-btn:hover, .demo-btn.selected { border-color: #9682d5; background: #f1edfc; color: #6548b1; }
+    .demo-btn.primary { border-color: #5b4aa5; background: #6552b5; color: #fff; }
+    .demo-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .demo-stat { padding: 12px; border: 1px solid rgba(67,81,120,.1); border-radius: 10px; background: #fff; }
+    .demo-stat small { display: block; color: var(--muted); font-size: 10px; }
+    .demo-stat strong { display: block; margin-top: 4px; font-size: 17px; font-weight: 500; }
+    .demo-stat em { color: #328347; font-size: 10px; font-style: normal; }
+    .demo-bars { height: 92px; display: flex; align-items: end; gap: 8px; margin-top: 12px; padding: 10px 12px 0; border-radius: 10px; background: #fff; }
+    .demo-bars i { flex: 1; min-width: 6px; height: var(--bar-height); border-radius: 5px 5px 0 0; background: var(--rainbow); opacity: .8; animation: demo-bar-rise .55s ease both; transition: height .25s ease; }
+    .demo-bars i:nth-child(2) { animation-delay: .04s; } .demo-bars i:nth-child(3) { animation-delay: .08s; } .demo-bars i:nth-child(4) { animation-delay: .12s; } .demo-bars i:nth-child(5) { animation-delay: .16s; } .demo-bars i:nth-child(6) { animation-delay: .2s; } .demo-bars i:nth-child(7) { animation-delay: .24s; }
+    @keyframes demo-bar-rise { from { height: 0; opacity: .25; } to { height: var(--bar-height); opacity: .82; } }
+    .demo-rich-panel { display: grid; grid-template-columns: minmax(0,.9fr) 1.1fr; overflow: hidden; margin-top: 12px; border: 1px solid rgba(67,81,120,.1); border-radius: 11px; background: #fff; }
+    .demo-rich-panel > img { width: 100%; height: 100%; min-height: 135px; display: block; object-fit: cover; transition: transform .45s ease; }
+    .demo-rich-panel:hover > img { transform: scale(1.045); }
+    .demo-rich-content { display: flex; flex-direction: column; justify-content: center; padding: 15px 17px; }
+    .demo-rich-content small { color: #7550c8; font-size: 9px; font-weight: 500; letter-spacing: .8px; }
+    .demo-rich-content h3 { margin: 5px 0; font-size: 14px; font-weight: 500; }
+    .demo-rich-content p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
+    .demo-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+    .demo-chips span { padding: 4px 7px; border-radius: 6px; background: #f1edfc; color: #6548b1; font-size: 9px; }
+    .demo-form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .demo-field { display: grid; gap: 5px; color: #54617a; font-size: 11px; }
+    .demo-field input, .demo-field select { width: 100%; min-height: 38px; padding: 7px 10px; border: 1px solid rgba(67,81,120,.18); border-radius: 8px; background: #fff; color: var(--text); font: inherit; }
+    .demo-range { width: 100%; accent-color: #7153c4; }
+    .demo-product-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; }
+    .demo-product { display: flex; flex-direction: column; gap: 7px; padding: 11px; border: 1px solid rgba(67,81,120,.1); border-radius: 10px; background: #fff; transition: transform .2s ease, box-shadow .2s ease; }
+    .demo-product[hidden] { display: none; }
+    .demo-product:hover { transform: translateY(-3px); box-shadow: 0 9px 20px rgba(69,83,133,.12); }
+    .demo-product-icon { display: grid; min-height: 52px; place-items: center; border-radius: 8px; background: linear-gradient(130deg,#ffe6db,#fff1ce,#e4f6e8,#e4f4ff,#f0e7ff); font-size: 23px; }
+    .demo-product-photo { width: 100%; height: 112px; display: block; border-radius: 8px; object-fit: cover; transition: transform .35s ease; }
+    .demo-product:hover .demo-product-photo { transform: scale(1.035); }
+    .demo-product strong { font-size: 11px; font-weight: 500; }
+    .demo-product small { color: var(--muted); font-size: 10px; }
+    .demo-progress { height: 8px; overflow: hidden; border-radius: 99px; background: #e6e9f2; }
+    .demo-progress span { height: 100%; display: block; border-radius: inherit; background: var(--rainbow); transition: width .25s ease; }
+    .demo-task-list { display: grid; gap: 7px; margin: 11px 0; }
+    .demo-task { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid rgba(67,81,120,.1); border-radius: 8px; background: #fff; font-size: 11px; }
+    .demo-task input { accent-color: #6552b5; }
+    .demo-task.done span { color: #8a94a8; text-decoration: line-through; }
+    .demo-status { min-height: 17px; margin: 9px 0 0; color: #328347; font-size: 11px; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .project-grid { scroll-behavior: auto; }
+      .dashboard, .dashboard::after, .float-note, .project-card, .why-card { animation: none; transition: none; }
+      .dashboard-wrap:hover .dashboard, .project-card:hover, .why-card:hover { transform: none; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { gap: 27px; grid-template-columns: 1fr .95fr; }
+      .hero { padding: 66px 0; }
+      .dashboard { padding: 14px; }
+      .admin-layout { grid-template-columns: 1fr; gap: 24px; }
+      .admin-copy { max-width: 680px; }
+      .project-grid { gap: 13px; }
+      .project-card { flex-basis: calc((100% - 13px) / 2); }
+      .project-image { height: 160px; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .packages-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2,1fr); }
+      .faq-layout { grid-template-columns: 1fr; gap: 22px; }
+      .faq-intro { position: static; }
+      .trust-inner { flex-wrap: wrap; justify-content: center; }
+      .business-grid { grid-template-columns: 1fr; }
+      .engagement-note { grid-template-columns: repeat(2,1fr); }
+      .trust-label { max-width: none; width: 100%; text-align: center; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 36px, 520px); }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .menu-toggle svg { width: 19px; }
+      .nav-links {
+        position: absolute; top: 65px; left: 0; right: 0; display: none; align-items: stretch; gap: 0;
+        padding: 8px 18px 16px; border-bottom: 1px solid rgba(55,215,255,.22); background: rgba(2,9,24,.98);
+      }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 6px; }
+      .nav > .button { display: none; }
+      .hero { padding: 55px 0 50px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .tech-visual { min-height: 220px; }
+      .tech-visual img { min-height: 220px; }
+      h1 { max-width: 450px; font-size: clamp(39px, 10vw, 55px); }
+      .hero-copy { font-size: 14px; }
+      .admin-preview, .admin-preview:hover { transform: none; }
+      .admin-window { grid-template-columns: 1fr; }
+      .admin-sidebar { padding: 10px; }
+      .admin-sidebar-title { display: none; }
+      .admin-sidebar-nav { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+      .admin-tab { display: block; padding: 7px 3px; text-align: center; font-size: 8px; }
+      .admin-tab span { display: block; margin: 0 auto 3px; }
+      .admin-main { padding: 12px; }
+      .admin-overview-grid { grid-template-columns: 1fr 1fr; }
+      .dashboard-wrap { max-width: 500px; padding: 4px 10px 14px 4px; margin: 2px auto 0; perspective: none; transform-style: flat; }
+      .dashboard { transform: none; }
+      .dashboard-wrap:hover .dashboard { transform: none; }
+      .dashboard-wrap:hover .dashboard::after { animation: none; }
+      .dash-top, .dash-body { transform: none; }
+      .float-note { translate: none; }
+      .float-note { right: -1px; bottom: 3px; }
+      .trust-strip { padding: 18px 0; }
+      .trust-inner { gap: 15px 23px; }
+      .engagement-note { grid-template-columns: 1fr; }
+      .trust-logo { font-size: 13px; }
+      .section { padding: 66px 0; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 23px; }
+      .project-grid { gap: 14px; scroll-padding-inline: 4px; }
+      .project-card { flex-basis: 100%; }
+      .project-image { height: 205px; }
+      .project-content p { min-height: 0; }
+      .services-grid { gap: 10px; }
+      .packages-grid { grid-template-columns: 1fr; gap: 10px; }
+      .service-card { min-height: 0; padding: 15px; }
+      .service-card-image { width: calc(100% + 30px); height: 112px; margin: -15px -15px 14px; }
+      .package-card { min-height: 0; padding: 18px; }
+      .package-note { align-items: flex-start; flex-direction: column; }
+      .why-grid { gap: 10px; }
+      .why-card { min-height: 0; padding: 15px; }
+      .outcome-band { align-items: flex-start; flex-direction: column; }
+      .faq-section { padding-top: 50px; }
+      .faq-item summary { padding: 14px 43px 14px 14px; font-size: 12px; }
+      .faq-answer { padding: 0 14px 14px; }
+      .process { grid-template-columns: repeat(2,1fr); gap: 25px 16px; }
+      .cta-section { padding-bottom: 60px; }
+      .cta-box { align-items: flex-start; flex-direction: column; padding: 26px 23px; gap: 18px; }
+      .cta-box h2 { font-size: 23px; }
+      .footer-main { flex-direction: column; }
+      .copyright { flex-direction: column; gap: 5px; }
+      .demo-page-shell { width: min(100% - 36px, 520px); }
+      .experience-header { align-items: flex-start; flex-direction: column; }
+      .experience-nav { width: 100%; justify-content: flex-start; }
+      .experience-welcome { align-items: flex-start; }
+      .experience-welcome img { width: 82px; height: 78px; }
+      .experience-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .experience-card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .experience-board { grid-template-columns: 1fr; }
+      .demo-page-nav { min-height: 64px; }
+      .demo-page-brand { font-size: 12px; }
+      .demo-case-hero { grid-template-columns: 1fr; gap: 17px; padding: 29px 0 20px; }
+      .demo-case-image { height: 190px; }
+      .demo-detail-grid { grid-template-columns: 1fr; gap: 8px; margin-bottom: 24px; }
+      .demo-live { padding: 14px; }
+      .demo-live-head { align-items: flex-start; flex-direction: column; }
+      .demo-live-head h2, .demo-feature-title { font-size: 21px; }
+      .demo-feature-list { grid-template-columns: 1fr; }
+      .demo-app { padding: 11px; }
+      .demo-stats { grid-template-columns: repeat(2,1fr); }
+      .demo-product-grid { grid-template-columns: 1fr; }
+      .demo-product { display: flex; flex-direction: column; align-items: stretch; }
+      .demo-product-photo { width: 100%; height: 150px; }
+      .demo-product-icon { min-height: 42px; }
+      .demo-rich-panel { grid-template-columns: 1fr; }
+      .demo-rich-panel > img { height: 150px; min-height: 0; }
+      .demo-form-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    .admin-exit { display: none; align-items: center; gap: 6px; color: #806b45; font-size: 10px; white-space: nowrap; }
+    html.admin-demo-mode body { min-height: 100vh; background: #f3f4f7; }
+    html.admin-demo-mode body > .topbar,
+    html.admin-demo-mode body > footer,
+    html.admin-demo-mode body > main.demo-page,
+    html.admin-demo-mode body > main:not(.demo-page) > section:not(.admin-section) { display: none; }
+    html.admin-demo-mode body > main:not(.demo-page) { min-height: 100vh; }
+    html.admin-demo-mode .admin-section { min-height: 100vh; padding: 20px 0; border: 0; background: #f3f4f7; }
+    html.admin-demo-mode .admin-section > .container { width: min(1440px, calc(100% - 48px)); }
+    html.admin-demo-mode .admin-section > .container > .section-title,
+    html.admin-demo-mode .admin-copy { display: none; }
+    html.admin-demo-mode .admin-layout { display: block; margin: 0; }
+    html.admin-demo-mode .admin-preview,
+    html.admin-demo-mode .admin-preview:hover { width: 100%; min-height: calc(100vh - 40px); transform: none; border-radius: 16px; box-shadow: 0 14px 40px rgba(48,38,78,.1); }
+    html.admin-demo-mode .admin-chrome { min-height: 56px; padding: 0 22px; }
+    html.admin-demo-mode .admin-exit { display: inline-flex; }
+    html.admin-demo-mode .admin-window { grid-template-columns: 220px minmax(0,1fr); min-height: calc(100vh - 96px); }
+    html.admin-demo-mode .admin-sidebar { padding: 24px 16px; }
+    html.admin-demo-mode .admin-sidebar-title { display: block; }
+    html.admin-demo-mode .admin-sidebar-nav { gap: 8px; }
+    html.admin-demo-mode .admin-tab { padding: 12px; }
+    html.admin-demo-mode .admin-main { padding: 28px; }
+    html.admin-demo-mode .admin-sidebar-title { font-size: 10px; }
+    html.admin-demo-mode .admin-tab { font-size: 13px; }
+    html.admin-demo-mode .admin-tab span { font-size: 15px; }
+    html.admin-demo-mode .admin-main-head h3 { font-size: 24px; }
+    html.admin-demo-mode .admin-overline { font-size: 10px; }
+    html.admin-demo-mode .admin-stat { padding: 17px; }
+    html.admin-demo-mode .admin-stat small { font-size: 11px; }
+    html.admin-demo-mode .admin-stat strong { font-size: 25px; }
+    html.admin-demo-mode .admin-stat em { font-size: 10px; }
+    html.admin-demo-mode .admin-widget { padding: 15px; }
+    html.admin-demo-mode .admin-widget-title { font-size: 12px; }
+    html.admin-demo-mode .admin-mini-row,
+    html.admin-demo-mode .admin-activity-row { font-size: 11px; }
+    html.admin-demo-mode .admin-mini-row button,
+    html.admin-demo-mode .admin-quick-actions button { font-size: 11px; }
+    html.admin-demo-mode .admin-chart { height: 170px; }
+    @media (max-width: 680px) {
+      html.admin-demo-mode .admin-section { padding: 8px 0; }
+      html.admin-demo-mode .admin-section > .container { width: calc(100% - 20px); }
+      html.admin-demo-mode .admin-preview,
+      html.admin-demo-mode .admin-preview:hover { min-height: calc(100vh - 16px); border-radius: 12px; }
+      html.admin-demo-mode .admin-chrome { min-height: 46px; gap: 6px; padding: 0 10px; font-size: 8px; }
+      html.admin-demo-mode .admin-window { grid-template-columns: 1fr; min-height: calc(100vh - 62px); }
+      html.admin-demo-mode .admin-sidebar { padding: 9px; }
+      html.admin-demo-mode .admin-sidebar-title { display: none; }
+      html.admin-demo-mode .admin-sidebar-nav { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
+      html.admin-demo-mode .admin-tab { display: block; padding: 7px 3px; text-align: center; font-size: 8px; }
+      html.admin-demo-mode .admin-tab span { display: block; margin: 0 auto 3px; }
+      html.admin-demo-mode .admin-main { padding: 12px; }
+      html.admin-demo-mode .admin-exit { font-size: 8px; }
+    }
+  </style>
+  <script>
+    if (new URLSearchParams(window.location.search).get("adminDemo") === "1") {
+      document.documentElement.classList.add("admin-demo-mode");
+    }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav container" aria-label="เมนูหลัก">
+      <a class="brand" href="#home" aria-label="Pun Digital Solution หน้าแรก">
+        <img class="brand-logo" src="./assets/pun-logo.png" alt="Pun Digital Solution" width="1100" height="275">
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">หน้าแรก</a><a href="#work">ผลงาน</a><a href="#solutions">โซลูชัน</a><a href="#why-us">ทำไมต้องเรา</a><a href="#services">บริการ</a><a href="#packages">แพ็กเกจ</a><a href="#process">ขั้นตอนทำงาน</a><a href="#faq">คำถามที่พบบ่อย</a>
+      </div>
+      <a class="button" href="#contact">คุยเรื่องโปรเจกต์ <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Empowering Your Business Through Digital Innovation</div>
+          <h1>นวัตกรรมดิจิทัล<br>เพื่อขับเคลื่อน<br><span class="gradient">ธุรกิจของคุณ</span></h1>
+          <p class="hero-copy">Pun Digital Solution วางระบบ พัฒนาเว็บไซต์ แอปพลิเคชัน และระบบหลังบ้าน พร้อมขยายสู่ AI และ Cloud เพื่อช่วยให้ธุรกิจทำงานง่ายขึ้น ลดขั้นตอนซ้ำ และเติบโตอย่างยั่งยืน</p>
+          <div class="hero-actions">
+            <a class="button" href="#work">ดูผลงานของเรา <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="button button-quiet" href="#services">สำรวจบริการ</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatars" aria-hidden="true"><span class="avatar">น</span><span class="avatar">พ</span><span class="avatar">ม</span><span class="avatar">ก</span></div>
+            <span>เน้นโจทย์ธุรกิจเป็นหลัก</span><span class="proof-divider"></span><span>รองรับการขยายในอนาคต</span>
+          </div>
+        </div>
+        <div class="tech-visual" aria-label="ภาพเทคโนโลยีดิจิทัลและการเชื่อมต่อทั่วโลก">
+          <img src="./assets/pun-hero-tech.png" alt="เครือข่ายดิจิทัลและเทคโนโลยีที่เชื่อมต่อธุรกิจ" width="660" height="288">
+          <span class="tech-visual-caption">Digital infrastructure for your business</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="ประเภทธุรกิจที่เราให้บริการ">
+      <div class="container trust-inner">
+        <div class="trust-label"><strong>โฟกัสตลาด</strong>ร้านอาหาร · คาเฟ่ · ธุรกิจบริการ</div>
+        <div class="trust-item"><strong>เข้าใจโจทย์</strong><span>สำรวจปัญหาและกระบวนการจริง</span></div>
+        <div class="trust-item"><strong>วางขอบเขต</strong><span>ราคาและงานส่งมอบชัดเจน</span></div>
+        <div class="trust-item"><strong>ปลอดภัย</strong><span>สิทธิ์เข้าถึง สำรองข้อมูล และ PDPA</span></div>
+        <div class="trust-item"><strong>ดูแลต่อเนื่อง</strong><span>บำรุงรักษาและปรับปรุงตามสัญญา</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title"><div class="eyebrow">Selected projects</div><h2>ผลงานที่ออกแบบมา<br>เพื่อสร้างความแตกต่าง</h2><p>เลือกชมผลงานแล้วกดทดลองเดโม เพื่อสัมผัสตัวอย่างการใช้งานจริงของแต่ละโปรเจกต์</p></div>
+          <a class="text-link" href="#contact">มีไอเดียในใจไหม? คุยกับเรา <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="filter-row" role="group" aria-label="กรองหมวดหมู่ผลงาน">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">ทั้งหมด</button>
+          <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">เว็บไซต์</button>
+          <button class="filter-btn" type="button" data-filter="app" aria-pressed="false">แอปพลิเคชัน</button>
+          <button class="filter-btn" type="button" data-filter="dashboard" aria-pressed="false">แดชบอร์ด</button>
+        </div>
+        <div class="project-carousel" id="projectCarouselRegion">
+        <div class="project-grid" id="projectCarousel" role="region" aria-label="สไลด์แสดงผลงาน" aria-roledescription="carousel" tabindex="0">
+          <article class="project-card" data-category="dashboard">
+            <div class="project-image"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="ภาพตัวอย่างแดชบอร์ดวิเคราะห์ข้อมูลธุรกิจ" loading="lazy"><span class="project-type">Dashboard</span></div>
+            <div class="project-content"><h3>NEXUS Analytics</h3><p>แดชบอร์ดวิเคราะห์ข้อมูลธุรกิจที่ซับซ้อน ให้เข้าใจง่ายในมุมมองเดียว</p><div class="project-meta"><div class="project-tags"><span>UI/UX</span><span>Dashboard</span></div><a class="preview-btn" href="?demo=analytics" data-demo="analytics" target="_blank" rel="noopener" aria-label="เปิดเดโม NEXUS Analytics ในแท็บใหม่">เปิดเดโม <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+          </article>
+          <article class="project-card" data-category="web">
+            <div class="project-image"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="ภาพตัวอย่างเว็บไซต์ธุรกิจดิจิทัล" loading="lazy"><span class="project-type">Business website</span></div>
+            <div class="project-content"><h3>Orbit Finance</h3><p>เว็บไซต์ฟินเทคยุคใหม่ นำเสนอข้อมูลการเงินให้ชัดเจน เข้าถึงได้ทุกอุปกรณ์</p><div class="project-meta"><div class="project-tags"><span>Website</span><span>Responsive</span></div><a class="preview-btn" href="?demo=finance" data-demo="finance" target="_blank" rel="noopener" aria-label="เปิดเดโม Orbit Finance ในแท็บใหม่">เปิดเดโม <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+          </article>
+          <article class="project-card" data-category="app">
+            <div class="project-image"><img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="ภาพตัวอย่างแอปพลิเคชันบนสมาร์ตโฟน" loading="lazy"><span class="project-type">Mobile application</span></div>
+            <div class="project-content"><h3>MedCare Connect</h3><p>แอปสุขภาพที่เชื่อมผู้ใช้งานกับบริการดูแลสุขภาพได้อย่างเป็นมิตร</p><div class="project-meta"><div class="project-tags"><span>Mobile app</span><span>UX</span></div><a class="preview-btn" href="?demo=appointment" data-demo="appointment" target="_blank" rel="noopener" aria-label="เปิดเดโม MedCare Connect ในแท็บใหม่">เปิดเดโม <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+          </article>
+          <article class="project-card" data-category="web">
+            <div class="project-image"><img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="ภาพตัวอย่างร้านค้าออนไลน์" loading="lazy"><span class="project-type">E-commerce</span></div>
+            <div class="project-content"><h3>NOVA / SHOP</h3><p>ร้านค้าออนไลน์สีสันสดใส เลือกสินค้าและจัดการตะกร้าได้อย่างสะดวก</p><div class="project-meta"><div class="project-tags"><span>Website</span><span>E-commerce</span></div><a class="preview-btn" href="?demo=shop" data-demo="shop" target="_blank" rel="noopener" aria-label="เปิดเดโม NOVA Shop ในแท็บใหม่">เปิดเดโม <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+          </article>
+          <article class="project-card" data-category="app">
+            <div class="project-image"><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="ภาพตัวอย่างแพลตฟอร์มการเรียนออนไลน์" loading="lazy"><span class="project-type">Learning app</span></div>
+            <div class="project-content"><h3>EduFlow</h3><p>แพลตฟอร์มเรียนออนไลน์ ติดตามบทเรียนและความคืบหน้าได้ทุกเวลา</p><div class="project-meta"><div class="project-tags"><span>Education</span><span>Mobile app</span></div><a class="preview-btn" href="?demo=learning" data-demo="learning" target="_blank" rel="noopener" aria-label="เปิดเดโม EduFlow ในแท็บใหม่">เปิดเดโม <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+          </article>
+          <article class="project-card" data-category="dashboard">
+            <div class="project-image"><img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="ภาพตัวอย่างบอร์ดติดตามงานของทีม" loading="lazy"><span class="project-type">Team dashboard</span></div>
+            <div class="project-content"><h3>TaskFlow Workspace</h3><p>แดชบอร์ดจัดการงานทีม เพิ่มงานและติดตามสถานะได้ในบอร์ดเดียว</p><div class="project-meta"><div class="project-tags"><span>Dashboard</span><span>Productivity</span></div><a class="preview-btn" href="?demo=tasks" data-demo="tasks" target="_blank" rel="noopener" aria-label="เปิดเดโม TaskFlow Workspace ในแท็บใหม่">เปิดเดโม <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+          </article>
+        </div>
+        <div class="carousel-controls" role="group" aria-label="ควบคุมสไลด์ผลงาน">
+          <div class="carousel-info">
+            <span class="carousel-status" id="projectSlideStatus" aria-live="off" aria-atomic="true">01–03 / 06</span>
+            <span class="carousel-autoplay" id="projectAutoplayStatus">เลื่อนอัตโนมัติ · แตะเพื่อหยุด</span>
+          </div>
+          <div class="carousel-actions">
+            <button class="carousel-button" id="projectPrev" type="button" aria-label="เลื่อนดูผลงานก่อนหน้า" disabled><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="carousel-button" id="projectNext" type="button" aria-label="เลื่อนดูผลงานถัดไป"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-title"><div class="eyebrow">One Company, Complete Digital Solutions</div><h2>Technology Partner<br>สำหรับธุรกิจของคุณ</h2><p>ตั้งแต่วางแผนระบบ ออกแบบ พัฒนา เชื่อมต่อ และดูแลต่อเนื่อง เพื่อแก้ปัญหาจริง ลดขั้นตอนซ้ำ และขยายธุรกิจได้อย่างมีระบบ</p></div>
+        <div class="services-grid">
+          <article class="service-card"><img class="service-card-image" src="./assets/pdf-website-development-hires.png" alt="ตัวอย่างเว็บไซต์และระบบดิจิทัลสำหรับธุรกิจ" loading="lazy"><h3>Website Development</h3><p>เว็บไซต์ธุรกิจ ร้านค้าออนไลน์ และหน้าจองคิว/จองโต๊ะ ที่ใช้งานง่ายบนมือถือ พร้อมรองรับการสั่งซื้อและนำลูกค้าเข้าสู่บริการ</p></article>
+          <article class="service-card"><img class="service-card-image" src="./assets/pdf-app-development-hires.png" alt="ตัวอย่างแอปพลิเคชันสำหรับธุรกิจ" loading="lazy"><h3>Application Development</h3><p>พัฒนาเว็บแอปและแอปสำหรับสมาชิก สั่งซื้อ จองคิว สะสมแต้ม และการทำงานของพนักงาน ตามกระบวนการจริงของธุรกิจ</p></article>
+          <article class="service-card"><img class="service-card-image" src="./assets/pdf-it-maintenance-hires.png" alt="ทีมดูแลระบบและเซิร์ฟเวอร์" loading="lazy"><h3>IT Maintenance &amp; Support</h3><p>ดูแลเว็บไซต์ เซิร์ฟเวอร์ ฐานข้อมูล สำรองข้อมูล อัปเดตระบบ ตรวจสอบความปลอดภัย และแก้ปัญหาทางเทคนิคต่อเนื่อง</p></article>
+          <article class="service-card"><img class="service-card-image" src="./assets/pdf-business-automation-hires.png" alt="ระบบวิเคราะห์และทำงานอัตโนมัติ" loading="lazy"><h3>Business Automation</h3><p>เชื่อมเว็บไซต์ ออเดอร์ สต๊อก ขนส่ง และข้อมูลลูกค้าเข้าด้วยกัน พร้อมสร้าง Workflow อัตโนมัติให้ทำงานน้อยลงและแม่นยำขึ้น</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section packages-section" id="packages">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title"><div class="eyebrow">Starting packages</div><h2>เริ่มต้นด้วยขอบเขตชัดเจน<br>แล้วขยายตามธุรกิจ</h2><p>ราคาเริ่มต้นสำหรับงานขนาดเล็กถึงกลาง ใช้เป็นกรอบวางแผนและปรับตามจำนวนหน้า ฟังก์ชัน และการเชื่อมต่อจริง</p></div>
+          <a class="text-link" href="#contact">ขอประเมินขอบเขต <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="packages-grid">
+          <article class="package-card">
+            <span class="package-label">Online presence</span><h3>Landing Page</h3><p>หน้าเว็บสำหรับแนะนำบริการหรือโปรโมชันที่เน้นการติดต่อและแปลงผู้สนใจ</p>
+            <div class="package-price">8,900 <small>บาทเริ่มต้น</small></div>
+            <ul class="package-list"><li>หน้าจอมือถือและเดสก์ท็อป</li><li>เนื้อหาและปุ่มติดต่อหลัก</li><li>ทดสอบการแสดงผลพื้นฐาน</li></ul>
+            <a class="text-link" href="#contact">คุยขอบเขตงาน <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="package-card featured">
+            <span class="package-label">Most popular</span><h3>เว็บไซต์คาเฟ่พร้อมเมนู</h3><p>เว็บไซต์ร้านที่แสดงเมนู โปรโมชั่น แผนที่ และช่องทางติดต่อได้ชัดเจน</p>
+            <div class="package-price">19,900 <small>บาทเริ่มต้น</small></div>
+            <ul class="package-list"><li>หน้าแนะนำ เมนู และบริการ</li><li>QR Code / ปุ่มติดต่อ</li><li>รองรับมือถือและ SEO พื้นฐาน</li></ul>
+            <a class="text-link" href="#contact">คุยขอบเขตงาน <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="package-card">
+            <span class="package-label">Booking &amp; queue</span><h3>ระบบจองคิว / จองโต๊ะ</h3><p>ให้ลูกค้าจองเวลาหรือโต๊ะผ่านมือถือ พร้อมข้อมูลที่ทีมงานตรวจสอบได้ง่าย</p>
+            <div class="package-price">25,000 <small>บาทเริ่มต้น</small></div>
+            <ul class="package-list"><li>ฟอร์มจองและตารางเวลา</li><li>ยืนยันสถานะจอง</li><li>แดชบอร์ดตรวจสอบเบื้องต้น</li></ul>
+            <a class="text-link" href="#contact">คุยขอบเขตงาน <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+          <article class="package-card">
+            <span class="package-label">Operations</span><h3>ระบบจัดการหลังร้าน</h3><p>เริ่มจากออเดอร์ เมนู สต๊อก และรายงานที่เจ้าของร้านใช้ตรวจสอบได้จริง</p>
+            <div class="package-price">39,000 <small>บาทเริ่มต้น</small></div>
+            <ul class="package-list"><li>จัดการเมนูและออเดอร์</li><li>สต๊อกวัตถุดิบและรายงาน</li><li>สิทธิ์ผู้ใช้และการอบรมเริ่มต้น</li></ul>
+            <a class="text-link" href="#contact">คุยขอบเขตงาน <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </article>
+        </div>
+        <div class="package-note"><span><strong>ดูแลระบบหลังส่งมอบ:</strong> ตรวจสอบ สำรองข้อมูล อัปเดต และแก้ปัญหาทางเทคนิค ตามขอบเขตสัญญา</span><span><strong>เริ่มต้น 1,500–5,000 บาท/เดือน</strong></span></div>
+      </div>
+    </section>
+
+    <section class="section admin-section" id="admin">
+      <div class="container">
+        <div class="section-title">
+          <div class="eyebrow">Easy-to-use management</div>
+          <h2>ระบบหลังบ้านที่ดี<br>ทำให้คุณจัดการเองได้</h2>
+          <p>เราสร้างระบบจัดการที่ใช้งานง่ายด้วยเครื่องมือทันสมัย ให้คุณอัปเดตเว็บไซต์และจัดการงานประจำวันได้เอง โดยไม่ต้องแก้โค้ด</p>
+        </div>
+        <div class="admin-layout">
+          <div class="admin-copy">
+            <span class="admin-highlight"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> ออกแบบเพื่อให้เจ้าของธุรกิจใช้ได้จริง</span>
+            <p>จัดการข้อมูลสำคัญจากหน้าจอเดียว เห็นผลทันที และทำงานเองได้อย่างมั่นใจ ทีมงานช่วยวางระบบให้เหมาะกับรูปแบบธุรกิจของคุณ</p>
+            <div class="admin-benefits">
+              <div class="admin-benefit"><span>01</span><div><strong>อัปเดตเนื้อหาได้ทันที</strong><small>แก้ข้อความและดูตัวอย่างก่อนนำไปใช้จริง</small></div></div>
+              <div class="admin-benefit"><span>02</span><div><strong>จัดการสินค้าและคำสั่งซื้อ</strong><small>เพิ่มรายการ ปรับสถานะ และติดตามงานได้ง่าย</small></div></div>
+              <div class="admin-benefit"><span>03</span><div><strong>ใช้งานง่าย ไม่ต้องเขียนโค้ด</strong><small>เครื่องมือชัดเจน รองรับการใช้งานบนมือถือ</small></div></div>
+            </div>
+            <a class="button" href="./index.html?adminDemo=1#adminPreview" target="_blank" rel="noopener" aria-label="เปิดระบบหลังบ้านแบบเต็มจอในแท็บใหม่">ลองใช้ระบบหลังบ้าน <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <p class="admin-note">เดโมนี้ใช้ข้อมูลจำลอง การเปลี่ยนแปลงจะแสดงเฉพาะในหน้านี้</p>
+          </div>
+
+          <div class="admin-preview" id="adminPreview" aria-label="ตัวอย่างระบบจัดการหลังบ้าน">
+            <div class="admin-chrome">
+              <span class="admin-chrome-brand"><span class="admin-chrome-mark">P</span> PUN DIGITAL CMS</span>
+              <span>ตัวอย่างระบบจัดการ</span>
+              <span class="admin-preview-state">พร้อมใช้งาน</span>
+              <a class="admin-exit" href="./index.html#admin">← กลับเว็บไซต์</a>
+            </div>
+            <div class="admin-window" id="adminDemo">
+              <aside class="admin-sidebar">
+                <p class="admin-sidebar-title">WORKSPACE</p>
+                <nav class="admin-sidebar-nav" aria-label="เมนูระบบหลังบ้าน">
+                  <button class="admin-tab active" type="button" data-admin-tab="overview" aria-pressed="true"><span>◫</span>ภาพรวม</button>
+                  <button class="admin-tab" type="button" data-admin-tab="products" aria-pressed="false"><span>▤</span>สินค้า</button>
+                  <button class="admin-tab" type="button" data-admin-tab="content" aria-pressed="false"><span>✎</span>เนื้อหา</button>
+                  <button class="admin-tab" type="button" data-admin-tab="orders" aria-pressed="false"><span>▣</span>คำสั่งซื้อ</button>
+                </nav>
+              </aside>
+              <div class="admin-main">
+                <div class="admin-main-head">
+                  <div><span class="admin-overline">PUN DIGITAL · STORE MANAGER</span><h3 id="adminPanelTitle">ภาพรวมระบบ</h3></div>
+                  <span class="admin-live">ข้อมูลตัวอย่าง</span>
+                </div>
+                <section class="admin-panel" data-admin-panel="overview">
+                  <div class="admin-stats">
+                    <div class="admin-stat"><small>สินค้าทั้งหมด</small><strong id="adminProductTotal">3</strong><em>จัดการได้เอง</em></div>
+                    <div class="admin-stat"><small>กำลังแสดง</small><strong id="adminActiveProducts">3</strong><em>พร้อมให้ลูกค้าดู</em></div>
+                    <div class="admin-stat"><small>คำสั่งซื้อใหม่</small><strong>08</strong><em>ตรวจสอบได้ทันที</em></div>
+                  </div>
+                  <div class="admin-overview-grid">
+                    <div class="admin-widget">
+                      <div class="admin-widget-title"><span>รายการสินค้าล่าสุด</span><button type="button" data-admin-tab="products">จัดการ →</button></div>
+                      <div class="admin-mini-row"><span>กระเป๋า Everyday</span><span>฿1,290</span></div>
+                      <div class="admin-mini-row"><span>แก้วเซรามิก</span><span>฿450</span></div>
+                      <div class="admin-mini-row"><span>โคมไฟ Luna</span><span>฿1,590</span></div>
+                    </div>
+                    <div class="admin-widget admin-quick-actions">
+                      <div class="admin-widget-title">ทางลัด</div>
+                      <button type="button" data-admin-tab="content">✎　แก้ไขหน้าเว็บไซต์</button>
+                      <button type="button" data-admin-tab="orders">▣　ตรวจสอบคำสั่งซื้อ</button>
+                    </div>
+                  </div>
+                  <div class="admin-overview-lower">
+                    <div class="admin-widget">
+                      <div class="admin-widget-title"><span>ภาพรวมยอดขาย</span><span>7 วันที่ผ่านมา</span></div>
+                      <div class="admin-chart" role="img" aria-label="กราฟยอดขายตัวอย่าง 7 วัน">
+                        <span style="--bar-height:38%"></span><span style="--bar-height:55%"></span><span style="--bar-height:47%"></span><span style="--bar-height:72%"></span><span style="--bar-height:64%"></span><span style="--bar-height:83%"></span><span style="--bar-height:96%"></span>
+                      </div>
+                      <div class="admin-chart-labels"><span>จ.</span><span>อ.</span><span>พ.</span><span>พฤ.</span><span>ศ.</span><span>ส.</span><span>อา.</span></div>
+                    </div>
+                    <div class="admin-widget">
+                      <div class="admin-widget-title">กิจกรรมล่าสุด</div>
+                      <div class="admin-activity-row"><i></i><div>มีคำสั่งซื้อใหม่ #MW-2048<small>วันนี้ · 10:24 น.</small></div></div>
+                      <div class="admin-activity-row"><i></i><div>อัปเดตสินค้า กระเป๋า Everyday<small>วันนี้ · 09:40 น.</small></div></div>
+                      <div class="admin-activity-row"><i></i><div>แก้ไขเนื้อหาหน้าเว็บไซต์<small>เมื่อวาน · 16:18 น.</small></div></div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="admin-panel" data-admin-panel="products" hidden>
+                  <div class="admin-panel-heading"><span>เพิ่มสินค้าใหม่</span><span id="adminProductListCount">3 รายการ</span></div>
+                  <form class="admin-product-form" id="adminProductForm">
+                    <label class="admin-field">ชื่อสินค้า<input name="name" maxlength="40" placeholder="เช่น กระเป๋า Everyday" required></label>
+                    <label class="admin-field">ราคา (บาท)<input name="price" type="number" min="1" step="1" placeholder="1290" required></label>
+                    <button class="admin-mini-button primary" type="submit">+ เพิ่มสินค้า</button>
+                  </form>
+                  <div class="admin-product-list" id="adminProductList">
+                    <div class="admin-product-row"><strong>กระเป๋า Everyday</strong><span class="admin-product-price">฿1,290</span><button class="admin-toggle" type="button" data-admin-action="toggle-product" aria-pressed="true">แสดงบนเว็บ</button></div>
+                    <div class="admin-product-row"><strong>แก้วเซรามิก</strong><span class="admin-product-price">฿450</span><button class="admin-toggle" type="button" data-admin-action="toggle-product" aria-pressed="true">แสดงบนเว็บ</button></div>
+                    <div class="admin-product-row"><strong>โคมไฟ Luna</strong><span class="admin-product-price">฿1,590</span><button class="admin-toggle" type="button" data-admin-action="toggle-product" aria-pressed="true">แสดงบนเว็บ</button></div>
+                  </div>
+                </section>
+
+                <section class="admin-panel" data-admin-panel="content" hidden>
+                  <form class="admin-content-form" id="adminContentForm">
+                    <label class="admin-field">หัวข้อหน้าเว็บไซต์<input name="title" maxlength="60" value="ของดีไซน์ที่ใช่ สำหรับทุกวัน" required></label>
+                    <label class="admin-field">คำแนะนำสั้น ๆ<textarea name="description" maxlength="140" required>เลือกชมสินค้าไลฟ์สไตล์ที่ออกแบบอย่างตั้งใจ พร้อมส่งตรงถึงคุณ</textarea></label>
+                    <button class="admin-mini-button primary" type="submit">บันทึกและดูตัวอย่าง</button>
+                  </form>
+                  <div class="admin-content-preview"><small>ตัวอย่างบนเว็บไซต์</small><strong id="adminPreviewTitle">ของดีไซน์ที่ใช่ สำหรับทุกวัน</strong><p id="adminPreviewDescription">เลือกชมสินค้าไลฟ์สไตล์ที่ออกแบบอย่างตั้งใจ พร้อมส่งตรงถึงคุณ</p></div>
+                </section>
+
+                <section class="admin-panel" data-admin-panel="orders" hidden>
+                  <div class="admin-panel-heading"><span>คำสั่งซื้อที่ต้องติดตาม</span><span>ข้อมูลจำลอง</span></div>
+                  <div class="admin-order-list">
+                    <div class="admin-order-row"><div><strong>#MW-2048 · กระเป๋า Everyday</strong><small>คุณอริสา · วันนี้ 10:24</small></div><span class="admin-order-status">รอจัดส่ง</span><button class="admin-mini-button" type="button" data-admin-action="ship-order">จัดส่งแล้ว</button></div>
+                    <div class="admin-order-row"><div><strong>#MW-2047 · แก้วเซรามิก</strong><small>คุณธนา · วันนี้ 09:12</small></div><span class="admin-order-status is-complete">จัดส่งแล้ว</span><button class="admin-mini-button" type="button" disabled>เรียบร้อย</button></div>
+                    <div class="admin-order-row"><div><strong>#MW-2046 · โคมไฟ Luna</strong><small>คุณมีนา · เมื่อวาน</small></div><span class="admin-order-status">รอจัดส่ง</span><button class="admin-mini-button" type="button" data-admin-action="ship-order">จัดส่งแล้ว</button></div>
+                  </div>
+                </section>
+                <p class="admin-demo-status" id="adminDemoStatus" role="status" aria-live="polite">เลือกเมนูด้านซ้ายเพื่อเริ่มทดลองใช้งาน</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section business-section" id="solutions">
+      <div class="container">
+        <div class="section-title">
+          <div class="eyebrow">Practical digital solutions</div>
+          <h2>ตั้งแต่มีหน้าร้านออนไลน์<br>จนถึงระบบบริหารหลังบ้าน</h2>
+          <p>เริ่มจากปัญหาที่ชัดเจน ไม่พัฒนาฟังก์ชันเกินความจำเป็น และค่อยขยายระบบเมื่อธุรกิจพร้อม</p>
+        </div>
+        <div class="business-grid">
+          <article class="business-card"><span class="business-kicker">01 / Presence</span><h3>เว็บไซต์และการสั่งซื้อออนไลน์</h3><p>สร้างประสบการณ์สำหรับให้ลูกค้าค้นหา จอง หรือสั่งซื้อได้สะดวกบนมือถือ</p><ul><li>เว็บไซต์ร้านและเมนู/บริการ</li><li>QR Code และหน้าจองคิว/จองโต๊ะ</li><li>แสดงเงื่อนไขและช่องทางติดต่ออย่างชัดเจน</li></ul></article>
+          <article class="business-card"><span class="business-kicker">02 / Operations</span><h3>ระบบจัดการร้านและหลังบ้าน</h3><p>ลดขั้นตอนซ้ำและช่วยให้เจ้าของเห็นภาพยอดขาย ออเดอร์ และทรัพยากรที่สำคัญ</p><ul><li>ออเดอร์ เมนู ราคา และรายงาน</li><li>สต๊อกวัตถุดิบและสิทธิ์พนักงาน</li><li>เริ่มด้วย MVP ก่อนขยาย POS หรือระบบบัญชีเต็มรูปแบบ</li></ul></article>
+          <article class="business-card"><span class="business-kicker">03 / Growth</span><h3>ลูกค้า การดูแล และการต่อยอด</h3><p>ช่วยสร้างความต่อเนื่องระหว่างธุรกิจและลูกค้า พร้อมสิทธิ์การใช้งานและข้อตกลงที่ชัดเจน</p><ul><li>สมาชิก ประวัติการซื้อ และโปรโมชั่น</li><li>บำรุงรักษา สำรองข้อมูล และอัปเดตตามสัญญา</li><li>วางโครงสร้างรองรับหลายสาขาและเชื่อมระบบในอนาคต</li></ul></article>
+        </div>
+        <div class="engagement-note">
+          <div><strong>ขอบเขตงาน</strong>ระบุจำนวนหน้า ฟังก์ชัน เนื้อหา รอบแก้ไข และข้อตกลงส่งมอบ</div>
+          <div><strong>การชำระเงิน</strong>แยกงวดตามความคืบหน้าของงานและจุดตรวจรับที่ตกลงไว้</div>
+          <div><strong>สิทธิ์ใช้งานและ Source Code</strong>ระบุเจ้าของทรัพย์สิน สิทธิ์ใช้งาน และเงื่อนไขนำส่วนประกอบไปใช้ซ้ำ</div>
+          <div><strong>ความปลอดภัยและข้อมูล</strong>กำหนดบทบาทผู้ควบคุม/ผู้ประมวลผล PDPA สิทธิ์เข้าถึง และแผนสำรองข้อมูล</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section why-section" id="why-us">
+      <div class="container">
+        <div class="section-title"><div class="eyebrow">Built around your goals</div><h2>งานที่ดี ต้องช่วยให้ธุรกิจ<br>เดินหน้าได้จริง</h2><p>เราเริ่มจากสิ่งที่ลูกค้าของคุณต้องการ แล้ววางประสบการณ์ดิจิทัลให้ตอบโจทย์ทั้งผู้ใช้และเป้าหมายของธุรกิจ</p></div>
+        <div class="why-grid">
+          <article class="why-card"><span class="why-no">01</span><h3>สื่อสารคุณค่าได้ชัด</h3><p>จัดลำดับเนื้อหาและจุดเด่นให้คนเข้าใจได้เร็ว ว่าธุรกิจของคุณช่วยแก้ปัญหาอะไร และควรเริ่มต้นตรงไหน</p></article>
+          <article class="why-card"><span class="why-no">02</span><h3>ใช้ง่ายตั้งแต่ครั้งแรก</h3><p>ออกแบบเส้นทางใช้งานให้เป็นธรรมชาติ ลดความสับสน และช่วยให้ผู้เข้าชมไปถึงข้อมูลหรือบริการที่กำลังมองหา</p></article>
+          <article class="why-card"><span class="why-no">03</span><h3>เหมาะกับแบรนด์ของคุณ</h3><p>เลือกภาพ สี และรูปแบบการนำเสนอให้สอดคล้องกับตัวตนของธุรกิจ ไม่ใช้รูปแบบสำเร็จรูปแบบเดียวกับทุกแบรนด์</p></article>
+          <article class="why-card"><span class="why-no">04</span><h3>ต่อยอดได้ในอนาคต</h3><p>วางโครงสร้างให้รองรับการเพิ่มเนื้อหา ฟังก์ชัน หรือบริการใหม่ เมื่อธุรกิจและความต้องการของลูกค้าเติบโตขึ้น</p></article>
+        </div>
+        <div class="outcome-band">
+          <strong>เริ่มต้นจากโจทย์ แล้วเห็นภาพงานก่อนลงมือ</strong>
+          <div class="outcome-list"><span>เป้าหมายชัดเจน</span><span>แนวทางออกแบบ</span><span>รองรับมือถือ</span><span>ทดสอบก่อนส่งมอบ</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-title"><div class="eyebrow">Simple &amp; transparent</div><h2>เริ่มต้นง่าย ทำงานเป็นขั้นตอน</h2><p>คุณเห็นความคืบหน้าชัดเจน และร่วมตัดสินใจได้ในทุกช่วงสำคัญ</p></div>
+        <div class="process">
+          <article class="step"><span class="step-no">01 / DISCOVER</span><h3>เข้าใจโจทย์</h3><p>พูดคุยเป้าหมาย ธุรกิจ และความต้องการ เพื่อวางทิศทางที่ใช่</p></article>
+          <article class="step"><span class="step-no">02 / DESIGN</span><h3>ออกแบบประสบการณ์</h3><p>นำเสนอแนวคิดและต้นแบบ ให้คุณเห็นภาพก่อนเริ่มพัฒนา</p></article>
+          <article class="step"><span class="step-no">03 / DEVELOP</span><h3>ลงมือพัฒนา</h3><p>สร้างงานคุณภาพ ทดสอบละเอียด และอัปเดตความคืบหน้าเสมอ</p></article>
+          <article class="step"><span class="step-no">04 / LAUNCH</span><h3>ส่งมอบและเติบโต</h3><p>เปิดใช้งานจริง พร้อมดูแลและแนะนำการพัฒนาต่อเนื่อง</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <div class="section-title"><div class="eyebrow">Good to know</div><h2>ก่อนเริ่มโปรเจกต์<br>มีอะไรอยากรู้ไหม?</h2><p>คำตอบเบื้องต้นเพื่อช่วยให้คุณวางแผนเว็บไซต์หรือแอปได้ง่ายขึ้น</p></div>
+          <p class="faq-contact-note">ยังไม่แน่ใจว่าจะเริ่มอย่างไร? ลองชมเดโมผลงาน หรือเตรียมโจทย์คร่าว ๆ แล้วค่อยวางแผนขั้นต่อไป</p>
+          <a class="text-link" href="#work">กลับไปดูตัวอย่างผลงาน <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item"><summary>ถ้ามีแค่ไอเดีย ยังไม่มีรายละเอียด เริ่มได้ไหม?</summary><div class="faq-answer">เริ่มได้ ลองเล่าปัญหาที่อยากแก้ กลุ่มลูกค้าที่ต้องการเข้าถึง และสิ่งที่อยากให้ผู้ใช้ทำหลังเข้ามาใช้งาน ข้อมูลเหล่านี้ช่วยวางขอบเขตและแนวทางของโปรเจกต์ได้</div></details>
+          <details class="faq-item"><summary>ค่าใช้จ่ายและระยะเวลาประเมินจากอะไร?</summary><div class="faq-answer">ขึ้นอยู่กับประเภทงาน จำนวนหน้าและฟังก์ชัน ความซับซ้อนของระบบ รวมถึงเนื้อหาและวัสดุที่มีอยู่ ควรกำหนดขอบเขตและกำหนดการให้ชัดก่อนเริ่ม เพื่อให้ประเมินงานได้ตรงกัน</div></details>
+          <details class="faq-item"><summary>เว็บไซต์จะใช้งานบนมือถือได้หรือไม่?</summary><div class="faq-answer">แนวทางการออกแบบคำนึงถึงหน้าจอมือถือ แท็บเล็ต และเดสก์ท็อป เพื่อให้เนื้อหาและการใช้งานเหมาะสมกับแต่ละขนาดหน้าจอ</div></details>
+          <details class="faq-item"><summary>มีส่วนร่วมตรวจงานระหว่างทำได้ไหม?</summary><div class="faq-answer">การแบ่งงานเป็นช่วงช่วยให้ตรวจทิศทางและให้ข้อเสนอแนะได้ก่อนเข้าสู่ขั้นตอนถัดไป ควรตกลงรอบตรวจงานและผู้ประสานงานให้ชัดเจนตั้งแต่เริ่มโปรเจกต์</div></details>
+          <details class="faq-item"><summary>หลังเปิดใช้งานแล้ว สามารถเพิ่มฟังก์ชันได้ไหม?</summary><div class="faq-answer">สามารถวางโครงสร้างโดยคำนึงถึงการต่อยอดได้ ส่วนขอบเขตการดูแลหลังเปิดใช้งานหรือการเพิ่มฟังก์ชัน ควรพูดคุยและระบุไว้ในข้อตกลงของแต่ละโปรเจกต์</div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+      <div class="container">
+        <div class="cta-box">
+          <div><h2>ธุรกิจของคุณพร้อมไปต่อหรือยัง?</h2><p>เตรียมเป้าหมาย กระบวนการปัจจุบัน และสิ่งที่ต้องการแก้ไขมาเบื้องต้น เพื่อให้การประเมินขอบเขตมีจุดเริ่มที่ชัดเจน</p></div>
+          <a class="button" href="#solutions">ดูแนวทางบริการ <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-main">
+      <div><a class="brand" href="#home" aria-label="Pun Digital Solution หน้าแรก"><img class="brand-logo" src="./assets/pun-logo.png" alt="Pun Digital Solution" width="1100" height="275"></a><p class="footer-copy">บริษัท ปัณณ์ ดิจิทัล โซลูชั่น จำกัด — พันธมิตรเทคโนโลยีสำหรับวางระบบ พัฒนาซอฟต์แวร์ แอปพลิเคชัน AI และ Cloud</p></div>
+      <div class="footer-links"><a href="#work">ผลงาน</a><a href="#solutions">โซลูชัน</a><a href="#why-us">ทำไมต้องเรา</a><a href="#services">บริการ</a><a href="#packages">แพ็กเกจ</a><a href="#process">ขั้นตอนทำงาน</a><a href="#faq">คำถามที่พบบ่อย</a><a href="#contact">ติดต่อเรา</a></div>
+    </div>
+    <div class="container copyright"><span>© <span id="year"></span> Pun Digital Solution. All rights reserved.</span><span>ขับเคลื่อนธุรกิจของคุณด้วยนวัตกรรมดิจิทัล</span></div>
+  </footer>
+
+  <main class="demo-page" id="demoPage" hidden>
+    <div class="demo-page-shell">
+      <nav class="demo-page-nav" aria-label="เมนูตัวอย่างโปรเจกต์">
+        <a class="demo-back" href="./#work">← กลับไปดูผลงาน</a>
+        <a class="demo-page-brand" href="./">PUN DIGITAL <span>SOLUTION</span></a>
+        <span class="demo-label">เดโมข้อมูลจำลอง</span>
+      </nav>
+      <section class="demo-case-hero">
+        <div>
+          <div class="eyebrow" id="caseType">Interactive project demo</div>
+          <h1 id="caseTitle"></h1>
+          <p id="caseOverview"></p>
+          <div class="demo-case-tags" id="caseTags"></div>
+          <a class="button" href="#liveDemo">เริ่มทดลองใช้งาน <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m-7-7 7 7 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <img class="demo-case-image" id="caseImage" src="" alt="">
+      </section>
+      <section class="demo-detail-grid" aria-label="รายละเอียดโปรเจกต์">
+        <article class="demo-detail-card"><strong>เป้าหมายของงาน</strong><p id="caseGoal"></p></article>
+        <article class="demo-detail-card"><strong>กลุ่มผู้ใช้งาน</strong><p id="caseAudience"></p></article>
+        <article class="demo-detail-card"><strong>แนวคิดการออกแบบ</strong><p id="caseApproach"></p></article>
+      </section>
+      <section class="demo-live" id="liveDemo" aria-label="ทดลองใช้งานเดโม">
+        <div class="demo-live-head"><div><div class="eyebrow">Interactive demo</div><h2>ทดลองใช้งานโปรเจกต์</h2></div><p>ข้อมูลที่ทดลองจะไม่ถูกส่งหรือบันทึก</p></div>
+        <div class="demo-app" id="demoApp"></div>
+        <p class="demo-status" id="demoStatus" role="status" aria-live="polite"></p>
+      </section>
+      <section style="margin-top:32px" aria-label="ฟังก์ชันสำคัญ">
+        <div class="eyebrow">Project highlights</div><h2 class="demo-feature-title">รายละเอียดฟังก์ชัน</h2>
+        <ul class="demo-feature-list" id="caseFeatures"></ul>
+      </section>
+      <footer class="demo-page-footer">© <span id="demoYear"></span> Pun Digital Solution · ผลงานตัวอย่างสำหรับทดลองประสบการณ์ใช้งาน</footer>
+    </div>
+  </main>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+    const projectTrack = document.getElementById("projectCarousel");
+    const projectCarouselRegion = document.getElementById("projectCarouselRegion");
+    const projectPrev = document.getElementById("projectPrev");
+    const projectNext = document.getElementById("projectNext");
+    const projectSlideStatus = document.getElementById("projectSlideStatus");
+    const projectAutoplayStatus = document.getElementById("projectAutoplayStatus");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let projectAutoplayTimer = null;
+    let projectAutoplayStopped = prefersReducedMotion.matches;
+    let projectAutoplayPaused = false;
+    const getVisibleProjects = () => Array.from(projectCards).filter((card) => !card.hidden);
+    const getProjectStep = () => {
+      const card = getVisibleProjects()[0];
+      if (!card) return 0;
+      const trackStyle = getComputedStyle(projectTrack);
+      return card.getBoundingClientRect().width + (parseFloat(trackStyle.columnGap) || 0);
+    };
+    const getVisibleProjectCount = () => {
+      const step = getProjectStep();
+      if (!step) return 0;
+      const trackStyle = getComputedStyle(projectTrack);
+      const gap = parseFloat(trackStyle.columnGap) || 0;
+      const horizontalPadding = parseFloat(trackStyle.paddingLeft) + parseFloat(trackStyle.paddingRight);
+      return Math.max(1, Math.round((projectTrack.clientWidth - horizontalPadding + gap) / step));
+    };
+    const updateProjectCarousel = () => {
+      const visibleProjects = getVisibleProjects();
+      const step = getProjectStep();
+      const visibleCount = getVisibleProjectCount();
+      const maxStartIndex = Math.max(0, visibleProjects.length - visibleCount);
+      const startIndex = step ? Math.min(Math.round(projectTrack.scrollLeft / step), maxStartIndex) : 0;
+      const endIndex = Math.min(startIndex + visibleCount, visibleProjects.length);
+      projectSlideStatus.textContent = visibleProjects.length
+        ? `${String(startIndex + 1).padStart(2, "0")}–${String(endIndex).padStart(2, "0")} / ${String(visibleProjects.length).padStart(2, "0")}`
+        : "00 / 00";
+      projectPrev.disabled = startIndex <= 0;
+      projectNext.disabled = startIndex >= maxStartIndex;
+    };
+    const moveProjectCarousel = (direction) => {
+      const step = getProjectStep();
+      if (step) projectTrack.scrollBy({ left: direction * step, behavior: "auto" });
+    };
+    const updateProjectAutoplayStatus = () => {
+      const isStopped = projectAutoplayStopped || prefersReducedMotion.matches;
+      projectAutoplayStatus.textContent = isStopped ? "หยุดเล่นอัตโนมัติแล้ว" : "เลื่อนอัตโนมัติ · แตะเพื่อหยุด";
+      projectAutoplayStatus.classList.toggle("is-stopped", isStopped);
+      projectSlideStatus.setAttribute("aria-live", isStopped ? "polite" : "off");
+    };
+    const stopProjectAutoplay = () => {
+      projectAutoplayStopped = true;
+      window.clearInterval(projectAutoplayTimer);
+      projectAutoplayTimer = null;
+      updateProjectAutoplayStatus();
+    };
+    const pauseProjectAutoplay = () => {
+      projectAutoplayPaused = true;
+      window.clearInterval(projectAutoplayTimer);
+      projectAutoplayTimer = null;
+    };
+    const advanceProjectCarousel = () => {
+      const step = getProjectStep();
+      const visibleCount = getVisibleProjectCount();
+      const maxStartIndex = Math.max(0, getVisibleProjects().length - visibleCount);
+      if (!step || maxStartIndex === 0) return;
+      const currentStart = Math.min(Math.round(projectTrack.scrollLeft / step), maxStartIndex);
+      if (currentStart >= maxStartIndex) {
+        projectTrack.classList.add("is-resetting");
+        projectTrack.scrollLeft = 0;
+        window.requestAnimationFrame(() => projectTrack.classList.remove("is-resetting"));
+      } else {
+        projectTrack.scrollBy({ left: step * visibleCount, behavior: "auto" });
+      }
+    };
+    const startProjectAutoplay = () => {
+      window.clearInterval(projectAutoplayTimer);
+      projectAutoplayTimer = null;
+      updateProjectAutoplayStatus();
+      if (projectAutoplayStopped || prefersReducedMotion.matches || projectAutoplayPaused || document.hidden) return;
+      if (projectCarouselRegion.matches(":hover") || projectCarouselRegion.contains(document.activeElement)) return;
+      if (getVisibleProjects().length <= getVisibleProjectCount()) return;
+      projectAutoplayTimer = window.setInterval(advanceProjectCarousel, 5500);
+    };
+    projectPrev.addEventListener("click", () => {
+      stopProjectAutoplay();
+      moveProjectCarousel(-1);
+    });
+    projectNext.addEventListener("click", () => {
+      stopProjectAutoplay();
+      moveProjectCarousel(1);
+    });
+    projectTrack.addEventListener("scroll", updateProjectCarousel, { passive: true });
+    projectTrack.addEventListener("pointerdown", stopProjectAutoplay);
+    projectTrack.addEventListener("click", stopProjectAutoplay);
+    projectCarouselRegion.addEventListener("mouseenter", pauseProjectAutoplay);
+    projectCarouselRegion.addEventListener("mouseleave", () => {
+      projectAutoplayPaused = projectCarouselRegion.contains(document.activeElement);
+      startProjectAutoplay();
+    });
+    projectCarouselRegion.addEventListener("focusin", pauseProjectAutoplay);
+    projectCarouselRegion.addEventListener("focusout", () => {
+      window.setTimeout(() => {
+        projectAutoplayPaused = projectCarouselRegion.matches(":hover") || projectCarouselRegion.contains(document.activeElement);
+        startProjectAutoplay();
+      }, 0);
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        pauseProjectAutoplay();
+      } else {
+        projectAutoplayPaused = projectCarouselRegion.matches(":hover") || projectCarouselRegion.contains(document.activeElement);
+        startProjectAutoplay();
+      }
+    });
+    window.addEventListener("resize", updateProjectCarousel);
+    updateProjectCarousel();
+    startProjectAutoplay();
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        stopProjectAutoplay();
+        const selected = button.dataset.filter;
+        filterButtons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        projectCards.forEach((card) => {
+          card.hidden = selected !== "all" && card.dataset.category !== selected;
+        });
+        projectTrack.scrollLeft = 0;
+        updateProjectCarousel();
+      });
+    });
+
+    const demoApp = document.getElementById("demoApp");
+    const demoStatus = document.getElementById("demoStatus");
+    const demoViews = {
+      analytics: `
+        <div class="demo-toolbar"><div><strong>ภาพรวมธุรกิจ</strong><br><small>ยอดขายและผู้ใช้งาน</small></div><div class="demo-actions"><button class="demo-btn selected" type="button" data-action="analytics-range" data-range="7">7 วัน</button><button class="demo-btn" type="button" data-action="analytics-range" data-range="30">30 วัน</button></div></div>
+        <div class="demo-stats"><div class="demo-stat"><small>ยอดขายรวม</small><strong id="demoRevenue">฿284,590</strong><em id="demoGrowth">+12.8%</em></div><div class="demo-stat"><small>ผู้ใช้งาน</small><strong id="demoUsers">2,481</strong><em>กำลังเติบโต</em></div><div class="demo-stat"><small>อัตราสั่งซื้อ</small><strong id="demoConversion">4.8%</strong><em>เทียบช่วงก่อนหน้า</em></div></div>
+        <div class="demo-bars" aria-label="กราฟยอดขายตัวอย่าง"><i style="--bar-height:35%"></i><i style="--bar-height:48%"></i><i style="--bar-height:43%"></i><i style="--bar-height:66%"></i><i style="--bar-height:58%"></i><i style="--bar-height:79%"></i><i style="--bar-height:92%"></i></div>
+        <div class="demo-rich-panel"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=650&amp;q=80" alt="ภาพประกอบการวิเคราะห์ผลประกอบการ" loading="lazy"><div class="demo-rich-content"><small>WEEKLY INSIGHT</small><h3>มองเห็นแนวโน้มก่อนตัดสินใจ</h3><p>รวมข้อมูลสำคัญให้ทีมเห็นภาพเดียวกัน พร้อมติดตามการเปลี่ยนแปลงของธุรกิจในแต่ละช่วงเวลา</p><div class="demo-chips"><span>ยอดขาย +12.8%</span><span>ผู้ใช้ใหม่ +8.2%</span></div></div></div>`,
+      finance: `
+        <div class="demo-toolbar"><div><strong>วางแผนเงินออม</strong><br><small>คำนวณตัวอย่างด้วยสมมติฐาน 4.5% ต่อปี</small></div><span class="demo-muted">ระยะเวลา <strong id="savingsDuration">5</strong> ปี</span></div>
+        <label class="demo-field" for="savingsAmount">จำนวนเงินตั้งต้น <strong id="savingsAmountLabel">฿100,000</strong><input class="demo-range" id="savingsAmount" type="range" min="10000" max="500000" step="10000" value="100000"></label>
+        <div class="demo-stats" style="margin-top:13px"><div class="demo-stat"><small>เงินตั้งต้น</small><strong id="savingsPrincipal">฿100,000</strong></div><div class="demo-stat"><small>ประมาณการเมื่อครบ 5 ปี</small><strong id="savingsForecast">฿124,618</strong></div><div class="demo-stat"><small>ผลตอบแทนโดยประมาณ</small><strong id="savingsProfit">฿24,618</strong></div></div>
+        <div class="demo-rich-panel"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&amp;fit=crop&amp;w=650&amp;q=80" alt="ภาพประกอบการวางแผนการเงิน" loading="lazy"><div class="demo-rich-content"><small>PLAN WITH CONFIDENCE</small><h3>เริ่มวางแผนจากเป้าหมายของคุณ</h3><p>ทดลองปรับตัวเลขเพื่อทำความเข้าใจสมมติฐาน และเปรียบเทียบแผนการออมในแบบที่เหมาะกับตัวเอง</p><div class="demo-chips"><span>วางแผนง่าย</span><span>เห็นภาพชัด</span></div></div></div>`,
+      appointment: `
+        <div class="demo-toolbar"><div><strong>นัดหมายแพทย์</strong><br><small>เลือกข้อมูลสำหรับการนัดหมายตัวอย่าง</small></div><span class="demo-muted">ไม่มีการส่งข้อมูลจริง</span></div>
+        <div class="demo-rich-panel"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&amp;fit=crop&amp;w=650&amp;q=80" alt="แพทย์ผู้ให้บริการในตัวอย่าง" loading="lazy"><div class="demo-rich-content"><small>แพทย์แนะนำ</small><h3>พญ. พิมพ์ชนก วัฒนากุล</h3><p>เวชปฏิบัติทั่วไป · ประสบการณ์ 12 ปี<br>ให้คำปรึกษาและดูแลสุขภาพเบื้องต้น</p><div class="demo-chips"><span>⭐ 4.9</span><span>มีคิววันนี้</span></div></div></div>
+        <form data-demo-form="appointment"><div class="demo-form-row"><label class="demo-field">เลือกแพทย์<select id="appointmentDoctor"><option>พญ. พิมพ์ชนก · เวชปฏิบัติทั่วไป</option><option>นพ. ธนกร · อายุรกรรม</option><option>พญ. กานต์พิชชา · กุมารเวช</option></select></label><label class="demo-field">วันที่สะดวก<input id="appointmentDate" type="date" required></label></div>
+        <div class="demo-toolbar" style="margin:14px 0 8px"><strong>เลือกเวลา</strong><span class="demo-muted">แตะเพื่อเลือกช่วงเวลา</span></div><div class="demo-actions"><button class="demo-btn selected" type="button" data-action="select-time" data-time="10:00">10:00</button><button class="demo-btn" type="button" data-action="select-time" data-time="11:30">11:30</button><button class="demo-btn" type="button" data-action="select-time" data-time="14:00">14:00</button><button class="demo-btn" type="button" data-action="select-time" data-time="15:30">15:30</button></div><button class="demo-btn primary" style="margin-top:12px" type="submit">ยืนยันนัดหมายตัวอย่าง</button></form>`,
+      shop: `
+        <div class="demo-toolbar"><div><strong>NOVA PICKS</strong><br><small>เลือกดูคอลเลกชันใหม่ล่าสุด</small></div><label class="demo-field">ค้นหาสินค้า<input id="shopSearch" type="search" placeholder="เช่น หูฟัง, กระเป๋า..." aria-label="ค้นหาสินค้า"></label></div>
+        <div class="demo-actions" role="group" aria-label="กรองสินค้าตามประเภท"><button class="demo-btn selected" type="button" data-action="shop-filter" data-category="all">ทั้งหมด</button><button class="demo-btn" type="button" data-action="shop-filter" data-category="audio">ออดิโอ</button><button class="demo-btn" type="button" data-action="shop-filter" data-category="wearable">แกดเจ็ต</button><button class="demo-btn" type="button" data-action="shop-filter" data-category="home">ของแต่งบ้าน</button></div>
+        <div class="demo-product-grid" id="shopProductGrid">
+          <article class="demo-product" data-category="audio" data-name="หูฟัง AirBeat"><img class="demo-product-photo" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=450&amp;q=80" alt="หูฟัง AirBeat สีดำ" loading="lazy"><strong>หูฟัง AirBeat</strong><small>฿1,290</small><button class="demo-btn primary" type="button" data-action="add-cart" data-product="หูฟัง AirBeat" data-price="1290">เพิ่มลงตะกร้า</button><button class="demo-btn" type="button" data-action="shop-favorite" aria-label="บันทึกหูฟัง AirBeat">♡</button></article>
+          <article class="demo-product" data-category="wearable" data-name="สมาร์ตวอทช์ Nova"><img class="demo-product-photo" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&amp;fit=crop&amp;w=450&amp;q=80" alt="สมาร์ตวอทช์ Nova" loading="lazy"><strong>สมาร์ตวอทช์ Nova</strong><small>฿2,490</small><button class="demo-btn primary" type="button" data-action="add-cart" data-product="สมาร์ตวอทช์ Nova" data-price="2490">เพิ่มลงตะกร้า</button><button class="demo-btn" type="button" data-action="shop-favorite" aria-label="บันทึกสมาร์ตวอทช์ Nova">♡</button></article>
+          <article class="demo-product" data-category="audio" data-name="ลำโพง Mini Pop"><img class="demo-product-photo" src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&amp;fit=crop&amp;w=450&amp;q=80" alt="ลำโพง Mini Pop" loading="lazy"><strong>ลำโพง Mini Pop</strong><small>฿890</small><button class="demo-btn primary" type="button" data-action="add-cart" data-product="ลำโพง Mini Pop" data-price="890">เพิ่มลงตะกร้า</button><button class="demo-btn" type="button" data-action="shop-favorite" aria-label="บันทึกลำโพง Mini Pop">♡</button></article>
+          <article class="demo-product" data-category="home" data-name="โคมไฟ Luna"><img class="demo-product-photo" src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&amp;fit=crop&amp;w=450&amp;q=80" alt="โคมไฟตั้งโต๊ะ Luna" loading="lazy"><strong>โคมไฟ Luna</strong><small>฿1,590</small><button class="demo-btn primary" type="button" data-action="add-cart" data-product="โคมไฟ Luna" data-price="1590">เพิ่มลงตะกร้า</button><button class="demo-btn" type="button" data-action="shop-favorite" aria-label="บันทึกโคมไฟ Luna">♡</button></article>
+          <article class="demo-product" data-category="home" data-name="แจกัน Form"><img class="demo-product-photo" src="https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&amp;fit=crop&amp;w=450&amp;q=80" alt="แจกันเซรามิก Form" loading="lazy"><strong>แจกัน Form</strong><small>฿790</small><button class="demo-btn primary" type="button" data-action="add-cart" data-product="แจกัน Form" data-price="790">เพิ่มลงตะกร้า</button><button class="demo-btn" type="button" data-action="shop-favorite" aria-label="บันทึกแจกัน Form">♡</button></article>
+          <article class="demo-product" data-category="wearable" data-name="กระเป๋า Daylight"><img class="demo-product-photo" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&amp;fit=crop&amp;w=450&amp;q=80" alt="กระเป๋า Daylight" loading="lazy"><strong>กระเป๋า Daylight</strong><small>฿1,850</small><button class="demo-btn primary" type="button" data-action="add-cart" data-product="กระเป๋า Daylight" data-price="1850">เพิ่มลงตะกร้า</button><button class="demo-btn" type="button" data-action="shop-favorite" aria-label="บันทึกกระเป๋า Daylight">♡</button></article>
+        </div><p class="demo-muted" id="shopResultCount">แสดงสินค้า 6 รายการ</p>`,
+      learning: `
+        <div class="demo-rich-panel"><img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&amp;fit=crop&amp;w=650&amp;q=80" alt="ตัวอย่างหน้าจอสำหรับบทเรียนออกแบบเว็บไซต์" loading="lazy"><div class="demo-rich-content"><small>คอร์สแนะนำ · DESIGN</small><h3>ออกแบบเว็บไซต์ให้ปัง</h3><p>เรียนรู้การวางโครงสร้าง เลือกสี และสร้างประสบการณ์ที่ดีให้ผู้ใช้งาน</p><div class="demo-chips"><span>5 บทเรียน</span><span>ประมาณ 45 นาที</span></div></div></div>
+        <div class="demo-toolbar" style="margin-top:12px"><div><strong id="currentLessonTitle">บทที่ 3 · เลือกสีและตัวอักษร</strong><br><small>บทเรียน <span id="currentLessonNumber">3</span> จาก 5 · <span id="lessonDuration">8</span> นาที</small></div><span class="demo-btn">กำลังเรียน</span></div>
+        <div class="demo-progress" role="progressbar" aria-label="ความคืบหน้าคอร์ส" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span id="lessonProgress" style="width:40%"></span></div>
+        <div class="demo-toolbar" style="margin:12px 0 0"><span class="demo-muted">ความคืบหน้า <strong id="lessonPercent">40%</strong></span><button class="demo-btn primary" type="button" data-action="complete-lesson">เรียนบทนี้จบแล้ว ✓</button></div>`,
+      tasks: `
+        <div class="demo-toolbar" style="margin-top:12px"><div><strong>งานประจำสัปดาห์</strong><br><small><span id="taskCount">1</span> งานที่ยังไม่เสร็จ</small></div><span class="demo-btn">ทีม 4 คน</span></div>
+        <form data-demo-form="task" class="demo-toolbar"><input class="demo-btn" id="newTask" type="text" maxlength="60" placeholder="พิมพ์ชื่องานใหม่..." required aria-label="ชื่องานใหม่"><button class="demo-btn primary" type="submit">+ เพิ่มงาน</button></form>
+        <div class="demo-task-list" id="taskList"><label class="demo-task"><input type="checkbox" checked><span>สรุปความต้องการโปรเจกต์</span></label><label class="demo-task"><input type="checkbox"><span>ส่งต้นแบบหน้าแรกให้ทีม</span></label><label class="demo-task"><input type="checkbox" checked><span>ตรวจสอบสีและตัวอักษร</span></label></div>`
+    };
+    const demoExperiences = {
+      analytics: `
+        <header class="experience-header"><div class="experience-brand"><span class="experience-brand-mark">NX</span><span><strong>NEXUS</strong><small>BUSINESS INTELLIGENCE</small></span></div><nav class="experience-nav" aria-label="เมนู NEXUS"><button class="selected" type="button" data-action="experience-tab" data-target="overview">ภาพรวม</button><button type="button" data-action="experience-tab" data-target="reports">รายงาน</button><button type="button" data-action="experience-tab" data-target="customers">ลูกค้า</button></nav><span class="demo-muted">● ออนไลน์　 AR</span></header>
+        <section class="experience-panel" data-panel="overview"><div class="experience-welcome"><div><span class="experience-eyebrow">MONDAY, 15 JUNE 2026</span><h3>สวัสดี, คุณอริสา 👋</h3><p>นี่คือภาพรวมผลประกอบการของร้านคุณในช่วงนี้</p><div class="experience-actions"><button class="demo-btn primary" type="button" data-action="experience-tab" data-target="reports">ดูรายงานทั้งหมด →</button></div></div><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="กราฟวิเคราะห์ข้อมูลธุรกิจ" loading="lazy"></div>
+          <div class="experience-heading"><div><h3>ภาพรวมธุรกิจ</h3><p>ติดตามตัวเลขสำคัญและแนวโน้มแบบเรียลไทม์</p></div><span class="experience-status">อัปเดตล่าสุด</span></div><!-- MAIN_DEMO -->
+          <div class="experience-heading"><div><h3>รายการคำสั่งซื้อล่าสุด</h3><p>ภาพจำลองสำหรับแสดงหน้าตาระบบ</p></div><button class="demo-btn" type="button" data-action="experience-tab" data-target="reports">ดูทั้งหมด</button></div>
+          <div class="experience-table"><table><thead><tr><th>รายการ</th><th>ลูกค้า</th><th>ยอดชำระ</th><th>สถานะ</th></tr></thead><tbody><tr><td>#NX-2048</td><td>พิมพ์ชนก ว.</td><td>฿2,490</td><td><span class="experience-status">ชำระแล้ว</span></td></tr><tr><td>#NX-2047</td><td>ธนภัทร ส.</td><td>฿1,290</td><td><span class="experience-status">ชำระแล้ว</span></td></tr><tr><td>#NX-2046</td><td>อริสา พ.</td><td>฿890</td><td><span class="experience-status">จัดส่งแล้ว</span></td></tr></tbody></table></div>
+        </section>
+        <section class="experience-panel" data-panel="reports" hidden><div class="experience-welcome"><div><span class="experience-eyebrow">REPORT CENTER</span><h3>รายงานธุรกิจ</h3><p>เลือกช่วงข้อมูลเพื่อดูแนวโน้มยอดขายและประสิทธิภาพช่องทาง</p></div><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="รายงานผลประกอบการ" loading="lazy"></div><div class="experience-card-grid"><article class="experience-card"><div class="experience-card-content"><span class="experience-eyebrow">REVENUE</span><strong>รายงานยอดขาย</strong><p>ยอดขายรายวันและรายการชำระเงิน</p><button class="demo-btn" type="button" data-action="analytics-range" data-range="30">ดู 30 วัน</button></div></article><article class="experience-card"><div class="experience-card-content"><span class="experience-eyebrow">AUDIENCE</span><strong>รายงานผู้ใช้งาน</strong><p>ผู้เข้าชมใหม่และแหล่งที่มา</p><button class="demo-btn" type="button" data-action="experience-notice" data-message="เปิดรายงานผู้ใช้งานตัวอย่างแล้ว">เปิดรายงาน</button></div></article><article class="experience-card"><div class="experience-card-content"><span class="experience-eyebrow">CONVERSION</span><strong>รายงานคำสั่งซื้อ</strong><p>อัตราการสั่งซื้อและสินค้ายอดนิยม</p><button class="demo-btn" type="button" data-action="experience-notice" data-message="กำลังแสดงข้อมูลคำสั่งซื้อตัวอย่าง">ดูข้อมูล</button></div></article></div><div class="experience-actions"><button class="demo-btn primary" type="button" data-action="experience-tab" data-target="overview">← กลับสู่ภาพรวม</button></div></section>
+        <section class="experience-panel" data-panel="customers" hidden><div class="experience-heading"><div><span class="experience-eyebrow">CUSTOMER DIRECTORY</span><h3>ลูกค้าล่าสุด</h3><p>ตัวอย่างหน้ารวมข้อมูลลูกค้าและประวัติการสั่งซื้อ</p></div><button class="demo-btn" type="button" data-action="experience-notice" data-message="ดาวน์โหลดรายชื่อลูกค้าตัวอย่างแล้ว">ส่งออกรายชื่อ</button></div><div class="experience-table"><table><thead><tr><th>ชื่อ</th><th>อีเมล</th><th>ออเดอร์</th><th>มูลค่ารวม</th></tr></thead><tbody><tr><td>พิมพ์ชนก วัฒนากุล</td><td>pim@example.test</td><td>8</td><td>฿18,420</td></tr><tr><td>ธนภัทร สุขใจ</td><td>thanapat@example.test</td><td>5</td><td>฿9,850</td></tr><tr><td>อริสา พัฒนกิจ</td><td>arisa@example.test</td><td>3</td><td>฿4,670</td></tr></tbody></table></div></section>`,
+      finance: `
+        <header class="experience-header"><div class="experience-brand"><span class="experience-brand-mark">O</span><span><strong>orbit.</strong><small>FINANCIAL WELLNESS</small></span></div><nav class="experience-nav" aria-label="เมนู Orbit"><button class="selected" type="button" data-action="experience-tab" data-target="overview">หน้าหลัก</button><button type="button" data-action="experience-tab" data-target="calculator">เครื่องมือคำนวณ</button><button type="button" data-action="experience-tab" data-target="goals">เป้าหมายของฉัน</button></nav><span class="demo-muted">TH　⌄</span></header>
+        <section class="experience-panel" data-panel="overview"><div class="experience-welcome"><div><span class="experience-eyebrow">YOUR FINANCIAL JOURNEY</span><h3>วางแผนวันนี้ เพื่อสิ่งที่สำคัญ</h3><p>เครื่องมือช่วยมองภาพการออมให้ชัดขึ้น ปรับสมมติฐานได้ตามเป้าหมาย</p><div class="experience-actions"><button class="demo-btn primary" type="button" data-action="experience-tab" data-target="calculator">เริ่มวางแผนของฉัน →</button><button class="demo-btn" type="button" data-action="experience-tab" data-target="goals">ดูเป้าหมาย</button></div></div><img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="การออมและวางแผนทางการเงิน" loading="lazy"></div>
+          <div class="experience-heading"><div><h3>เครื่องมือสำหรับคุณ</h3><p>เริ่มจากก้าวเล็ก ๆ แล้ววางแผนให้เหมาะกับชีวิต</p></div></div><div class="experience-card-grid"><article class="experience-card"><img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="สมุดวางแผนการเงิน" loading="lazy"><div class="experience-card-content"><strong>วางแผนเงินออม</strong><p>ทดลองปรับยอดเงินและดูภาพประมาณการ</p><button class="demo-btn" type="button" data-action="experience-tab" data-target="calculator">เปิดเครื่องมือ</button></div></article><article class="experience-card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="ภาพเป้าหมายการเดินทาง" loading="lazy"><div class="experience-card-content"><strong>สร้างเป้าหมาย</strong><p>แบ่งเป้าหมายใหญ่เป็นแผนออมที่จับต้องได้</p><button class="demo-btn" type="button" data-action="experience-tab" data-target="goals">ดูตัวอย่าง</button></div></article><article class="experience-card"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="ทีมที่ปรึกษาพูดคุยเรื่องแผนการเงิน" loading="lazy"><div class="experience-card-content"><strong>เรียนรู้การเงิน</strong><p>ทำความเข้าใจพื้นฐานก่อนวางแผน</p><button class="demo-btn" type="button" data-action="experience-notice" data-message="เปิดบทความความรู้ทางการเงินตัวอย่าง">อ่านบทความ</button></div></article></div>
+        </section>
+        <section class="experience-panel" data-panel="calculator" hidden><div class="experience-welcome"><div><span class="experience-eyebrow">SAVINGS CALCULATOR</span><h3>ลองคำนวณแผนของคุณ</h3><p>ปรับเงินตั้งต้นและระยะเวลาเพื่อดูผลจำลอง</p></div><img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="เครื่องคิดเลขและเอกสารทางการเงิน" loading="lazy"></div><div class="experience-actions" role="group" aria-label="เลือกระยะเวลาจำลอง"><button class="demo-btn" type="button" data-action="finance-period" data-years="3">3 ปี</button><button class="demo-btn selected" type="button" data-action="finance-period" data-years="5">5 ปี</button><button class="demo-btn" type="button" data-action="finance-period" data-years="10">10 ปี</button></div><!-- MAIN_DEMO --><div class="experience-empty">ตัวเลขนี้เป็นการจำลองเพื่อประกอบการศึกษา ไม่ใช่การรับประกันผลตอบแทนหรือคำแนะนำการลงทุน</div></section>
+        <section class="experience-panel" data-panel="goals" hidden><div class="experience-heading"><div><span class="experience-eyebrow">SAVING GOALS</span><h3>เป้าหมายที่อยากไปให้ถึง</h3><p>เลือกเป้าหมายแล้วดูยอดเงินตั้งต้นในเครื่องมือจำลอง</p></div></div><div class="experience-card-grid"><article class="experience-card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="จุดชมวิวท่องเที่ยว" loading="lazy"><div class="experience-card-content"><strong>ทริปในฝัน</strong><p>ตั้งต้น ฿50,000 · ระยะเวลา 3 ปี</p><button class="demo-btn primary" type="button" data-action="finance-goal" data-amount="50000" data-years="3">ลองเป้าหมายนี้</button></div></article><article class="experience-card"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="บ้านสำหรับเป้าหมายในอนาคต" loading="lazy"><div class="experience-card-content"><strong>บ้านหลังแรก</strong><p>ตั้งต้น ฿200,000 · ระยะเวลา 5 ปี</p><button class="demo-btn primary" type="button" data-action="finance-goal" data-amount="200000" data-years="5">ลองเป้าหมายนี้</button></div></article><article class="experience-card"><img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="การวางแผนเพื่ออนาคต" loading="lazy"><div class="experience-card-content"><strong>เงินสำรอง</strong><p>ตั้งต้น ฿100,000 · ระยะเวลา 5 ปี</p><button class="demo-btn primary" type="button" data-action="finance-goal" data-amount="100000" data-years="5">ลองเป้าหมายนี้</button></div></article></div></section>`,
+      appointment: `
+        <header class="experience-header"><div class="experience-brand"><span class="experience-brand-mark">+</span><span><strong>MedCare</strong><small>HEALTH & WELLNESS</small></span></div><nav class="experience-nav" aria-label="เมนู MedCare"><button class="selected" type="button" data-action="experience-tab" data-target="booking">นัดหมาย</button><button type="button" data-action="experience-tab" data-target="doctors">ทีมแพทย์</button><button type="button" data-action="experience-tab" data-target="services">บริการ</button></nav><span class="demo-muted">ช่วยเหลือ　♡</span></header>
+        <section class="experience-panel" data-panel="booking"><div class="experience-welcome"><div><span class="experience-eyebrow">ดูแลสุขภาพ เริ่มได้ที่นี่</span><h3>นัดหมายที่สะดวกสำหรับคุณ</h3><p>เลือกแพทย์ วัน และเวลาที่เหมาะสม ขั้นตอนนัดหมายตัวอย่างใช้งานได้ทันที</p><div class="experience-pills"><span>แพทย์ผู้เชี่ยวชาญ</span><span>เลือกเวลาได้</span><span>ข้อมูลจำลอง</span></div></div><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="บุคลากรทางการแพทย์ให้คำปรึกษา" loading="lazy"></div><div class="experience-heading"><div><h3>เลือกบริการและเวลานัด</h3><p>ข้อมูลที่กรอกจะแสดงผลในเดโมนี้เท่านั้น</p></div><button class="demo-btn" type="button" data-action="experience-tab" data-target="doctors">ดูทีมแพทย์</button></div><!-- MAIN_DEMO --></section>
+        <section class="experience-panel" data-panel="doctors" hidden><div class="experience-heading"><div><span class="experience-eyebrow">OUR DOCTORS</span><h3>ทีมแพทย์ของเรา</h3><p>เลือกแพทย์เพื่อเริ่มกรอกข้อมูลนัดหมาย</p></div></div><div class="experience-card-grid"><article class="experience-card"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&amp;fit=crop&amp;w=450&amp;q=80" alt="แพทย์หญิงพิมพ์ชนก" loading="lazy"><div class="experience-card-content"><strong>พญ. พิมพ์ชนก วัฒนากุล</strong><p>เวชปฏิบัติทั่วไป · จ.-ศ.</p><button class="demo-btn primary" type="button" data-action="appointment-doctor" data-index="0">เลือกแพทย์</button></div></article><article class="experience-card"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&amp;fit=crop&amp;w=450&amp;q=80" alt="แพทย์ชายธนกร" loading="lazy"><div class="experience-card-content"><strong>นพ. ธนกร วัฒนชัย</strong><p>อายุรกรรม · จ.-ส.</p><button class="demo-btn primary" type="button" data-action="appointment-doctor" data-index="1">เลือกแพทย์</button></div></article><article class="experience-card"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&amp;fit=crop&amp;w=450&amp;q=80" alt="แพทย์หญิงกานต์พิชชา" loading="lazy"><div class="experience-card-content"><strong>พญ. กานต์พิชชา สุขใจ</strong><p>กุมารเวช · จ.-ศ.</p><button class="demo-btn primary" type="button" data-action="appointment-doctor" data-index="2">เลือกแพทย์</button></div></article></div><div class="experience-actions"><button class="demo-btn" type="button" data-action="experience-tab" data-target="booking">กลับไปนัดหมาย →</button></div></section>
+        <section class="experience-panel" data-panel="services" hidden><div class="experience-welcome"><div><span class="experience-eyebrow">CARE THAT FITS YOUR LIFE</span><h3>บริการดูแลสุขภาพ</h3><p>เลือกบริการที่ต้องการ แล้วทีมงานตัวอย่างจะแนะนำขั้นตอนนัดหมายที่เหมาะสม</p></div><img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="การดูแลสุขภาพในคลินิก" loading="lazy"></div><div class="experience-card-grid"><article class="experience-card"><div class="experience-card-content"><span class="experience-eyebrow">01</span><strong>ตรวจสุขภาพทั่วไป</strong><p>ปรึกษาอาการและแนวทางการดูแลเบื้องต้น</p><button class="demo-btn" type="button" data-action="experience-tab" data-target="booking">เลือกบริการ</button></div></article><article class="experience-card"><div class="experience-card-content"><span class="experience-eyebrow">02</span><strong>สุขภาพครอบครัว</strong><p>บริการสำหรับเด็กและสมาชิกในครอบครัว</p><button class="demo-btn" type="button" data-action="appointment-doctor" data-index="2">เลือกกุมารแพทย์</button></div></article><article class="experience-card"><div class="experience-card-content"><span class="experience-eyebrow">03</span><strong>ให้คำปรึกษาออนไลน์</strong><p>ดูรายละเอียดบริการและช่วงเวลาที่เปิดให้จอง</p><button class="demo-btn" type="button" data-action="experience-notice" data-message="บริการออนไลน์เป็นข้อมูลตัวอย่าง">ดูรายละเอียด</button></div></article></div></section>`,
+      shop: `
+        <header class="experience-header"><div class="experience-brand"><span class="experience-brand-mark">N</span><span><strong>NOVA / SHOP</strong><small>OBJECTS FOR EVERYDAY</small></span></div><nav class="experience-nav" aria-label="เมนูร้าน NOVA"><button class="selected" type="button" data-action="experience-tab" data-target="catalog">สินค้า</button><button type="button" data-action="experience-tab" data-target="cart">ตะกร้าของฉัน <span id="cartCount">0</span></button><button type="button" data-action="experience-tab" data-target="story">เกี่ยวกับ NOVA</button></nav><span class="demo-muted">THB　⌄</span></header>
+        <section class="experience-panel" data-panel="catalog"><div class="experience-welcome"><div><span class="experience-eyebrow">DESIGN FOR EVERYDAY</span><h3>ดีไซน์ดี ๆ เติมความสุขได้ทุกวัน</h3><p>ไอเทมไลฟ์สไตล์ที่คัดสรรเรื่องรูปทรง สี และการใช้งานมาให้ลงตัว</p><div class="experience-actions"><button class="demo-btn primary" type="button" data-action="shop-scroll">เลือกช้อปสินค้า ↓</button><button class="demo-btn" type="button" data-action="experience-tab" data-target="story">รู้จักแบรนด์</button></div></div><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="คอลเลกชันสินค้าไลฟ์สไตล์" loading="lazy"></div><div class="experience-heading"><div><h3>คอลเลกชันแนะนำ</h3><p>สินค้าตัวอย่าง · เพิ่มลงตะกร้าเพื่อทดลองการสั่งซื้อ</p></div><span class="experience-status">จัดส่งฟรีเมื่อครบ ฿2,000</span></div><!-- MAIN_DEMO --></section>
+        <section class="experience-panel" data-panel="cart" hidden><div class="experience-heading"><div><span class="experience-eyebrow">YOUR BAG</span><h3>ตะกร้าสินค้าของคุณ</h3><p>ตรวจสอบรายการก่อนจำลองขั้นตอนชำระเงิน</p></div><button class="demo-btn" type="button" data-action="experience-tab" data-target="catalog">เลือกซื้อเพิ่ม</button></div><div id="cartItems" class="experience-empty">ยังไม่มีสินค้าในตะกร้า เลือกสินค้าที่ชอบแล้วกด “เพิ่มลงตะกร้า” ได้เลย</div><div class="experience-heading"><strong>ยอดรวมโดยประมาณ</strong><strong id="cartSubtotal">฿0</strong></div><button class="demo-btn primary" type="button" data-action="checkout-demo">ดำเนินการชำระเงินตัวอย่าง</button></section>
+        <section class="experience-panel" data-panel="checkout" hidden><div class="experience-heading"><div><span class="experience-eyebrow">SECURE CHECKOUT · DEMO</span><h3>ข้อมูลจัดส่ง</h3><p>กรอกข้อมูลตัวอย่างเพื่อทดลองขั้นตอนสั่งซื้อ</p></div><button class="demo-btn" type="button" data-action="experience-tab" data-target="cart">← กลับไปตะกร้า</button></div><form data-demo-form="checkout"><div class="demo-form-row"><label class="demo-field">ชื่อผู้รับ<input type="text" name="recipient" autocomplete="name" placeholder="ชื่อ - นามสกุล" required></label><label class="demo-field">เบอร์โทรศัพท์<input type="tel" name="phone" autocomplete="tel" placeholder="08X-XXX-XXXX" required></label></div><label class="demo-field" style="margin-top:10px">ที่อยู่จัดส่ง<input type="text" name="address" autocomplete="street-address" placeholder="บ้านเลขที่ ถนน แขวง/ตำบล" required></label><div class="demo-form-row" style="margin-top:10px"><label class="demo-field">วิธีจัดส่ง<select name="shipping"><option>มาตรฐาน · 2-3 วัน</option><option>ด่วนพิเศษ · 1 วัน</option></select></label><label class="demo-field">วิธีชำระเงิน<select name="payment"><option>ชำระปลายทาง</option><option>โอนผ่านธนาคาร</option><option>บัตรเครดิต / เดบิต</option></select></label></div><div class="experience-heading"><strong>ยอดชำระตัวอย่าง</strong><strong id="checkoutSubtotal">฿0</strong></div><p class="demo-muted">นี่เป็นเพียงหน้าทดลอง ระบบจะไม่ส่งข้อมูลหรือทำรายการชำระเงินจริง</p><button class="demo-btn primary" type="submit">ยืนยันคำสั่งซื้อตัวอย่าง</button></form></section>
+        <section class="experience-panel" data-panel="story" hidden><div class="experience-welcome"><div><span class="experience-eyebrow">A LITTLE MORE INTENTIONAL</span><h3>ของใช้ที่คิดมาเพื่อทุกวัน</h3><p>NOVA คัดสรรของใช้ร่วมสมัยที่ผสานวัสดุ สี และฟังก์ชัน ให้ทุกชิ้นเข้ากับพื้นที่และชีวิตประจำวัน</p><div class="experience-pills"><span>DESIGN</span><span>QUALITY</span><span>EVERYDAY</span></div></div><img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="มุมตกแต่งบ้านสไตล์โมเดิร์น" loading="lazy"></div><div class="experience-card-grid"><article class="experience-card"><div class="experience-card-content"><strong>ออกแบบอย่างตั้งใจ</strong><p>รูปทรงเรียบง่าย ใช้งานได้จริง และเข้ากับพื้นที่หลากหลาย</p></div></article><article class="experience-card"><div class="experience-card-content"><strong>เลือกวัสดุที่เหมาะสม</strong><p>คำนึงถึงรายละเอียด สัมผัส และการใช้งานในชีวิตประจำวัน</p></div></article><article class="experience-card"><div class="experience-card-content"><strong>ประสบการณ์ที่ใส่ใจ</strong><p>ตั้งแต่ค้นหาสินค้าไปจนถึงดูแลคำสั่งซื้อในหน้าเดียว</p></div></article></div></section>`,
+      learning: `
+        <header class="experience-header"><div class="experience-brand"><span class="experience-brand-mark">EF</span><span><strong>EduFlow</strong><small>LEARN AT YOUR PACE</small></span></div><nav class="experience-nav" aria-label="เมนู EduFlow"><button class="selected" type="button" data-action="experience-tab" data-target="course">คอร์สของฉัน</button><button type="button" data-action="experience-tab" data-target="discover">ค้นหาคอร์ส</button><button type="button" data-action="experience-tab" data-target="resources">โน้ตและไฟล์</button></nav><span class="demo-muted">สวัสดี, มินตรา</span></header>
+        <section class="experience-panel" data-panel="course"><div class="experience-welcome"><div><span class="experience-eyebrow">CONTINUE LEARNING</span><h3>เรียนต่อจากจุดที่คุณหยุดไว้</h3><p>ค่อย ๆ สร้างทักษะใหม่ในเวลาที่เหมาะกับคุณ</p><div class="experience-pills"><span>คอร์สของฉัน 3</span><span>เรียนไปแล้ว 2 ชม.</span></div></div><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="ผู้เรียนกำลังเรียนออนไลน์" loading="lazy"></div><div class="experience-heading"><div><h3>กำลังเรียน</h3><p>เลือกบทเรียนด้านล่าง แล้วอัปเดตความคืบหน้าได้</p></div><button class="demo-btn" type="button" data-action="experience-tab" data-target="discover">สำรวจคอร์สเพิ่ม</button></div><!-- MAIN_DEMO --><div class="experience-heading"><div><h3>เนื้อหาในคอร์ส</h3><p>5 บทเรียน · ใช้เวลาประมาณ 45 นาที</p></div></div><div class="experience-card-grid"><button class="demo-btn" type="button" data-action="learning-lesson" data-lesson="1">01　วางโครงสร้างเว็บไซต์</button><button class="demo-btn" type="button" data-action="learning-lesson" data-lesson="2">02　เข้าใจผู้ใช้งาน</button><button class="demo-btn selected" type="button" data-action="learning-lesson" data-lesson="3">03　เลือกสีและตัวอักษร</button><button class="demo-btn" type="button" data-action="learning-lesson" data-lesson="4">04　ออกแบบหน้าให้ใช้งานง่าย</button><button class="demo-btn" type="button" data-action="learning-lesson" data-lesson="5">05　ตรวจงานและส่งมอบ</button></div></section>
+        <section class="experience-panel" data-panel="discover" hidden><div class="experience-welcome"><div><span class="experience-eyebrow">LEARN SOMETHING NEW</span><h3>คอร์สที่ออกแบบมาเพื่อคุณ</h3><p>เลือกหัวข้อที่สนใจเพื่อเปิดรายละเอียดและเริ่มเรียนในตัวอย่าง</p></div><img src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="บรรยากาศการเรียนรู้" loading="lazy"></div><div class="experience-card-grid"><article class="experience-card"><img src="https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="หน้าจอออกแบบเว็บไซต์" loading="lazy"><div class="experience-card-content"><strong>Web Design Essentials</strong><p>พื้นฐานการออกแบบเว็บไซต์ · 5 บท</p><button class="demo-btn primary" type="button" data-action="experience-tab" data-target="course">ดูคอร์ส</button></div></article><article class="experience-card"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="งานออกแบบกราฟิกสีสันสดใส" loading="lazy"><div class="experience-card-content"><strong>Design System Starter</strong><p>สร้างระบบดีไซน์ที่ใช้ต่อได้ · 8 บท</p><button class="demo-btn" type="button" data-action="experience-notice" data-message="เพิ่มคอร์ส Design System ลงในรายการที่สนใจแล้ว">บันทึกคอร์ส</button></div></article><article class="experience-card"><img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="ผู้สอนกำลังแบ่งปันความรู้" loading="lazy"><div class="experience-card-content"><strong>UX Research Basics</strong><p>ทำความเข้าใจผู้ใช้ก่อนออกแบบ · 6 บท</p><button class="demo-btn" type="button" data-action="experience-notice" data-message="เพิ่มคอร์ส UX Research ลงในรายการที่สนใจแล้ว">บันทึกคอร์ส</button></div></article></div></section>
+        <section class="experience-panel" data-panel="resources" hidden><div class="experience-heading"><div><span class="experience-eyebrow">YOUR LEARNING SPACE</span><h3>โน้ตและเอกสารประกอบ</h3><p>รวมแหล่งเรียนรู้ไว้ให้กลับมาทบทวนได้ง่าย</p></div></div><div class="experience-card-grid"><article class="experience-card"><div class="experience-card-content"><strong>ชีตสรุป: โครงสร้างหน้าเว็บ</strong><p>เอกสารประกอบบทเรียนที่ 1 · PDF</p><button class="demo-btn" type="button" data-action="experience-notice" data-message="เปิดเอกสารตัวอย่างสำหรับบทเรียนแล้ว">เปิดเอกสาร</button></div></article><article class="experience-card"><div class="experience-card-content"><strong>ชุดสีสำหรับเริ่มต้น</strong><p>ตัวอย่างพาเลตต์สี · Design resource</p><button class="demo-btn" type="button" data-action="experience-notice" data-message="บันทึกชุดสีตัวอย่างไว้ในรายการแล้ว">บันทึกไฟล์</button></div></article><article class="experience-card"><div class="experience-card-content"><strong>โน้ตของฉัน</strong><p>พื้นที่จดประเด็นสำคัญจากบทเรียน</p><button class="demo-btn" type="button" data-action="experience-notice" data-message="เปิดพื้นที่โน้ตตัวอย่างแล้ว">เปิดโน้ต</button></div></article></div></section>`,
+      tasks: `
+        <header class="experience-header"><div class="experience-brand"><span class="experience-brand-mark">TF</span><span><strong>TaskFlow</strong><small>DESIGN TEAM WORKSPACE</small></span></div><nav class="experience-nav" aria-label="เมนู TaskFlow"><button class="selected" type="button" data-action="experience-tab" data-target="board">บอร์ดงาน</button><button type="button" data-action="experience-tab" data-target="team">ทีมของฉัน</button><button type="button" data-action="experience-tab" data-target="reports">รายงาน</button></nav><span class="demo-muted">ทีม Design　 ●</span></header>
+        <section class="experience-panel" data-panel="board"><div class="experience-welcome"><div><span class="experience-eyebrow">DESIGN TEAM · SPRINT 08</span><h3>สวัสดี, ทีมออกแบบ 👋</h3><p>จัดลำดับงานและดูความคืบหน้าของสัปดาห์นี้ร่วมกัน</p><div class="experience-pills"><span>กำหนดส่ง ศ. 19 มิ.ย.</span><span>สมาชิก 4 คน</span></div></div><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="ทีมงานกำลังวางแผนร่วมกัน" loading="lazy"></div><!-- MAIN_DEMO --><div class="experience-heading"><div><h3>ภาพรวมสปรินต์</h3><p>งานตัวอย่างสำหรับทดลองเพิ่มและเปลี่ยนสถานะ</p></div><button class="demo-btn" type="button" data-action="experience-notice" data-message="สร้างสปรินต์ตัวอย่างใหม่แล้ว">+ สปรินต์ใหม่</button></div><div class="experience-board"><div class="experience-column"><h4>รอดำเนินการ · 2</h4><article>ออกแบบหน้าโปรไฟล์ลูกค้า<small>วันนี้ · ความสำคัญสูง</small></article><article>เตรียมภาพประกอบหน้าแรก<small>พรุ่งนี้ · ปกติ</small></article></div><div class="experience-column"><h4>กำลังทำ · 2</h4><article>ต้นแบบหน้าร้านออนไลน์<small>มินตรา · กำลังดำเนินการ</small></article><article>ทดสอบบนมือถือ<small>นัท · กำลังดำเนินการ</small></article></div><div class="experience-column"><h4>เสร็จแล้ว · 1</h4><article>สรุปแนวทางสีแบรนด์<small>เสร็จเมื่อวาน</small></article></div></div></section>
+        <section class="experience-panel" data-panel="team" hidden><div class="experience-heading"><div><span class="experience-eyebrow">YOUR CREW</span><h3>สมาชิกในทีม</h3><p>ดูผู้ร่วมงานและบทบาทในโปรเจกต์</p></div><button class="demo-btn primary" type="button" data-action="experience-notice" data-message="ส่งคำเชิญสมาชิกตัวอย่างแล้ว">+ เชิญสมาชิก</button></div><div class="experience-card-grid"><article class="experience-card"><div class="experience-card-content"><span class="experience-brand-mark">ม</span><strong>มินตรา · Product Designer</strong><p>กำลังทำ · ต้นแบบหน้าร้านออนไลน์</p><button class="demo-btn" type="button" data-action="experience-notice" data-message="เปิดโปรไฟล์มินตรา">ดูโปรไฟล์</button></div></article><article class="experience-card"><div class="experience-card-content"><span class="experience-brand-mark">น</span><strong>นัท · Front-end Developer</strong><p>กำลังทำ · ทดสอบบนมือถือ</p><button class="demo-btn" type="button" data-action="experience-notice" data-message="เปิดโปรไฟล์นัท">ดูโปรไฟล์</button></div></article><article class="experience-card"><div class="experience-card-content"><span class="experience-brand-mark">ฟ</span><strong>ฟ้า · Project Manager</strong><p>ว่าง · พร้อมรับงานใหม่</p><button class="demo-btn" type="button" data-action="experience-notice" data-message="เปิดโปรไฟล์ฟ้า">ดูโปรไฟล์</button></div></article></div></section>
+        <section class="experience-panel" data-panel="reports" hidden><div class="experience-heading"><div><span class="experience-eyebrow">SPRINT INSIGHTS</span><h3>ความคืบหน้าของทีม</h3><p>สรุปภาพรวมการทำงานในรอบนี้</p></div><button class="demo-btn" type="button" data-action="experience-notice" data-message="ส่งออกรายงานตัวอย่างแล้ว">ส่งออกรายงาน</button></div><div class="demo-stats"><div class="demo-stat"><small>งานทั้งหมด</small><strong>12</strong><em>ในสปรินต์นี้</em></div><div class="demo-stat"><small>เสร็จแล้ว</small><strong>8</strong><em>อัปเดตวันนี้</em></div><div class="demo-stat"><small>กำลังทำ</small><strong>3</strong><em>โดยทีม 4 คน</em></div></div><div class="experience-heading"><div><h3>เป้าหมายประจำสัปดาห์</h3><p>8 จาก 12 งานเสร็จแล้ว</p></div></div><div class="demo-progress" role="progressbar" aria-label="ความคืบหน้าสปรินต์" aria-valuemin="0" aria-valuemax="100" aria-valuenow="67"><span style="width:67%"></span></div></section>`
+    };
+    const formatBaht = (amount) => "฿" + new Intl.NumberFormat("th-TH").format(amount);
+    let demoCart = [];
+    function showDemoPanel(target) {
+      demoApp.querySelectorAll(".experience-panel").forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== target;
+      });
+      demoApp.querySelectorAll(".experience-nav [data-target]").forEach((button) => {
+        button.classList.toggle("selected", button.dataset.target === target);
+      });
+    }
+    function updateShopCart() {
+      const count = demoCart.reduce((total, item) => total + item.quantity, 0);
+      const countLabel = document.getElementById("cartCount");
+      const list = document.getElementById("cartItems");
+      const subtotalLabel = document.getElementById("cartSubtotal");
+      if (countLabel) countLabel.textContent = String(count);
+      if (subtotalLabel) subtotalLabel.textContent = formatBaht(demoCart.reduce((total, item) => total + item.price * item.quantity, 0));
+      if (!list) return;
+      if (!demoCart.length) {
+        list.className = "experience-empty";
+        list.textContent = "ยังไม่มีสินค้าในตะกร้า เลือกสินค้าที่ชอบแล้วกด “เพิ่มลงตะกร้า” ได้เลย";
+        return;
+      }
+      list.className = "experience-cart-list";
+      list.replaceChildren(...demoCart.map((item) => {
+        const row = document.createElement("div");
+        row.className = "demo-cart-item";
+        const detail = document.createElement("div");
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+        const price = document.createElement("small");
+        price.textContent = formatBaht(item.price) + " / ชิ้น";
+        detail.append(name, price);
+        const quantity = document.createElement("div");
+        quantity.className = "demo-actions";
+        const decrease = document.createElement("button");
+        decrease.className = "demo-btn";
+        decrease.type = "button";
+        decrease.dataset.action = "cart-quantity";
+        decrease.dataset.product = item.name;
+        decrease.dataset.change = "-1";
+        decrease.textContent = "−";
+        const amount = document.createElement("span");
+        amount.textContent = String(item.quantity);
+        const increase = document.createElement("button");
+        increase.className = "demo-btn";
+        increase.type = "button";
+        increase.dataset.action = "cart-quantity";
+        increase.dataset.product = item.name;
+        increase.dataset.change = "1";
+        increase.textContent = "+";
+        quantity.append(decrease, amount, increase);
+        row.append(detail, quantity);
+        return row;
+      }));
+    }
+    function updateShopProducts() {
+      const category = demoApp.dataset.shopCategory || "all";
+      const query = (document.getElementById("shopSearch").value || "").trim().toLocaleLowerCase("th");
+      const products = Array.from(demoApp.querySelectorAll(".demo-product"));
+      let visible = 0;
+      products.forEach((product) => {
+        const matches = (category === "all" || product.dataset.category === category)
+          && (!query || product.dataset.name.toLocaleLowerCase("th").includes(query));
+        product.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      document.getElementById("shopResultCount").textContent = "แสดงสินค้า " + visible + " รายการ";
+    }
+    const projectDetails = {
+      analytics: {
+        overview: "แดชบอร์ดวิเคราะห์ธุรกิจที่รวมยอดขาย ผู้ใช้งาน และอัตราสั่งซื้อไว้ในหน้าจอเดียว ออกแบบให้ผู้บริหารและทีมงานมองเห็นแนวโน้มสำคัญได้รวดเร็ว โดยไม่ต้องไล่เปิดรายงานหลายชุด",
+        goal: "เปลี่ยนข้อมูลหลายแหล่งให้เป็นภาพรวมที่อ่านง่าย ช่วยให้ทีมติดตามผลและตัดสินใจจากตัวชี้วัดที่สำคัญได้สะดวกขึ้น",
+        audience: "เจ้าของธุรกิจ ผู้จัดการฝ่ายขาย และทีมการตลาดที่ต้องตรวจดูตัวเลขและแนวโน้มของธุรกิจเป็นประจำ",
+        approach: "จัดลำดับข้อมูลจากตัวเลขภาพรวมไปสู่กราฟแนวโน้ม ใช้สีแยกสถานะอย่างพอดี และมีตัวเลือกช่วงเวลาให้เปรียบเทียบได้",
+        features: ["แดชบอร์ดสรุปยอดขาย ผู้ใช้งาน และอัตราสั่งซื้อ", "สลับช่วงข้อมูล 7 วันและ 30 วัน พร้อมปรับกราฟ", "เปิดหน้ารายงานและข้อมูลลูกค้าตัวอย่าง", "ดูรายการคำสั่งซื้อและสถานะการชำระ", "เลย์เอาต์ปรับตามหน้าจอและมีข้อมูลจำลอง"]
+      },
+      finance: {
+        overview: "เว็บไซต์บริการทางการเงินที่เริ่มต้นจากการทำให้ข้อมูลซับซ้อนเข้าใจง่าย ผู้เข้าชมสามารถทดลองปรับจำนวนเงินออมและดูประมาณการตัวอย่างก่อนสำรวจบริการเพิ่มเติม",
+        goal: "สร้างประสบการณ์ที่น่าเชื่อถือ นำเสนอข้อมูลสำคัญอย่างชัดเจน และช่วยให้ผู้ใช้เริ่มต้นวางแผนการเงินได้ง่ายขึ้น",
+        audience: "ผู้เริ่มต้นออมเงิน คนทำงาน และผู้ที่ต้องการทำความเข้าใจการเติบโตของเงินออมในระยะยาว",
+        approach: "ใช้โครงสร้างหน้าเว็บที่อ่านเป็นขั้นตอน ตัวเลขและคำอธิบายเข้าใจง่าย พร้อมเครื่องมือคำนวณที่ตอบสนองต่อการปรับค่า",
+        features: ["เครื่องมือปรับยอดเงินตั้งต้นและดูผลทันที", "เปรียบเทียบระยะเวลาจำลอง 3, 5 และ 10 ปี", "เลือกเป้าหมายตัวอย่างเพื่อเติมค่าในเครื่องคำนวณ", "สำรวจหน้าหลัก เป้าหมาย และเครื่องมือวางแผน", "ตัวเลขเป็นสมมติฐานจำลอง ไม่ใช่คำแนะนำการลงทุน"]
+      },
+      appointment: {
+        overview: "แนวคิดแอปนัดหมายสุขภาพที่พาผู้ใช้เลือกแพทย์ วัน และช่วงเวลาที่สะดวกในขั้นตอนเดียว พร้อมแสดงข้อความยืนยันเพื่อให้เห็นผลตอบรับจากระบบอย่างชัดเจน",
+        goal: "ลดความยุ่งยากในการค้นหาและจองคิว พร้อมทำให้ขั้นตอนนัดหมายเป็นมิตรสำหรับผู้ใช้หลากหลายวัย",
+        audience: "ผู้ที่ต้องการนัดหมายพบแพทย์ ผู้ดูแลสมาชิกในครอบครัว และผู้ใช้งานที่ต้องการเข้าถึงบริการสุขภาพได้สะดวก",
+        approach: "แบ่งแบบฟอร์มเป็นข้อมูลแพทย์ วันนัด และเวลา ใช้ปุ่มเลือกช่วงเวลาที่เห็นสถานะชัด และยืนยันผลหลังส่งแบบฟอร์ม",
+        features: ["ดูรายชื่อแพทย์และเลือกแพทย์เข้าสู่แบบฟอร์ม", "เลือกวันนัดและช่วงเวลาที่ต้องการ", "สำรวจหน้าบริการและข้อมูลทีมแพทย์", "แสดงผลยืนยันนัดหมายในหน้าเดโม", "ไม่มีการส่งข้อมูลไปยังสถานพยาบาลจริง"]
+      },
+      shop: {
+        overview: "หน้าร้านออนไลน์สำหรับสินค้าไลฟ์สไตล์ที่เน้นการเลือกซื้อได้รวดเร็ว แสดงสินค้า ราคา และสถานะตะกร้าในจุดที่มองเห็นง่าย",
+        goal: "ทำให้การเลือกดูสินค้าและเริ่มต้นสั่งซื้อเป็นเรื่องตรงไปตรงมา พร้อมสร้างภาพลักษณ์ร้านค้าที่สดใสและน่าจดจำ",
+        audience: "ผู้ซื้อสินค้าออนไลน์ที่ต้องการเปรียบเทียบสินค้าและเพิ่มสินค้าที่สนใจลงตะกร้าได้ทันที",
+        approach: "ใช้การ์ดสินค้าที่จัดวางสม่ำเสมอ แยกรายละเอียดชื่อและราคา และให้ปุ่มเพิ่มลงตะกร้าเป็นจุดเรียกใช้งานหลัก",
+        features: ["เลือกดูสินค้า 6 รายการพร้อมภาพและราคา", "ค้นหาสินค้าและกรองตามหมวดหมู่", "บันทึกรายการโปรดและเพิ่มสินค้าลงตะกร้า", "ปรับจำนวนสินค้าและดูยอดรวมก่อนชำระ", "ทดลองเช็กเอาต์โดยไม่มีคำสั่งซื้อจริง"]
+      },
+      learning: {
+        overview: "แพลตฟอร์มเรียนออนไลน์ที่ช่วยให้ผู้เรียนเห็นบทเรียนและความคืบหน้าของคอร์สในภาพรวมเดียว พร้อมปุ่มทำเครื่องหมายเมื่อเรียนจบบท",
+        goal: "สนับสนุนให้ผู้เรียนติดตามการเรียนของตัวเองได้ง่าย และมองเห็นความคืบหน้าเพื่อสร้างแรงจูงใจในการเรียนต่อ",
+        audience: "นักเรียน นักศึกษา และคนทำงานที่เรียนคอร์สออนไลน์ตามเวลาที่สะดวก",
+        approach: "แสดงชื่อคอร์ส บทเรียนปัจจุบัน ระยะเวลา และแถบความคืบหน้าที่เปลี่ยนตามการทำรายการ",
+        features: ["เปิดดูคอร์สและบทเรียน 5 หัวข้อ", "เลือกบทเรียนและทำเครื่องหมายว่าเรียนจบ", "อัปเดตแถบความคืบหน้าและบทเรียนถัดไป", "สำรวจคอร์สเพิ่มเติมและเอกสารประกอบ", "ทดลองได้โดยไม่ต้องสมัครสมาชิก"]
+      },
+      tasks: {
+        overview: "แดชบอร์ดจัดการงานสำหรับทีมขนาดเล็ก รวมรายการงาน สถานะที่เสร็จแล้ว และงานที่ยังต้องทำ พร้อมช่องเพิ่มงานใหม่เพื่อทดลองจัดการบอร์ด",
+        goal: "ช่วยให้สมาชิกในทีมเห็นงานคงเหลือและติดตามความคืบหน้าได้จากพื้นที่ทำงานเดียว",
+        audience: "ทีมออกแบบ ทีมพัฒนาผลิตภัณฑ์ และกลุ่มทำงานร่วมกันที่ต้องแบ่งและติดตามงาน",
+        approach: "ใช้รายการงานที่ติ๊กสถานะได้ทันที แสดงจำนวนงานคงเหลือ และเพิ่มงานใหม่ผ่านฟอร์มสั้น ๆ",
+        features: ["เพิ่มงานใหม่และอัปเดตจำนวนงานคงเหลือ", "ทำเครื่องหมายงานที่เสร็จเพื่อเปลี่ยนสถานะ", "สลับดูบอร์ด สมาชิกทีม และรายงานสปรินต์", "ดูตัวอย่างงานแยกตามขั้นตอนการทำงาน", "ข้อมูลทดลองจะเริ่มใหม่เมื่อเปิดเดโมอีกครั้ง"]
+      }
+    };
+    demoApp.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-action]");
+      if (!button || !demoApp.contains(button)) return;
+      if (button.dataset.action === "experience-tab") {
+        showDemoPanel(button.dataset.target);
+      } else if (button.dataset.action === "experience-notice") {
+        demoStatus.textContent = button.dataset.message || "ดำเนินการตัวอย่างแล้ว";
+      } else if (button.dataset.action === "analytics-range") {
+        const monthly = button.dataset.range === "30";
+        demoApp.querySelectorAll("[data-action='analytics-range']").forEach((item) => item.classList.toggle("selected", item === button));
+        document.getElementById("demoRevenue").textContent = monthly ? "฿1,084,220" : "฿284,590";
+        document.getElementById("demoUsers").textContent = monthly ? "8,642" : "2,481";
+        document.getElementById("demoGrowth").textContent = monthly ? "+18.4%" : "+12.8%";
+        demoApp.querySelectorAll(".demo-bars i").forEach((bar, index) => {
+          bar.style.setProperty("--bar-height", (monthly ? [46, 61, 58, 76, 69, 88, 98] : [35, 48, 43, 66, 58, 79, 92])[index] + "%");
+        });
+      } else if (button.dataset.action === "finance-goal") {
+        const amount = document.getElementById("savingsAmount");
+        amount.value = button.dataset.amount;
+        demoApp.dataset.financeYears = button.dataset.years || "5";
+        document.getElementById("savingsDuration").textContent = demoApp.dataset.financeYears;
+        showDemoPanel("calculator");
+        amount.dispatchEvent(new Event("input", { bubbles: true }));
+      } else if (button.dataset.action === "finance-period") {
+        demoApp.dataset.financeYears = button.dataset.years;
+        demoApp.querySelectorAll("[data-action='finance-period']").forEach((item) => item.classList.toggle("selected", item === button));
+        document.getElementById("savingsDuration").textContent = button.dataset.years;
+        document.getElementById("savingsAmount").dispatchEvent(new Event("input", { bubbles: true }));
+      } else if (button.dataset.action === "appointment-doctor") {
+        document.getElementById("appointmentDoctor").selectedIndex = Number(button.dataset.index);
+        showDemoPanel("booking");
+        demoStatus.textContent = "เลือกแพทย์แล้ว กรุณาเลือกวันที่และเวลาที่สะดวก";
+      } else if (button.dataset.action === "select-time") {
+        demoApp.querySelectorAll("[data-action='select-time']").forEach((item) => item.classList.toggle("selected", item === button));
+        demoApp.dataset.selectedTime = button.dataset.time;
+      } else if (button.dataset.action === "add-cart") {
+        const product = demoCart.find((item) => item.name === button.dataset.product);
+        if (product) product.quantity += 1;
+        else demoCart.push({ name: button.dataset.product, price: Number(button.dataset.price), quantity: 1 });
+        updateShopCart();
+        demoStatus.textContent = "เพิ่มสินค้าลงตะกร้าแล้ว";
+      } else if (button.dataset.action === "cart-quantity") {
+        const product = demoCart.find((item) => item.name === button.dataset.product);
+        if (product) {
+          product.quantity += Number(button.dataset.change);
+          if (product.quantity <= 0) demoCart = demoCart.filter((item) => item !== product);
+          updateShopCart();
+        }
+      } else if (button.dataset.action === "checkout-demo") {
+        if (!demoCart.length) {
+          demoStatus.textContent = "เพิ่มสินค้าในตะกร้าก่อนดำเนินการต่อ";
+        } else {
+          document.getElementById("checkoutSubtotal").textContent = document.getElementById("cartSubtotal").textContent;
+          showDemoPanel("checkout");
+        }
+      } else if (button.dataset.action === "shop-filter") {
+        demoApp.dataset.shopCategory = button.dataset.category;
+        demoApp.querySelectorAll("[data-action='shop-filter']").forEach((item) => item.classList.toggle("selected", item === button));
+        updateShopProducts();
+      } else if (button.dataset.action === "shop-scroll") {
+        document.getElementById("shopProductGrid").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (button.dataset.action === "shop-favorite") {
+        const saved = button.getAttribute("aria-pressed") === "true";
+        button.setAttribute("aria-pressed", String(!saved));
+        button.textContent = saved ? "♡" : "♥";
+        demoStatus.textContent = saved ? "นำสินค้าออกจากรายการที่บันทึกแล้ว" : "บันทึกสินค้าไว้ในรายการโปรดแล้ว";
+      } else if (button.dataset.action === "learning-lesson") {
+        const lesson = Number(button.dataset.lesson);
+        const titles = ["วางโครงสร้างเว็บไซต์", "เข้าใจผู้ใช้งาน", "เลือกสีและตัวอักษร", "ออกแบบหน้าให้ใช้งานง่าย", "ตรวจงานและส่งมอบ"];
+        const progressValue = (lesson - 1) * 20;
+        demoApp.dataset.lesson = String(lesson);
+        demoApp.querySelectorAll("[data-action='learning-lesson']").forEach((item) => item.classList.toggle("selected", item === button));
+        document.getElementById("currentLessonTitle").textContent = "บทที่ " + lesson + " · " + titles[lesson - 1];
+        document.getElementById("currentLessonNumber").textContent = String(lesson);
+        document.getElementById("lessonDuration").textContent = String(6 + lesson);
+        demoApp.querySelector(".demo-progress").setAttribute("aria-valuenow", String(progressValue));
+        document.getElementById("lessonProgress").style.width = progressValue + "%";
+        document.getElementById("lessonPercent").textContent = progressValue + "%";
+        const completeButton = demoApp.querySelector("[data-action='complete-lesson']");
+        completeButton.disabled = false;
+        completeButton.textContent = "เรียนบทนี้จบแล้ว ✓";
+      } else if (button.dataset.action === "complete-lesson") {
+        const progress = demoApp.querySelector(".demo-progress");
+        const next = Math.min(Number(progress.getAttribute("aria-valuenow")) + 20, 100);
+        progress.setAttribute("aria-valuenow", String(next));
+        document.getElementById("lessonProgress").style.width = next + "%";
+        document.getElementById("lessonPercent").textContent = next + "%";
+        const titles = ["วางโครงสร้างเว็บไซต์", "เข้าใจผู้ใช้งาน", "เลือกสีและตัวอักษร", "ออกแบบหน้าให้ใช้งานง่าย", "ตรวจงานและส่งมอบ"];
+        demoApp.dataset.lesson = String(Math.min(Number(demoApp.dataset.lesson || "3") + 1, 5));
+        document.getElementById("currentLessonNumber").textContent = demoApp.dataset.lesson;
+        document.getElementById("currentLessonTitle").textContent = "บทที่ " + demoApp.dataset.lesson + " · " + titles[Number(demoApp.dataset.lesson) - 1];
+        demoApp.querySelectorAll("[data-action='learning-lesson']").forEach((item) => item.classList.toggle("selected", item.dataset.lesson === demoApp.dataset.lesson));
+        button.textContent = next === 100 ? "เรียนครบทุกบทแล้ว ✓" : "เรียนบทนี้จบแล้ว ✓";
+        if (next === 100) button.disabled = true;
+      }
+    });
+    demoApp.addEventListener("input", (event) => {
+      if (event.target.id === "shopSearch") {
+        updateShopProducts();
+        return;
+      }
+      if (event.target.id !== "savingsAmount") return;
+      const principal = Number(event.target.value);
+      const forecast = Math.round(principal * Math.pow(1.045, Number(demoApp.dataset.financeYears || "5")));
+      document.getElementById("savingsAmountLabel").textContent = formatBaht(principal);
+      document.getElementById("savingsPrincipal").textContent = formatBaht(principal);
+      document.getElementById("savingsForecast").textContent = formatBaht(forecast);
+      document.getElementById("savingsProfit").textContent = formatBaht(forecast - principal);
+    });
+    demoApp.addEventListener("change", (event) => {
+      if (!event.target.matches(".demo-task input[type='checkbox']")) return;
+      event.target.closest(".demo-task").classList.toggle("done", event.target.checked);
+      const remaining = demoApp.querySelectorAll(".demo-task input:not(:checked)").length;
+      document.getElementById("taskCount").textContent = String(remaining);
+    });
+    demoApp.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (event.target.dataset.demoForm === "appointment") {
+        const date = document.getElementById("appointmentDate").value;
+        if (!date) {
+          document.getElementById("appointmentDate").focus();
+          return;
+        }
+        const doctor = document.getElementById("appointmentDoctor").value;
+        const time = demoApp.dataset.selectedTime || "10:00";
+        demoStatus.textContent = "จองตัวอย่างสำเร็จ: " + doctor.split(" · ")[0] + " วันที่ " + date + " เวลา " + time;
+      } else if (event.target.dataset.demoForm === "task") {
+        const input = document.getElementById("newTask");
+        const task = document.createElement("label");
+        task.className = "demo-task";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        const title = document.createElement("span");
+        title.textContent = input.value.trim();
+        task.append(checkbox, title);
+        document.getElementById("taskList").append(task);
+        input.value = "";
+        document.getElementById("taskCount").textContent = String(demoApp.querySelectorAll(".demo-task input:not(:checked)").length);
+        demoStatus.textContent = "เพิ่มงานใหม่ในบอร์ดแล้ว";
+      } else if (event.target.dataset.demoForm === "checkout") {
+        demoStatus.textContent = "ยืนยันคำสั่งซื้อตัวอย่างแล้ว · ไม่มีการส่งข้อมูลหรือชำระเงินจริง";
+        event.target.reset();
+      }
+    });
+    const adminDemo = document.getElementById("adminDemo");
+    const adminDemoStatus = document.getElementById("adminDemoStatus");
+    const adminProductList = document.getElementById("adminProductList");
+    const adminPanelTitles = {
+      overview: "ภาพรวมระบบ",
+      products: "จัดการสินค้า",
+      content: "แก้ไขเนื้อหา",
+      orders: "จัดการคำสั่งซื้อ"
+    };
+    const updateAdminProductCounts = () => {
+      document.getElementById("adminProductTotal").textContent = String(adminProductList.children.length);
+      document.getElementById("adminActiveProducts").textContent = String(adminProductList.querySelectorAll(".admin-toggle[aria-pressed='true']").length);
+      document.getElementById("adminProductListCount").textContent = adminProductList.children.length + " รายการ";
+    };
+    const createAdminProductRow = (name, price) => {
+      const row = document.createElement("div");
+      row.className = "admin-product-row";
+      const title = document.createElement("strong");
+      title.textContent = name;
+      const priceLabel = document.createElement("span");
+      priceLabel.className = "admin-product-price";
+      priceLabel.textContent = "฿" + new Intl.NumberFormat("th-TH").format(price);
+      const toggle = document.createElement("button");
+      toggle.className = "admin-toggle";
+      toggle.type = "button";
+      toggle.dataset.adminAction = "toggle-product";
+      toggle.setAttribute("aria-pressed", "true");
+      toggle.textContent = "แสดงบนเว็บ";
+      row.append(title, priceLabel, toggle);
+      return row;
+    };
+    const showAdminPanel = (key) => {
+      if (!adminPanelTitles[key]) return;
+      adminDemo.querySelectorAll(".admin-tab").forEach((tab) => {
+        const selected = tab.dataset.adminTab === key;
+        tab.classList.toggle("active", selected);
+        tab.setAttribute("aria-pressed", String(selected));
+      });
+      adminDemo.querySelectorAll(".admin-panel").forEach((panel) => {
+        panel.hidden = panel.dataset.adminPanel !== key;
+      });
+      document.getElementById("adminPanelTitle").textContent = adminPanelTitles[key];
+      adminDemoStatus.textContent = "เปิดหน้า" + adminPanelTitles[key] + "แล้ว";
+    };
+    adminDemo.addEventListener("click", (event) => {
+      const tab = event.target.closest("[data-admin-tab]");
+      if (tab && adminDemo.contains(tab)) {
+        showAdminPanel(tab.dataset.adminTab);
+        return;
+      }
+      const action = event.target.closest("[data-admin-action]");
+      if (!action || !adminDemo.contains(action)) return;
+      if (action.dataset.adminAction === "toggle-product") {
+        const isVisible = action.getAttribute("aria-pressed") === "true";
+        action.setAttribute("aria-pressed", String(!isVisible));
+        action.classList.toggle("is-hidden", isVisible);
+        action.textContent = isVisible ? "ซ่อนบนเว็บ" : "แสดงบนเว็บ";
+        updateAdminProductCounts();
+        adminDemoStatus.textContent = isVisible ? "ซ่อนสินค้านี้จากหน้าเว็บไซต์ตัวอย่างแล้ว" : "แสดงสินค้านี้บนหน้าเว็บไซต์ตัวอย่างแล้ว";
+      } else if (action.dataset.adminAction === "ship-order") {
+        const row = action.closest(".admin-order-row");
+        row.querySelector(".admin-order-status").textContent = "จัดส่งแล้ว";
+        row.querySelector(".admin-order-status").classList.add("is-complete");
+        action.textContent = "เรียบร้อย";
+        action.disabled = true;
+        adminDemoStatus.textContent = "อัปเดตสถานะคำสั่งซื้อตัวอย่างแล้ว";
+      }
+    });
+    adminDemo.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (event.target.id === "adminProductForm") {
+        const data = new FormData(event.target);
+        const name = String(data.get("name") || "").trim();
+        const price = Number(data.get("price"));
+        if (!name || !Number.isFinite(price) || price <= 0) {
+          adminDemoStatus.textContent = "กรุณากรอกชื่อสินค้าและราคาที่ถูกต้อง";
+          return;
+        }
+        adminProductList.prepend(createAdminProductRow(name, price));
+        updateAdminProductCounts();
+        event.target.reset();
+        adminDemoStatus.textContent = "เพิ่มสินค้า “" + name + "” ในตัวอย่างแล้ว";
+      } else if (event.target.id === "adminContentForm") {
+        const data = new FormData(event.target);
+        document.getElementById("adminPreviewTitle").textContent = String(data.get("title") || "").trim();
+        document.getElementById("adminPreviewDescription").textContent = String(data.get("description") || "").trim();
+        adminDemoStatus.textContent = "บันทึกเนื้อหาตัวอย่างแล้ว (แสดงผลในหน้านี้เท่านั้น)";
+      }
+    });
+    updateAdminProductCounts();
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "ปิดเมนู" : "เปิดเมนู");
+    });
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "เปิดเมนู");
+      });
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("demoYear").textContent = new Date().getFullYear();
+    if (document.documentElement.classList.contains("admin-demo-mode")) {
+      document.title = "Pun Digital CMS — ระบบจัดการหลังบ้าน";
+    }
+
+    function renderDemoPage(key) {
+      const details = projectDetails[key];
+      const demoView = demoViews[key];
+      const card = Array.from(document.querySelectorAll(".project-card")).find((item) => item.querySelector(".preview-btn").dataset.demo === key);
+      if (!details || !demoView || !card) throw new Error("ไม่พบข้อมูลเดโมสำหรับโปรเจกต์: " + key);
+
+      const title = card.querySelector("h3").textContent;
+      document.getElementById("caseType").textContent = card.querySelector(".project-type").textContent;
+      document.getElementById("caseTitle").textContent = title;
+      document.getElementById("caseOverview").textContent = details.overview;
+      document.getElementById("caseGoal").textContent = details.goal;
+      document.getElementById("caseAudience").textContent = details.audience;
+      document.getElementById("caseApproach").textContent = details.approach;
+      const image = document.getElementById("caseImage");
+      image.src = card.querySelector(".project-image img").src;
+      image.alt = "ภาพตัวอย่างโปรเจกต์ " + title;
+
+      const tags = document.getElementById("caseTags");
+      tags.replaceChildren(...Array.from(card.querySelectorAll(".project-tags span"), (tag) => {
+        const item = document.createElement("span");
+        item.textContent = tag.textContent;
+        return item;
+      }));
+      const features = document.getElementById("caseFeatures");
+      features.replaceChildren(...details.features.map((feature) => {
+        const item = document.createElement("li");
+        item.textContent = feature;
+        return item;
+      }));
+
+      demoApp.dataset.selectedTime = key === "appointment" ? "10:00" : "";
+      demoApp.dataset.demo = key;
+      demoApp.dataset.financeYears = "5";
+      demoApp.dataset.lesson = "3";
+      demoApp.dataset.shopCategory = "all";
+      demoCart = [];
+      demoApp.innerHTML = demoExperiences[key].replace("<!-- MAIN_DEMO -->", demoView);
+      demoStatus.textContent = "";
+      document.body.classList.add("demo-page-mode");
+      document.getElementById("demoPage").hidden = false;
+      document.title = title + " — ตัวอย่างโปรเจกต์ | Pun Digital Solution";
+      document.querySelector('meta[name="description"]').content = details.overview;
+    }
+
+    const requestedDemo = new URLSearchParams(window.location.search).get("demo");
+    if (requestedDemo) renderDemoPage(requestedDemo);
+  </script>
+</body>
+</html>
