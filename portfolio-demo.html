@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ตัวอย่างผลงาน | Pun Digital Solution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --accent:#087fd1; --accent2:#36c6e8; --ink:#10263d; --muted:#617386; --line:#dbe5ed; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:#f3f7fa; font-family:"Kanit",sans-serif; font-weight:300; }
+    button,input,select { font:inherit; }
+    button { cursor:pointer; }
+    a { color:inherit; text-decoration:none; }
+    .topbar { position:sticky; top:0; z-index:30; background:#061b35; border-bottom:1px solid rgba(255,255,255,.12); }
+    .topbar-inner { width:min(1180px,calc(100% - 40px)); min-height:76px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:18px; color:#fff; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:600; }
+    .brand-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:10px; background:linear-gradient(145deg,var(--accent),var(--accent2)); box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 35%,transparent); }
+    .top-actions { display:flex; gap:10px; }
+    .top-link { padding:9px 14px; border:1px solid rgba(255,255,255,.18); border-radius:9px; color:#dbe8f3; font-size:12px; }
+    .hero { padding:68px 0; background:linear-gradient(125deg,#061b35,#0b3158 62%,#075a82); color:#fff; }
+    .hero-inner { width:min(1180px,calc(100% - 40px)); margin:auto; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:48px; }
+    .eyebrow { display:inline-flex; padding:7px 13px; border:1px solid rgba(255,255,255,.22); border-radius:999px; background:rgba(255,255,255,.08); color:#8ce8f8; font-size:11px; letter-spacing:1px; text-transform:uppercase; }
+    h1 { margin:16px 0 12px; font-size:clamp(38px,5vw,58px); line-height:1.1; font-weight:500; }
+    .hero p { margin:0; color:#bfd1e2; font-size:15px; line-height:1.85; }
+    .hero-image { overflow:hidden; border:1px solid rgba(255,255,255,.22); border-radius:22px; background:#fff; box-shadow:0 28px 70px rgba(0,8,24,.36); }
+    .hero-image img { width:100%; height:330px; display:block; object-fit:cover; }
+    .workspace-section { padding:76px 0; }
+    .container { width:min(1180px,calc(100% - 40px)); margin:auto; }
+    .section-head { max-width:760px; margin-bottom:28px; }
+    .section-head h2 { margin:10px 0 8px; font-size:clamp(28px,3.5vw,42px); line-height:1.25; font-weight:500; }
+    .section-head p { margin:0; color:var(--muted); }
+    .workspace { overflow:hidden; border:1px solid #d5e1e9; border-radius:20px; background:#fff; box-shadow:0 20px 55px rgba(18,65,101,.14); }
+    .workspace-top { min-height:66px; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 20px; border-bottom:1px solid var(--line); background:#fbfdff; }
+    .workspace-brand { display:flex; align-items:center; gap:11px; font-weight:500; }
+    .workspace-logo { width:38px; height:38px; display:grid; place-items:center; border-radius:11px; background:linear-gradient(145deg,var(--accent),var(--accent2)); color:#fff; box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 25%,transparent); }
+    .workspace-tools { display:flex; align-items:center; gap:9px; }
+    .search { width:min(260px,30vw); padding:9px 12px; border:1px solid var(--line); border-radius:9px; background:#fff; outline:none; }
+    .search:focus { border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent); }
+    .tool-btn,.primary-btn { padding:9px 13px; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--ink); font-size:12px; }
+    .primary-btn { border-color:transparent; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#fff; }
+    .workspace-body { display:grid; grid-template-columns:220px 1fr; min-height:570px; }
+    .sidebar { padding:18px 12px; border-right:1px solid var(--line); background:#f7fafc; }
+    .sidebar-label { padding:0 10px 9px; color:#8493a1; font-size:9px; letter-spacing:1px; text-transform:uppercase; }
+    .menu-list { display:grid; gap:5px; }
+    .menu-btn { width:100%; display:flex; align-items:center; gap:9px; padding:10px 11px; border:0; border-radius:9px; background:transparent; color:#536778; text-align:left; font-size:12px; }
+    .menu-btn:hover,.menu-btn.active { background:color-mix(in srgb,var(--accent) 10%,#fff); color:var(--accent); }
+    .menu-icon { width:25px; height:25px; display:grid; place-items:center; border-radius:7px; background:color-mix(in srgb,var(--accent) 10%,#fff); }
+    .main { padding:22px; background:#fff; }
+    .main-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:18px; }
+    .main-head h3 { margin:0; font-size:23px; font-weight:500; }
+    .main-head p { margin:4px 0 0; color:var(--muted); font-size:11px; }
+    .status-pill { padding:5px 9px; border-radius:999px; background:#e8f8ef; color:#238454; font-size:10px; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+    .stat { padding:16px; border:1px solid var(--line); border-radius:13px; background:#fbfdff; }
+    .stat small { display:block; color:var(--muted); font-size:10px; }
+    .stat strong { display:block; margin-top:5px; font-size:22px; font-weight:500; }
+    .stat em { color:#27975f; font-size:9px; font-style:normal; }
+    .content-grid { display:grid; grid-template-columns:1.25fr .75fr; gap:14px; }
+    .panel { padding:16px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    .panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+    .panel-head strong { font-size:13px; font-weight:500; }
+    .panel-head small { color:var(--muted); font-size:9px; }
+    .chart { height:180px; display:flex; align-items:flex-end; gap:8px; padding:12px 8px 0; border-bottom:1px solid var(--line); background:linear-gradient(to top,rgba(8,127,209,.04),transparent); }
+    .bar { flex:1; min-width:8px; border-radius:6px 6px 0 0; background:linear-gradient(to top,var(--accent),var(--accent2)); opacity:.82; }
+    .quick-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .quick-btn { padding:12px 9px; border:1px solid var(--line); border-radius:10px; background:#f8fbfd; color:#536778; font-size:10px; text-align:left; }
+    .quick-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .table-wrap { overflow-x:auto; margin-top:14px; border:1px solid var(--line); border-radius:12px; }
+    table { width:100%; border-collapse:collapse; min-width:620px; }
+    th,td { padding:11px 12px; border-bottom:1px solid #edf1f4; text-align:left; font-size:10px; }
+    th { background:#f8fbfd; color:#718291; font-weight:400; }
+    tr:last-child td { border-bottom:0; }
+    .row-status { display:inline-block; padding:4px 7px; border-radius:999px; background:#e6f7ed; color:#258252; font-size:9px; }
+    .row-action { padding:5px 8px; border:1px solid var(--line); border-radius:7px; background:#fff; color:var(--accent); font-size:9px; }
+    .toast { position:fixed; z-index:50; right:24px; bottom:24px; padding:12px 16px; border-radius:10px; background:#061b35; color:#fff; box-shadow:0 14px 34px rgba(0,0,0,.24); font-size:12px; opacity:0; transform:translateY(12px); pointer-events:none; transition:.25s ease; }
+    .toast.show { opacity:1; transform:none; }
+    .detail-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px; }
+    .detail-card { padding:22px; border:1px solid var(--line); border-radius:16px; background:#fff; }
+    .detail-card span { display:grid; width:40px; height:40px; place-items:center; border-radius:11px; background:color-mix(in srgb,var(--accent) 10%,#fff); color:var(--accent); }
+    .detail-card h3 { margin:13px 0 6px; font-size:16px; font-weight:500; }
+    .detail-card p { margin:0; color:var(--muted); font-size:12px; line-height:1.75; }
+    footer { padding:22px 0; background:#031020; color:#93a8bb; font-size:11px; }
+    footer .container { display:flex; justify-content:space-between; gap:18px; }
+    body.public-demo-mode > .topbar,
+    body.public-demo-mode > main > .hero,
+    body.public-demo-mode > main > .workspace-section,
+    body.public-demo-mode > footer { display:none; }
+    #publicWebsiteDemo { background:#fff; }
+    .public-nav { position:sticky; top:0; z-index:40; background:rgba(255,255,255,.96); border-bottom:1px solid #dbe6ee; backdrop-filter:blur(14px); }
+    .public-nav-inner { width:min(1180px,calc(100% - 40px)); min-height:76px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .public-brand { display:flex; align-items:center; gap:10px; color:#10263d; font-size:17px; font-weight:600; }
+    .public-brand-mark { width:38px; height:38px; display:grid; place-items:center; border-radius:11px; background:linear-gradient(145deg,#8a4f2b,#d49a5a); color:#fff; box-shadow:0 8px 20px rgba(138,79,43,.24); }
+    .public-menu { display:flex; align-items:center; gap:25px; color:#4f6274; font-size:13px; }
+    .public-menu a:hover { color:#8a4f2b; }
+    .public-contact { padding:10px 16px; border-radius:9px; background:linear-gradient(135deg,#8a4f2b,#d49a5a); color:#fff; font-size:12px; box-shadow:0 8px 18px rgba(138,79,43,.22); }
+    .public-menu-toggle { display:none; width:42px; height:42px; border:1px solid #dbe6ee; border-radius:9px; background:#fff; color:#10263d; }
+    .public-hero { position:relative; overflow:hidden; padding:88px 0 92px; background:linear-gradient(90deg,rgba(35,19,13,.94),rgba(35,19,13,.62),rgba(35,19,13,.22)),url("./assets/papatya-hero.jpg") center/cover no-repeat; color:#fff; }
+    .seafood-demo .public-hero { background:linear-gradient(90deg,rgba(2,38,48,.96),rgba(2,38,48,.66),rgba(2,38,48,.18)),url("./assets/seafood-restaurant.jpg") center/cover no-repeat; }
+    .seafood-demo .public-brand-mark { background:linear-gradient(145deg,#087f93,#42c7d3); box-shadow:0 8px 20px rgba(8,127,147,.24); }
+    .seafood-demo .public-menu a:hover { color:#087f93; }
+    .seafood-demo .public-contact,.seafood-demo .public-btn { background:linear-gradient(135deg,#087f93,#42c7d3); box-shadow:0 12px 28px rgba(8,127,147,.24); }
+    .seafood-demo .public-hero h1 span { color:#78e5eb; }
+    .seafood-demo .public-hero .public-eyebrow { border-color:rgba(120,229,235,.38); color:#78e5eb; }
+    .seafood-demo .public-trust { background:#eefafb; border-bottom-color:#cdeaf0; }
+    .seafood-demo .public-trust-item strong,.seafood-demo .public-article small,.seafood-demo .public-read { color:#087f93; }
+    .seafood-demo .public-form input:focus,.seafood-demo .public-form textarea:focus,.seafood-demo .public-form select:focus { border-color:#087f93; box-shadow:0 0 0 3px rgba(8,127,147,.10); }
+    .store-demo .public-hero { background:linear-gradient(90deg,rgba(37,21,55,.96),rgba(37,21,55,.68),rgba(37,21,55,.18)),url("./assets/shop-fashion.jpg") center/cover no-repeat; }
+    .store-demo .public-brand-mark { background:linear-gradient(145deg,#6c3fc5,#c048b8); box-shadow:0 8px 20px rgba(108,63,197,.24); }
+    .store-demo .public-menu a:hover { color:#6c3fc5; }
+    .store-demo .public-contact,.store-demo .public-btn { background:linear-gradient(135deg,#6c3fc5,#c048b8); box-shadow:0 12px 28px rgba(108,63,197,.24); }
+    .store-demo .public-hero h1 span { color:#e8b5ff; }
+    .store-demo .public-hero .public-eyebrow { border-color:rgba(232,181,255,.38); color:#e8b5ff; }
+    .store-demo .public-trust { background:#f8f1fc; border-bottom-color:#e7d7ef; }
+    .store-demo .public-trust-item strong,.store-demo .public-article small,.store-demo .public-read { color:#6c3fc5; }
+    .store-demo .public-form input:focus,.store-demo .public-form textarea:focus,.store-demo .public-form select:focus { border-color:#6c3fc5; box-shadow:0 0 0 3px rgba(108,63,197,.10); }
+    .store-cart { position:fixed; z-index:90; right:24px; bottom:24px; display:flex; align-items:center; gap:10px; padding:13px 17px; border:0; border-radius:999px; background:#6c3fc5; color:#fff; box-shadow:0 16px 38px rgba(52,24,92,.32); font-size:13px; cursor:pointer; }
+    .store-cart-count { display:grid; width:25px; height:25px; place-items:center; border-radius:50%; background:#fff; color:#6c3fc5; font-weight:600; }
+    .store-product-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .store-product { overflow:hidden; border:1px solid #e3dbea; border-radius:18px; background:#fff; box-shadow:0 12px 32px rgba(75,42,99,.08); }
+    .store-product img { width:100%; height:230px; display:block; object-fit:cover; }
+    .store-product div { padding:19px; }
+    .store-product h3 { margin:0 0 6px; font-size:16px; font-weight:500; }
+    .store-product p { margin:0 0 12px; color:#617386; font-size:11px; line-height:1.65; }
+    .store-price { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .store-price strong { color:#6c3fc5; font-size:18px; }
+    .store-add { padding:8px 11px; border:0; border-radius:8px; background:#6c3fc5; color:#fff; font-size:11px; cursor:pointer; }
+    .store-filter { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:24px; }
+    .store-filter button { padding:8px 13px; border:1px solid #dfd2e7; border-radius:999px; background:#fff; color:#536778; font-size:11px; cursor:pointer; }
+    .store-filter button.active { border-color:#6c3fc5; background:#6c3fc5; color:#fff; }
+    .store-cart-panel { position:fixed; z-index:100; inset:0; display:grid; place-items:center; padding:20px; background:rgba(18,10,30,.72); backdrop-filter:blur(10px); }
+    .store-cart-panel[hidden] { display:none; }
+    .store-cart-card { width:min(620px,100%); max-height:90vh; overflow:auto; padding:26px; border-radius:20px; background:#fff; box-shadow:0 28px 80px rgba(0,0,0,.34); }
+    .store-cart-head { display:flex; justify-content:space-between; gap:18px; align-items:center; margin-bottom:18px; }
+    .store-cart-head h2 { margin:0; font-size:24px; font-weight:500; }
+    .store-cart-close { width:36px; height:36px; border:1px solid #dbe6ee; border-radius:9px; background:#fff; }
+    .store-cart-list { display:grid; gap:10px; margin-bottom:18px; }
+    .store-cart-item { display:flex; justify-content:space-between; gap:12px; padding:12px; border:1px solid #e4dbea; border-radius:11px; }
+    .store-cart-item span { color:#617386; font-size:12px; }
+    .store-cart-total { display:flex; justify-content:space-between; gap:12px; padding-top:14px; border-top:1px solid #e4dbea; font-weight:500; }
+    .support-demo .public-hero { background:linear-gradient(90deg,rgba(4,30,48,.96),rgba(4,30,48,.68),rgba(4,30,48,.18)),url("./assets/pdf-it-maintenance-hires.png") center/cover no-repeat; }
+    .support-demo .public-brand-mark { background:linear-gradient(145deg,#087f93,#36c6e8); box-shadow:0 8px 20px rgba(8,127,147,.24); }
+    .support-demo .public-menu a:hover { color:#087f93; }
+    .support-demo .public-contact,.support-demo .public-btn { background:linear-gradient(135deg,#087f93,#36c6e8); box-shadow:0 12px 28px rgba(8,127,147,.24); }
+    .support-demo .public-hero h1 span { color:#78e5eb; }
+    .support-demo .public-hero .public-eyebrow { border-color:rgba(120,229,235,.38); color:#78e5eb; }
+    .support-demo .public-trust { background:#eefafb; border-bottom-color:#cdeaf0; }
+    .support-demo .public-trust-item strong,.support-demo .public-article small,.support-demo .public-read { color:#087f93; }
+    .support-demo .public-form input:focus,.support-demo .public-form textarea:focus,.support-demo .public-form select:focus { border-color:#087f93; box-shadow:0 0 0 3px rgba(8,127,147,.10); }
+    .support-status-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .support-status-card { padding:22px; border:1px solid #d7e7ef; border-radius:16px; background:#fff; box-shadow:0 12px 32px rgba(18,65,101,.08); }
+    .support-status-card strong { display:block; margin-bottom:8px; font-size:18px; font-weight:500; }
+    .support-status-card span { color:#617386; font-size:12px; }
+    .support-online { display:inline-flex; align-items:center; gap:7px; color:#238454; font-size:11px; }
+    .support-online::before { content:""; width:8px; height:8px; border-radius:50%; background:#31b96e; box-shadow:0 0 0 4px rgba(49,185,110,.12); }
+    .support-ticket-list { display:grid; gap:12px; }
+    .support-ticket { display:grid; grid-template-columns:1fr auto; gap:12px; padding:15px; border:1px solid #dbe6ee; border-radius:12px; background:#fff; }
+    .support-ticket strong { display:block; font-size:13px; font-weight:500; }
+    .support-ticket span { color:#617386; font-size:11px; }
+    .support-ticket-status { padding:5px 9px; border-radius:999px; background:#e8f8ef; color:#238454; font-size:10px; }
+    .car-demo .public-hero { background:linear-gradient(90deg,rgba(24,24,22,.96),rgba(24,24,22,.68),rgba(24,24,22,.18)),url("./assets/car-hero.jpg") center/cover no-repeat; }
+    .car-demo .public-brand-mark { background:linear-gradient(145deg,#c45a22,#f2a24b); box-shadow:0 8px 20px rgba(196,90,34,.24); }
+    .car-demo .public-menu a:hover { color:#c45a22; }
+    .car-demo .public-contact,.car-demo .public-btn { background:linear-gradient(135deg,#c45a22,#f2a24b); box-shadow:0 12px 28px rgba(196,90,34,.24); }
+    .car-demo .public-hero h1 span { color:#ffc878; }
+    .car-demo .public-hero .public-eyebrow { border-color:rgba(255,200,120,.38); color:#ffc878; }
+    .car-demo .public-trust { background:#fdf4ea; border-bottom-color:#ecd8c5; }
+    .car-demo .public-trust-item strong,.car-demo .public-article small,.car-demo .public-read { color:#c45a22; }
+    .car-demo .public-form input:focus,.car-demo .public-form textarea:focus,.car-demo .public-form select:focus { border-color:#c45a22; box-shadow:0 0 0 3px rgba(196,90,34,.10); }
+    .car-search { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding:20px; margin-top:-38px; position:relative; z-index:2; border-radius:18px; background:#fff; box-shadow:0 18px 46px rgba(40,31,23,.14); }
+    .car-search label { display:grid; gap:6px; color:#536778; font-size:11px; }
+    .car-search select,.car-search input { width:100%; padding:11px 12px; border:1px solid #dbe6ee; border-radius:9px; background:#fbfdff; }
+    .car-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .car-card { overflow:hidden; border:1px solid #e3ddd7; border-radius:18px; background:#fff; box-shadow:0 12px 32px rgba(75,54,42,.08); }
+    .car-card img { width:100%; height:230px; display:block; object-fit:cover; }
+    .car-card div { padding:19px; }
+    .car-card h3 { margin:0 0 6px; font-size:17px; font-weight:500; }
+    .car-card p { margin:0 0 12px; color:#617386; font-size:11px; line-height:1.65; }
+    .car-card-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .car-card-footer strong { color:#c45a22; font-size:18px; }
+    .car-card-footer button { padding:8px 11px; border:0; border-radius:8px; background:#c45a22; color:#fff; font-size:11px; cursor:pointer; }
+    .car-filters { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:24px; }
+    .car-filters button { padding:8px 13px; border:1px solid #dfd5ce; border-radius:999px; background:#fff; color:#536778; font-size:11px; cursor:pointer; }
+    .car-filters button.active { border-color:#c45a22; background:#c45a22; color:#fff; }
+    .pet-demo .public-hero { background:linear-gradient(90deg,rgba(31,42,30,.96),rgba(31,42,30,.68),rgba(31,42,30,.18)),url("./assets/pet-hero.jpg") center/cover no-repeat; }
+    .pet-demo .public-brand-mark { background:linear-gradient(145deg,#4f8a3a,#83c95b); box-shadow:0 8px 20px rgba(79,138,58,.24); }
+    .pet-demo .public-menu a:hover { color:#4f8a3a; }
+    .pet-demo .public-contact,.pet-demo .public-btn { background:linear-gradient(135deg,#4f8a3a,#83c95b); box-shadow:0 12px 28px rgba(79,138,58,.24); }
+    .pet-demo .public-hero h1 span { color:#bce99e; }
+    .pet-demo .public-hero .public-eyebrow { border-color:rgba(188,233,158,.38); color:#bce99e; }
+    .pet-demo .public-trust { background:#f2f8ef; border-bottom-color:#d7e8d1; }
+    .pet-demo .public-trust-item strong,.pet-demo .public-article small,.pet-demo .public-read { color:#4f8a3a; }
+    .pet-demo .public-form input:focus,.pet-demo .public-form textarea:focus,.pet-demo .public-form select:focus { border-color:#4f8a3a; box-shadow:0 0 0 3px rgba(79,138,58,.10); }
+    .pet-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .pet-card { overflow:hidden; border:1px solid #dbe8d6; border-radius:18px; background:#fff; box-shadow:0 12px 32px rgba(55,83,47,.08); }
+    .pet-card img { width:100%; height:220px; display:block; object-fit:cover; }
+    .pet-card div { padding:19px; }
+    .pet-card h3 { margin:0 0 6px; font-size:16px; font-weight:500; }
+    .pet-card p { margin:0 0 12px; color:#617386; font-size:11px; line-height:1.65; }
+    .pet-card-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .pet-card-footer strong { color:#4f8a3a; font-size:18px; }
+    .pet-card-footer button { padding:8px 11px; border:0; border-radius:8px; background:#4f8a3a; color:#fff; font-size:11px; cursor:pointer; }
+    .pet-filter { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:24px; }
+    .pet-filter button { padding:8px 13px; border:1px solid #d4e3ce; border-radius:999px; background:#fff; color:#536778; font-size:11px; cursor:pointer; }
+    .pet-filter button.active { border-color:#4f8a3a; background:#4f8a3a; color:#fff; }
+    .pet-cart { position:fixed; z-index:90; right:24px; bottom:24px; display:flex; align-items:center; gap:10px; padding:13px 17px; border:0; border-radius:999px; background:#4f8a3a; color:#fff; box-shadow:0 16px 38px rgba(51,90,39,.32); font-size:13px; cursor:pointer; }
+    .pet-cart-count { display:grid; width:25px; height:25px; place-items:center; border-radius:50%; background:#fff; color:#4f8a3a; font-weight:600; }
+    .public-hero::after { content:""; position:absolute; width:400px; height:400px; right:-180px; top:-180px; border:1px solid rgba(255,255,255,.24); border-radius:50%; box-shadow:0 0 0 55px rgba(255,255,255,.06),0 0 0 110px rgba(255,255,255,.04); }
+    .public-hero-inner { position:relative; z-index:1; width:min(1180px,calc(100% - 40px)); margin:auto; display:grid; grid-template-columns:1fr .9fr; align-items:center; gap:64px; }
+    .public-eyebrow { display:inline-flex; padding:8px 14px; border:1px solid rgba(138,79,43,.24); border-radius:999px; background:#f8efe5; color:#8a4f2b; font-size:11px; letter-spacing:1px; text-transform:uppercase; }
+    .public-hero .public-eyebrow { border-color:rgba(243,194,122,.38); background:rgba(255,255,255,.08); color:#f3c27a; }
+    .public-hero h1 { margin:17px 0 15px; font-size:clamp(42px,5.8vw,68px); line-height:1.12; font-weight:500; }
+    .public-hero h1 span { color:#f3c27a; }
+    .public-hero p { max-width:620px; margin:0; color:#c7d5e2; font-size:16px; line-height:1.85; }
+    .public-hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+    .public-btn { display:inline-flex;align-items:center;justify-content:center; padding:12px 19px; border:1px solid rgba(255,255,255,.22); border-radius:10px; background:linear-gradient(135deg,#8a4f2b,#d49a5a); color:#fff; font-size:13px; box-shadow:0 12px 28px rgba(138,79,43,.24); }
+    .public-btn.ghost { background:rgba(255,255,255,.09); box-shadow:none; }
+    .public-hero-card { padding:26px; border:1px solid rgba(255,255,255,.22); border-radius:20px; background:rgba(4,19,38,.62); box-shadow:0 26px 60px rgba(0,8,24,.34); backdrop-filter:blur(16px); }
+    .public-hero-card small { color:#87dcf2; letter-spacing:1px; }
+    .public-hero-card strong { display:block; margin:10px 0 7px; font-size:24px; font-weight:500; }
+    .public-hero-card p { color:#bfd1e2; font-size:12px; }
+    .public-trust { padding:22px 0; background:#f9f1e8; border-bottom:1px solid #ead8c7; }
+    .public-trust-inner { width:min(1180px,calc(100% - 40px)); margin:auto; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .public-trust-item { padding:13px 15px; border:1px solid #d7e7ef; border-radius:12px; background:#fff; }
+    .public-trust-item strong { display:block; color:#8a4f2b; font-size:13px; }
+    .public-trust-item span { color:#617386; font-size:10px; }
+    .public-section { padding:82px 0; }
+    .public-section.soft { background:#f4f8fb; }
+    .public-container { width:min(1180px,calc(100% - 40px)); margin:auto; }
+    .public-section-head { max-width:720px; margin-bottom:34px; }
+    .public-section-head h2 { margin:11px 0 9px; font-size:clamp(30px,4vw,44px); line-height:1.25; font-weight:500; }
+    .public-section-head p { margin:0; color:#617386; }
+    .public-service-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+    .public-service { overflow:hidden; border:1px solid #dbe6ee; border-radius:18px; background:#fff; box-shadow:0 12px 32px rgba(18,65,101,.08); transition:.25s ease; }
+    .public-service:hover { transform:translateY(-6px); box-shadow:0 20px 42px rgba(18,65,101,.14); }
+    .public-service img { width:100%; height:210px; display:block; object-fit:cover; }
+    .public-service div { padding:21px; }
+    .public-service h3 { margin:0 0 7px; font-size:18px; font-weight:500; }
+    .public-service p { margin:0; color:#617386; font-size:12px; line-height:1.75; }
+    .public-about-grid { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:58px; }
+    .public-about-image { overflow:hidden; border:1px solid #dbe6ee; border-radius:22px; background:#eef8ff; box-shadow:0 20px 52px rgba(18,65,101,.14); }
+    .public-about-image img { width:100%; height:430px; display:block; object-fit:cover; }
+    .public-about-copy h2 { margin:11px 0 15px; font-size:clamp(30px,4vw,44px); line-height:1.25; font-weight:500; }
+    .public-about-copy p { color:#617386; font-size:14px; line-height:1.85; }
+    .public-checks { display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; margin:20px 0 0; padding:0; list-style:none; }
+    .public-checks li { display:flex; gap:9px; font-size:12px; }
+    .public-checks li::before { content:"✓"; color:#087fd1; font-weight:600; }
+    .public-article-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .public-article { overflow:hidden; border:1px solid #dbe6ee; border-radius:18px; background:#fff; box-shadow:0 12px 32px rgba(18,65,101,.08); }
+    .public-article img { width:100%; height:190px; display:block; object-fit:cover; }
+    .public-article div { padding:20px; }
+    .public-article small { color:#8a4f2b; font-size:10px; }
+    .public-article h3 { margin:8px 0 7px; font-size:17px; font-weight:500; }
+    .public-article p { margin:0 0 14px; color:#617386; font-size:12px; line-height:1.75; }
+    .public-read { border:0; background:transparent; color:#8a4f2b; padding:0; font-size:12px; font-weight:500; }
+    .public-contact-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:48px; align-items:start; }
+    .public-contact-copy h2 { margin:11px 0 12px; font-size:clamp(30px,4vw,44px); line-height:1.25; font-weight:500; }
+    .public-contact-copy p { color:#617386; }
+    .public-form { display:grid; gap:12px; padding:26px; border:1px solid #dbe6ee; border-radius:18px; background:#fff; box-shadow:0 16px 42px rgba(18,65,101,.09); }
+    .public-form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .public-form label { display:grid; gap:6px; color:#536778; font-size:11px; }
+    .public-form input,.public-form textarea,.public-form select { width:100%; padding:11px 12px; border:1px solid #dbe6ee; border-radius:9px; background:#fbfdff; outline:none; }
+    .public-form input:focus,.public-form textarea:focus,.public-form select:focus { border-color:#8a4f2b; box-shadow:0 0 0 3px rgba(138,79,43,.10); }
+    .public-form textarea { min-height:120px; resize:vertical; }
+    .public-form-status { min-height:18px; color:#238454; font-size:11px; }
+    .public-footer { padding:32px 0; background:#031020; color:#b8c9d8; }
+    .public-footer-inner { width:min(1180px,calc(100% - 40px)); margin:auto; display:flex; justify-content:space-between; gap:20px; }
+    .public-modal { position:fixed; z-index:100; inset:0; display:grid; place-items:center; padding:20px; background:rgba(3,16,32,.72); backdrop-filter:blur(10px); }
+    .public-modal[hidden] { display:none; }
+    .public-modal-card { width:min(720px,100%); max-height:90vh; overflow:auto; border-radius:20px; background:#fff; box-shadow:0 28px 80px rgba(0,0,0,.34); }
+    .public-modal-card img { width:100%; height:300px; display:block; object-fit:cover; }
+    .public-modal-content { padding:26px; }
+    .public-modal-content h2 { margin:0 0 12px; font-size:28px; font-weight:500; }
+    .public-modal-content p { color:#617386; font-size:14px; line-height:1.85; }
+    .public-modal-close { float:right; width:36px; height:36px; border:1px solid #dbe6ee; border-radius:9px; background:#fff; color:#10263d; }
+    @media(max-width:900px) {
+      .hero-inner { grid-template-columns:1fr; }
+      .workspace-body { grid-template-columns:1fr; }
+      .sidebar { border-right:0; border-bottom:1px solid var(--line); }
+      .menu-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .stats { grid-template-columns:repeat(2,1fr); }
+      .content-grid { grid-template-columns:1fr; }
+      .detail-grid { grid-template-columns:1fr; }
+      .public-menu { position:absolute; top:76px; left:0; right:0; display:none; flex-direction:column; align-items:flex-start; gap:0; padding:15px 20px 24px; background:#fff; box-shadow:0 18px 40px rgba(18,65,101,.15); }
+      .public-menu.open { display:flex; }
+      .public-menu a { width:100%; padding:12px 0; border-bottom:1px solid #edf2f5; }
+      .public-contact { display:none; }
+      .public-menu-toggle { display:grid; place-items:center; }
+      .public-hero-inner,.public-about-grid,.public-contact-grid { grid-template-columns:1fr; gap:38px; }
+      .public-trust-inner { grid-template-columns:repeat(2,1fr); }
+      .public-service-grid,.public-article-grid { grid-template-columns:1fr; }
+      .store-product-grid { grid-template-columns:repeat(2,1fr); }
+      .car-grid { grid-template-columns:repeat(2,1fr); }
+      .pet-grid { grid-template-columns:repeat(2,1fr); }
+      .car-search { grid-template-columns:repeat(2,1fr); }
+      .public-hero-card { max-width:620px; }
+    }
+    @media(max-width:620px) {
+      .topbar-inner,.container,.hero-inner { width:calc(100% - 28px); }
+      .top-actions .top-link:first-child { display:none; }
+      .hero { padding:52px 0; }
+      .hero-image img { height:230px; }
+      .workspace-section { padding:58px 0; }
+      .workspace-top { align-items:flex-start; flex-direction:column; padding:14px; }
+      .workspace-tools { width:100%; flex-wrap:wrap; }
+      .search { width:100%; }
+      .menu-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .main { padding:14px; }
+      .main-head { align-items:flex-start; flex-direction:column; }
+      .stats { grid-template-columns:1fr; }
+      footer .container { flex-direction:column; }
+      .public-nav-inner,.public-container,.public-hero-inner,.public-trust-inner,.public-footer-inner { width:calc(100% - 28px); }
+      .public-hero { padding:60px 0 68px; }
+      .public-hero h1 { font-size:40px; }
+      .public-section { padding:64px 0; }
+      .public-trust-inner { grid-template-columns:1fr; }
+      .public-checks,.public-form-row { grid-template-columns:1fr; }
+      .public-about-image img { height:300px; }
+      .public-footer-inner { flex-direction:column; }
+      .store-product-grid { grid-template-columns:1fr; }
+      .car-grid,.car-search { grid-template-columns:1fr; }
+      .pet-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark">P</span><span>Pun Digital Solution</span></a>
+      <div class="top-actions"><a class="top-link" href="./#portfolio">กลับไปดูผลงาน</a><a class="top-link" href="./#contact">ปรึกษาฟรี</a></div>
+    </div>
+  </header>
+  <main>
+    <div id="publicWebsiteDemo" hidden>
+      <nav class="public-nav" aria-label="เมนูเว็บไซต์บริษัท">
+        <div class="public-nav-inner">
+          <a class="public-brand" href="#public-home"><span class="public-brand-mark">ป</span><span>ปาปัตยา คาเฟ่</span></a>
+          <div class="public-menu" id="publicMenu">
+            <a href="#public-home">หน้าแรก</a><a href="#public-services">เมนู</a><a href="#public-about">เรื่องราวเรา</a><a href="#public-articles">บรรยากาศ</a><a href="#public-contact">จองโต๊ะ/สั่ง</a>
+          </div>
+          <a class="public-contact" href="#public-contact">สั่งเครื่องดื่ม</a>
+          <button class="public-menu-toggle" id="publicMenuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+        </div>
+      </nav>
+      <section class="public-hero" id="public-home">
+        <div class="public-hero-inner">
+          <div>
+            <div class="public-eyebrow">กาแฟพิเศษและช่วงเวลอบอุ่น</div>
+            <h1>กาแฟดี ๆ<br><span>ในบรรยากาศที่น่าจดจำ</span></h1>
+            <p>ปาปัตยา คาเฟ่รวมความพิเศษของกาแฟคัดสรร เครื่องดื่มชื่นใจ และของหวาน ในบรรยากาศอบอุ่นที่เหมาะกับการพักผ่อน พบเพื่อน หรือเริ่มวันใหม่</p>
+            <div class="public-hero-actions"><a class="public-btn" href="#public-services">ดูเมนูแนะนำ</a><a class="public-btn ghost" href="#public-contact">จองโต๊ะ / สั่งกลับบ้าน</a></div>
+          </div>
+          <div class="public-hero-card"><small>ปาปัตยา คาเฟ่</small><strong>กาแฟพิเศษ เสิร์ฟด้วยใจ</strong><p>เมล็ดกาแฟคัดสรร บดสด และสูตรเครื่องดื่มที่เข้ากันอย่างลงตัว</p></div>
+        </div>
+      </section>
+      <section class="public-trust"><div class="public-trust-inner"><div class="public-trust-item"><strong>กาแฟคัดสรร</strong><span>บดสดต่อแก้ว</span></div><div class="public-trust-item"><strong>ของหวานโฮมเมด</strong><span>สดใหม่ทุกวัน</span></div><div class="public-trust-item"><strong>นั่งสบาย</strong><span>เหมาะกับพบปะและทำงาน</span></div><div class="public-trust-item"><strong>สั่งง่าย</strong><span>จองโต๊ะหรือรับกลับบ้าน</span></div></div></section>
+      <section class="public-section soft" id="public-services">
+        <div class="public-container"><div class="public-section-head"><div class="public-eyebrow">กาแฟและครัว</div><h2>เมนูแนะนำสำหรับทุกช่วงเวลา</h2><p>กาแฟ เครื่องดื่มเย็น ของหวาน และอาหารง่าย ๆ ที่เลือกสรรอย่างตั้งใจ</p></div>
+          <div class="public-service-grid">
+            <article class="public-service"><img src="./assets/papatya-hero.jpg" alt="กาแฟพิเศษ"><div><h3>กาแฟพิเศษ</h3><p>กาแฟคัดสรร กลิ่นหอมละมุน และรสชาติสมดุลในทุกแก้ว</p><button class="public-read" type="button" data-menu="กาแฟพิเศษ">สั่งเมนูนี้</button></div></article>
+            <article class="public-service"><img src="./assets/papatya-preview.jpg" alt="เครื่องดื่มเย็น"><div><h3>เครื่องดื่มเย็น</h3><p>เครื่องดื่มเย็นสดชื่น เหมาะกับอากาศร้อนและช่วงพักกลางวัน</p><button class="public-read" type="button" data-menu="เครื่องดื่มเย็น">สั่งเมนูนี้</button></div></article>
+            <article class="public-service"><img src="./assets/papatya-dessert.jpg" alt="ของหวาน"><div><h3>ของหวานสดใหม่</h3><p>เค้กและของหวานอบสด จับคู่กาแฟได้อย่างลงตัว</p><button class="public-read" type="button" data-menu="ของหวานสดใหม่">สั่งเมนูนี้</button></div></article>
+            <article class="public-service"><img src="./assets/papatya-hero.jpg" alt="อาหารง่าย ๆ"><div><h3>อาหารง่าย ๆ</h3><p>อาหารง่าย ๆ สำหรับมื้อสั้น เพิ่มพลังให้วันของคุณ</p><button class="public-read" type="button" data-menu="อาหารง่าย ๆ">สั่งเมนูนี้</button></div></article>
+          </div>
+        </div>
+      </section>
+      <section class="public-section" id="public-about">
+        <div class="public-container public-about-grid">
+          <div class="public-about-image"><img src="./assets/papatya-preview.jpg" alt="ปาปัตยา คาเฟ่"></div>
+          <div class="public-about-copy"><div class="public-eyebrow">เกี่ยวกับปาปัตยา คาเฟ่</div><h2>จุดเริ่มต้นของวันดี ๆ</h2><p>ปาปัตยา คาเฟ่มอบประสบการณ์ที่ผสมผสานความเป็นท้องถิ่น ความหรูหรา และรสชาติที่ใส่ใจในทุกแก้ว เราต้องการให้ทุกคนได้พักผ่อน พบปะ และสร้างความทรงจำดี ๆ ในบรรยากาศที่อบอุ่น</p><ul class="public-checks"><li>กาแฟคัดสรร</li><li>ของหวานสดใหม่</li><li>บรรยากาศอบอุ่น</li><li>เหมาะกับพบเพื่อน</li><li>สั่งกลับบ้าน</li><li>จองโต๊ะง่าย</li></ul></div>
+        </div>
+      </section>
+      <section class="public-section soft" id="public-articles">
+        <div class="public-container"><div class="public-section-head"><div class="public-eyebrow">บรรยากาศของเรา</div><h2>บรรยากาศที่ทำให้คุณอยากกลับมาอีก</h2><p>มุมกาแฟ เครื่องดื่ม และของหวานสำหรับทุกช่วงเวลาในวัน</p></div>
+          <div class="public-article-grid">
+            <article class="public-article"><img src="./assets/papatya-hero.jpg" alt="มุมกาแฟ"><div><small>ช่วงเวลากาแฟ</small><h3>กาแฟดีในบรรยากาศสงบ</h3><p>จุดนั่งสบายสำหรับอ่านหนังสือ ทำงาน หรือพักจากวันทำงาน</p><button class="public-read" type="button" data-article="coffee">ดูรายละเอียด →</button></div></article>
+            <article class="public-article"><img src="./assets/papatya-preview.jpg" alt="เมนูเครื่องดื่ม"><div><small>สดชื่นและเต็มรส</small><h3>เครื่องดื่มที่สดและเข้มข้น</h3><p>เลือกทั้งกาแฟร้อน กาแฟเย็น น้ำผลไม้ และเครื่องดื่มพิเศษ</p><button class="public-read" type="button" data-article="drinks">ดูรายละเอียด →</button></div></article>
+            <article class="public-article"><img src="./assets/papatya-dessert.jpg" alt="ของหวาน"><div><small>ของหวานคู่กาแฟ</small><h3>ของหวานคู่กาแฟ</h3><p>เค้กและขนมอบสดที่เข้ากับกาแฟได้อย่างลงตัว</p><button class="public-read" type="button" data-article="desserts">ดูรายละเอียด →</button></div></article>
+          </div>
+        </div>
+      </section>
+      <section class="public-section" id="public-contact">
+        <div class="public-container public-contact-grid">
+          <div class="public-contact-copy"><div class="public-eyebrow">จองโต๊ะ / สั่งอาหาร</div><h2>จองโต๊ะหรือสั่งกลับบ้าน</h2><p>เลือกเมนูและกรอกข้อมูลเบื้องต้น ทีมร้านจะยืนยันทันทีจากฟอร์มตัวอย่างนี้</p></div>
+          <form class="public-form" id="publicContactForm"><div class="public-form-row"><label>ชื่อผู้สั่ง<input name="name" required></label><label>เบอร์โทร<input name="phone" type="tel" required></label></div><div class="public-form-row"><label>ประเภท<select name="type"><option>สั่งกลับบ้าน</option><option>จองโต๊ะ</option><option>สั่งชุดสำหรับทีม</option></select></label><label>เมนูที่สนใจ<select name="menu" id="publicMenuSelect"><option>กาแฟพิเศษ</option><option>เครื่องดื่มเย็น</option><option>ของหวานสดใหม่</option><option>อาหารง่าย ๆ</option></select></label></div><label>รายละเอียดเพิ่มเติม<textarea name="detail" required placeholder="ระบุจำนวน เวลา หรือความต้องการพิเศษ"></textarea></label><button class="public-btn" type="submit">ส่งคำสั่ง / จองโต๊ะ</button><div class="public-form-status" id="publicFormStatus" role="status"></div></form>
+        </div>
+      </section>
+      <footer class="public-footer"><div class="public-footer-inner"><span>© <span id="publicYear"></span> ปาปัตยา คาเฟ่</span><span>กาแฟ ของหวาน และช่วงเวลอบอุ่น</span></div></footer>
+      <div class="public-modal" id="publicArticleModal" hidden><article class="public-modal-card"><img id="publicModalImage" alt=""><div class="public-modal-content"><button class="public-modal-close" id="publicModalClose" type="button" aria-label="ปิด">×</button><h2 id="publicModalTitle"></h2><p id="publicModalText"></p></div></article></div>
+    </div>
+    <div id="publicSeafoodDemo" class="seafood-demo" hidden>
+      <nav class="public-nav" aria-label="เมนูร้านอาหารทะเล">
+        <div class="public-nav-inner">
+          <a class="public-brand" href="#seafood-home"><span class="public-brand-mark">ท</span><span>บ้านทะเลไทย</span></a>
+          <div class="public-menu" id="seafoodMenu">
+            <a href="#seafood-home">หน้าแรก</a><a href="#seafood-menu">เมนูอาหาร</a><a href="#seafood-about">เรื่องราวเรา</a><a href="#seafood-gallery">บรรยากาศ</a><a href="#seafood-contact">จองโต๊ะ/สั่ง</a>
+          </div>
+          <a class="public-contact" href="#seafood-contact">สั่งอาหาร</a>
+          <button class="public-menu-toggle" id="seafoodMenuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+        </div>
+      </nav>
+      <section class="public-hero" id="seafood-home">
+        <div class="public-hero-inner">
+          <div>
+            <div class="public-eyebrow">อาหารทะเลสดและรสชาติไทย</div>
+            <h1>อาหารทะเลสดใหม่<br><span>เสิร์ฟร้อนถึงโต๊ะ</span></h1>
+            <p>บ้านทะเลไทยคัดสรรวัตถุดิบจากแหล่งที่เชื่อถือได้ พร้อมเสิร์ฟเมนูอาหารทะเลร้อน เครื่องดื่ม และอาหารไทยรสมือแม่ในบรรยากาศริมทะเล</p>
+            <div class="public-hero-actions"><a class="public-btn" href="#seafood-menu">ดูเมนูแนะนำ</a><a class="public-btn ghost" href="#seafood-contact">จองโต๊ะ / สั่งกลับบ้าน</a></div>
+          </div>
+          <div class="public-hero-card"><small>สดใหม่จากทะเล</small><strong>สดใหม่ทุกวัน รสชาติจัดจ้าน</strong><p>คัดเลือกกุ้ง ปู ปลา และหอยสด พร้อมปรุงตามความต้องการ</p></div>
+        </div>
+      </section>
+      <section class="public-trust"><div class="public-trust-inner"><div class="public-trust-item"><strong>วัตถุดิบสดใหม่</strong><span>คัดสรรทุกวัน</span></div><div class="public-trust-item"><strong>ปรุงร้อนถึงโต๊ะ</strong><span>รสชาติสดและกลมกล่อม</span></div><div class="public-trust-item"><strong>วิวริมทะเล</strong><span>บรรยากาศผ่อนคลาย</span></div><div class="public-trust-item"><strong>จองโต๊ะง่าย</strong><span>รับกลับบ้านหรือรับประทานที่ร้าน</span></div></div></section>
+      <section class="public-section soft" id="seafood-menu">
+        <div class="public-container"><div class="public-section-head"><div class="public-eyebrow">เมนูแนะนำ</div><h2>อาหารทะเลที่ทุกคนต้องลอง</h2><p>เมนูยอดนิยมคัดสรรเพื่อความสดใหม่ รสชาติอร่อย และเสิร์ฟร้อนทุกจาน</p></div>
+          <div class="public-service-grid">
+            <article class="public-service"><img src="./assets/seafood-preview.jpg" alt="ปลาแซลมอนย่าง"><div><h3>ปลาแซลมอนย่าง</h3><p>ปลาแซลมอนย่างหอมกรุ่น เสิร์ฟพร้อมผักสดและน้ำจิมรสเข้มข้น</p><button class="public-read" type="button" data-seafood-menu="ปลาแซลมอนย่าง">สั่งเมนูนี้</button></div></article>
+            <article class="public-service"><img src="./assets/seafood-restaurant.jpg" alt="อาหารทะเลรวม"><div><h3>อาหารทะเลรวม</h3><p>กุ้ง ปู ปลา และหอยรวมในชุดเดียว พร้อมน้ำจิมรสเด็ด</p><button class="public-read" type="button" data-seafood-menu="อาหารทะเลรวม">สั่งเมนูนี้</button></div></article>
+            <article class="public-service"><img src="./assets/seafood-preview.jpg" alt="กุ้งอบวุ้นเส้น"><div><h3>กุ้งอบวุ้นเส้น</h3><p>กุ้งสดตัวโต อบกับวุ้นเส้นและเครื่องปรุงสูตรเฉพาะของร้าน</p><button class="public-read" type="button" data-seafood-menu="กุ้งอบวุ้นเส้น">สั่งเมนูนี้</button></div></article>
+            <article class="public-service"><img src="./assets/seafood-restaurant.jpg" alt="เมนูสำหรับครอบครัว"><div><h3>ชุดอาหารสำหรับครอบครัว</h3><p>ชุดอาหารทะเลหลากหลายเมนู เหมาะสำหรับร่วมรับประทานกันเป็นกลุ่ม</p><button class="public-read" type="button" data-seafood-menu="ชุดอาหารสำหรับครอบครัว">สั่งเมนูนี้</button></div></article>
+          </div>
+        </div>
+      </section>
+      <section class="public-section" id="seafood-about">
+        <div class="public-container public-about-grid">
+          <div class="public-about-image"><img src="./assets/seafood-restaurant.jpg" alt="บรรยากาศร้านบ้านทะเลไทย"></div>
+          <div class="public-about-copy"><div class="public-eyebrow">เรื่องราวบ้านทะเลไทย</div><h2>สดใหม่จากทะเล รสชาติจากใจ</h2><p>บ้านทะเลไทยเริ่มจากความตั้งใจที่จะนำอาหารทะเลสดใหม่มาเสิร์ฟในบรรยากาศอบอุ่น เราใส่ใจตั้งแต่การคัดเลือกวัตถุดิบ การปรุงรส และการบริการ เพื่อให้ทุกมื้อเป็นความทรงจำที่ดี</p><ul class="public-checks"><li>อาหารทะเลสดทุกวัน</li><li>ปรุงตามสั่ง</li><li>เมนูรสชาติไทย</li><li>บรรยากาศริมทะเล</li><li>สั่งกลับบ้าน</li><li>จองโต๊ะล่วงหน้า</li></ul></div>
+        </div>
+      </section>
+      <section class="public-section soft" id="seafood-gallery">
+        <div class="public-container"><div class="public-section-head"><div class="public-eyebrow">บรรยากาศและเมนู</div><h2>มื้ออร่อยในบรรยากาศที่คุณจะอยากกลับมาอีก</h2><p>อาหารทะเลร้อน วิวสวย และมุมนั่งผ่อนคลายสำหรับครอบครัวและเพื่อน</p></div>
+          <div class="public-article-grid">
+            <article class="public-article"><img src="./assets/seafood-preview.jpg" alt="อาหารทะเลร้อน"><div><small>เมนูร้อน</small><h3>อาหารทะเลเสิร์ฟร้อน</h3><p>ปรุงสดและเสิร์ฟร้อนเพื่อรสชาติและความหอมที่ดีที่สุด</p><button class="public-read" type="button" data-seafood-article="fresh">ดูรายละเอียด →</button></div></article>
+            <article class="public-article"><img src="./assets/seafood-restaurant.jpg" alt="บรรยากาศร้าน"><div><small>ริมทะเล</small><h3>นั่งสบายกับวิวทะเล</h3><p>มุมนั่งผ่อนคลายสำหรับครอบครัว คู่รัก และกลุ่มเพื่อน</p><button class="public-read" type="button" data-seafood-article="view">ดูรายละเอียด →</button></div></article>
+            <article class="public-article"><img src="./assets/seafood-preview.jpg" alt="เมนูครอบครัว"><div><small>ร่วมกัน</small><h3>ชุดอาหารสำหรับครอบครัว</h3><p>เมนูหลากหลายที่พร้อมแชร์และเติมเต็มมื้อพิเศษของทุกคน</p><button class="public-read" type="button" data-seafood-article="family">ดูรายละเอียด →</button></div></article>
+          </div>
+        </div>
+      </section>
+      <section class="public-section" id="seafood-contact">
+        <div class="public-container public-contact-grid">
+          <div class="public-contact-copy"><div class="public-eyebrow">จองโต๊ะ / สั่งอาหาร</div><h2>จองโต๊ะหรือสั่งอาหารทะเลกลับบ้าน</h2><p>เลือกเมนูและกรอกข้อมูลเบื้องต้น ทีมร้านจะยืนยันทันทีจากฟอร์มตัวอย่างนี้</p></div>
+          <form class="public-form" id="seafoodContactForm"><div class="public-form-row"><label>ชื่อผู้สั่ง<input name="name" required></label><label>เบอร์โทร<input name="phone" type="tel" required></label></div><div class="public-form-row"><label>ประเภท<select name="type"><option>สั่งกลับบ้าน</option><option>จองโต๊ะ</option><option>สั่งชุดครอบครัว</option></select></label><label>เมนูที่สนใจ<select name="menu" id="seafoodMenuSelect"><option>ปลาแซลมอนย่าง</option><option>อาหารทะเลรวม</option><option>กุ้งอบวุ้นเส้น</option><option>ชุดอาหารสำหรับครอบครัว</option></select></label></div><label>รายละเอียดเพิ่มเติม<textarea name="detail" required placeholder="ระบุจำนวน เวลา หรือความต้องการพิเศษ"></textarea></label><button class="public-btn" type="submit">ส่งคำสั่ง / จองโต๊ะ</button><div class="public-form-status" id="seafoodFormStatus" role="status"></div></form>
+        </div>
+      </section>
+      <footer class="public-footer"><div class="public-footer-inner"><span>© <span id="seafoodYear"></span> บ้านทะเลไทย</span><span>อาหารทะเลสด รสชาติไทย</span></div></footer>
+      <div class="public-modal" id="seafoodArticleModal" hidden><article class="public-modal-card"><img id="seafoodModalImage" alt=""><div class="public-modal-content"><button class="public-modal-close" id="seafoodModalClose" type="button" aria-label="ปิด">×</button><h2 id="seafoodModalTitle"></h2><p id="seafoodModalText"></p></div></article></div>
+    </div>
+    <div id="publicStoreDemo" class="store-demo" hidden>
+      <nav class="public-nav" aria-label="เมนูร้านค้าออนไลน์">
+        <div class="public-nav-inner">
+          <a class="public-brand" href="#store-home"><span class="public-brand-mark">ส</span><span>สบายช็อป</span></a>
+          <div class="public-menu" id="storeMenu">
+            <a href="#store-home">หน้าแรก</a><a href="#store-products">สินค้า</a><a href="#store-about">เกี่ยวกับเรา</a><a href="#store-contact">ติดต่อ</a>
+          </div>
+          <a class="public-contact" href="#store-products">เลือกซื้อสินค้า</a>
+          <button class="public-menu-toggle" id="storeMenuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+        </div>
+      </nav>
+      <section class="public-hero" id="store-home">
+        <div class="public-hero-inner">
+          <div>
+            <div class="public-eyebrow">ร้านค้าออนไลน์สำหรับชีวิตประจำวัน</div>
+            <h1>สินค้าดี ๆ<br><span>ส่งถึงมือคุณง่าย ๆ</span></h1>
+            <p>สบายช็อปคัดสรรสินค้าแฟชั่น เครื่องใช้ และของแต่งบ้านที่ใช้งานได้จริง พร้อมชำระเงินและจัดส่งอย่างสะดวก</p>
+            <div class="public-hero-actions"><a class="public-btn" href="#store-products">ช้อปสินค้าทั้งหมด</a><a class="public-btn ghost" href="#store-about">เกี่ยวกับร้าน</a></div>
+          </div>
+          <div class="public-hero-card"><small>ร้านค้าออนไลน์อัจฉริยะ</small><strong>ช้อปง่าย จัดส่งรวดเร็ว</strong><p>เลือกสินค้า ใส่ตะกร้า และยืนยันคำสั่งซื้อได้ในหน้าเดียว</p></div>
+        </div>
+      </section>
+      <section class="public-trust"><div class="public-trust-inner"><div class="public-trust-item"><strong>จัดส่งรวดเร็ว</strong><span>พร้อมติดตามสถานะ</span></div><div class="public-trust-item"><strong>สินค้าคัดสรร</strong><span>คุณภาพและใช้งานได้จริง</span></div><div class="public-trust-item"><strong>ชำระปลอดภัย</strong><span>รองรับหลายช่องทาง</span></div><div class="public-trust-item"><strong>คืนสินค้าสะดวก</strong><span>ตามเงื่อนไขร้าน</span></div></div></section>
+      <section class="public-section soft" id="store-products">
+        <div class="public-container"><div class="public-section-head"><div class="public-eyebrow">สินค้าคัดสรร</div><h2>เลือกซื้อสินค้าสำหรับทุกวัน</h2><p>ค้นหาและกรองหมวดหมู่สินค้า แล้วเพิ่มลงตะกร้าเพื่อทดลองระบบสั่งซื้อ</p></div>
+          <div class="store-filter" id="storeFilters"><button class="active" type="button" data-filter="ทั้งหมด">ทั้งหมด</button><button type="button" data-filter="แฟชั่น">แฟชั่น</button><button type="button" data-filter="อุปกรณ์">อุปกรณ์</button><button type="button" data-filter="บ้านและของตกแต่ง">บ้านและของตกแต่ง</button></div>
+          <div class="store-product-grid" id="storeProductGrid"></div>
+        </div>
+      </section>
+      <section class="public-section" id="store-about">
+        <div class="public-container public-about-grid">
+          <div class="public-about-image"><img src="./assets/shop-fashion.jpg" alt="ร้านสบายช็อป"></div>
+          <div class="public-about-copy"><div class="public-eyebrow">เกี่ยวกับสบายช็อป</div><h2>ร้านค้าออนไลน์ที่เข้าใจการใช้ชีวิต</h2><p>สบายช็อปคัดสรรสินค้าแฟชั่น อุปกรณ์ และของแต่งบ้านที่ใช้งานง่าย มีคุณภาพ และคุ้มค่า เพื่อให้การช้อปออนไลน์เป็นเรื่องสบายในทุกขั้นตอน</p><ul class="public-checks"><li>คัดสรรคุณภาพ</li><li>สินค้าหลากหลาย</li><li>ราคาชัดเจน</li><li>ตะกร้าสินค้า</li><li>ฟอร์มสั่งซื้อ</li><li>ติดตามคำสั่งซื้อ</li></ul></div>
+        </div>
+      </section>
+      <section class="public-section soft" id="store-contact">
+        <div class="public-container public-contact-grid">
+          <div class="public-contact-copy"><div class="public-eyebrow">ยืนยันคำสั่งซื้อ</div><h2>สั่งซื้อสินค้าและจัดส่งถึงบ้าน</h2><p>กรอกข้อมูลสำหรับจัดส่ง ทีมร้านจะยืนยันคำสั่งซื้อและแจ้งยอดชำระจากฟอร์มตัวอย่างนี้</p></div>
+          <form class="public-form" id="storeCheckoutForm"><div class="public-form-row"><label>ชื่อผู้รับ<input name="name" required></label><label>เบอร์โทร<input name="phone" type="tel" required></label></div><label>ที่อยู่จัดส่ง<textarea name="address" required placeholder="ระบุบ้านเลขที่ ถนน ตำบล/แขวง อำเภอ/เขต จังหวัด"></textarea></label><div class="public-form-row"><label>วิธีจัดส่ง<select name="delivery"><option>จัดส่งมาตรฐาน</option><option>จัดส่งด่วน</option><option>รับที่ร้าน</option></select></label><label>วิธีชำระ<select name="payment"><option>ออนไลน์</option><option>ชำระปลายทาง</option><option>โอน์ไลน์ผ่านธนาคาร</option></select></label></div><button class="public-btn" type="submit">ยืนยันคำสั่งซื้อ</button><div class="public-form-status" id="storeCheckoutStatus" role="status"></div></form>
+        </div>
+      </section>
+      <footer class="public-footer"><div class="public-footer-inner"><span>© <span id="storeYear"></span> สบายช็อป</span><span>สินค้าดี ๆ ส่งถึงมือคุณ</span></div></footer>
+      <button class="store-cart" id="storeCartButton" type="button">ตะกร้าสินค้า <span class="store-cart-count" id="storeCartCount">0</span></button>
+      <div class="store-cart-panel" id="storeCartPanel" hidden><section class="store-cart-card"><div class="store-cart-head"><h2>ตะกร้าสินค้า</h2><button class="store-cart-close" id="storeCartClose" type="button" aria-label="ปิด">×</button></div><div class="store-cart-list" id="storeCartList"></div><div class="store-cart-total"><span>ยอดรวม</span><strong id="storeCartTotal">฿0</strong></div><button class="public-btn" id="storeCheckoutButton" type="button">ไปยืนยันคำสั่งซื้อ</button></section></div>
+    </div>
+    <div id="publicSupportDemo" class="support-demo" hidden>
+      <nav class="public-nav" aria-label="เมนูบริการ IT Support">
+        <div class="public-nav-inner">
+          <a class="public-brand" href="#support-home"><span class="public-brand-mark">IT</span><span>พุน IT Support</span></a>
+          <div class="public-menu" id="supportMenu">
+            <a href="#support-home">หน้าแรก</a><a href="#support-services">บริการ</a><a href="#support-status">สถานะระบบ</a><a href="#support-about">เกี่ยวกับเรา</a><a href="#support-contact">แจ้งปัญหา</a>
+          </div>
+          <a class="public-contact" href="#support-contact">แจ้งปัญหา</a>
+          <button class="public-menu-toggle" id="supportMenuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+        </div>
+      </nav>
+      <section class="public-hero" id="support-home">
+        <div class="public-hero-inner">
+          <div>
+            <div class="public-eyebrow">ดูแลระบบและแก้ปัญหาด้านเทคนิค</div>
+            <h1>IT Support<br><span>พร้อมดูแลระบบของคุณ</span></h1>
+            <p>พุน IT Support ให้บริการดูแลเครื่องคอมพิวเตอร์ เซิร์ฟเวอร์ เครือข่าย และระบบงาน พร้อมตรวจสอบ แจ้งเตือน และแก้ปัญหาอย่างต่อเนื่อง</p>
+            <div class="public-hero-actions"><a class="public-btn" href="#support-services">ดูบริการทั้งหมด</a><a class="public-btn ghost" href="#support-contact">เปิดตั๋วแจ้งปัญหา</a></div>
+          </div>
+          <div class="public-hero-card"><small>ระบบพร้อมใช้งาน</small><strong>ตรวจสอบและแก้ปัญหาได้รวดเร็ว</strong><p>เปิดตั๋ว แจ้งอาการ และติดตามสถานะการแก้ไขได้จากหน้าเดียว</p></div>
+        </div>
+      </section>
+      <section class="public-trust"><div class="public-trust-inner"><div class="public-trust-item"><strong>ดูแลระบบ 24/7</strong><span>ตรวจสอบและแจ้งเตือน</span></div><div class="public-trust-item"><strong>แก้ปัญหาเร่งด่วน</strong><span>จัดลำดับความสำคัญ</span></div><div class="public-trust-item"><strong>สำรองข้อมูล</strong><span>ป้องกันข้อมูลสูญหาย</span></div><div class="public-trust-item"><strong>รายงานชัดเจน</strong><span>ติดตามสถานะและผลการแก้ไข</span></div></div></section>
+      <section class="public-section soft" id="support-services">
+        <div class="public-container"><div class="public-section-head"><div class="public-eyebrow">บริการ IT Support</div><h2>ดูแลระบบครอบคลุมทุกความต้องการ</h2><p>ตั้งแต่เครื่องคอมพิวเตอร์ เครือข่าย เซิร์ฟเวอร์ ไปจนถึงการสำรองและความปลอดภัย</p></div>
+          <div class="public-service-grid">
+            <article class="public-service"><img src="./assets/pdf-it-maintenance-hires.png" alt="ดูแลเครื่องคอมพิวเตอร์"><div><h3>ดูแลเครื่องคอมพิวเตอร์</h3><p>ตรวจสอบ อัปเดต แก้ไขปัญหา และดูแลคอมพิวเตอร์ประจำวัน</p></div></article>
+            <article class="public-service"><img src="./01.png" alt="ดูแลเครือข่าย"><div><h3>ดูแลเครือข่าย</h3><p>ติดตามอินเทอร์เน็ต ไวไฟ และอุปกรณ์เชื่อมต่อให้ใช้งานได้ต่อเนื่อง</p></div></article>
+            <article class="public-service"><img src="./assets/pdf-it-maintenance-hires.png" alt="สำรองข้อมูล"><div><h3>สำรองและกู้คืนข้อมูล</h3><p>วางแผนสำรองข้อมูลและเตรียมการกู้คืนเมื่อเกิดเหตุขัดข้อง</p></div></article>
+            <article class="public-service"><img src="./01.png" alt="ความปลอดภัย"><div><h3>ความปลอดภัยระบบ</h3><p>ติดตั้งโปรแกรมป้องกัน ตรวจสอบช่องโหว่ และจัดการสิทธิ์ผู้ใช้</p></div></article>
+          </div>
+        </div>
+      </section>
+      <section class="public-section" id="support-status">
+        <div class="public-container"><div class="public-section-head"><div class="public-eyebrow">สถานะระบบล่าสุด</div><h2>ติดตามระบบได้อย่างชัดเจน</h2><p>ภาพรวมสถานะระบบตัวอย่างสำหรับตรวจสอบความพร้อมใช้งานและงานที่กำลังดำเนินการ</p></div>
+          <div class="support-status-grid">
+            <article class="support-status-card"><strong>เซิร์ฟเวอร์หลัก</strong><span class="support-online">ใช้งานปกติ</span><p>เวลาทำงาน 99.98%</p></article>
+            <article class="support-status-card"><strong>เครือข่ายสำนักงาน</strong><span class="support-online">ใช้งานปกติ</span><p>ความเร็วและการเชื่อมต่อเสถียร</p></article>
+            <article class="support-status-card"><strong>สำรองข้อมูล</strong><span class="support-online">สำเร็จล่าสุด</span><p>สำรองอัตโนมัติครบตามแผน</p></article>
+          </div>
+          <div class="public-section-head" style="margin-top:40px"><div class="public-eyebrow">ตั๋วที่กำลังดำเนินการ</div><h2>ติดตามงานแจ้งปัญหา</h2></div>
+          <div class="support-ticket-list">
+            <article class="support-ticket"><div><strong>ตั๋ว #1042 · อินเทอร์เน็ตสำนักงานช้า</strong><span>รับเรื่องเมื่อ 10 นาทีที่ผ่านมา · ความสำคัญ: สูง</span></div><span class="support-ticket-status">กำลังตรวจสอบ</span></article>
+            <article class="support-ticket"><div><strong>ตั๋ว #1038 · อัปเดตโปรแกรมสำนักงาน</strong><span>รับเรื่องเมื่อ 1 ชั่วโมงที่ผ่านมา · ความสำคัญ: ปานกลาง</span></div><span class="support-ticket-status">กำลังดำเนินการ</span></article>
+            <article class="support-ticket"><div><strong>ตั๋ว #1031 · สำรองข้อมูลรายสัปดาห์</strong><span>รับเรื่องเมื่อเมื่อวาน · ความสำคัญ: ปกติ</span></div><span class="support-ticket-status">ดำเนินการสำเร็จ</span></article>
+          </div>
+        </div>
+      </section>
+      <section class="public-section soft" id="support-about">
+        <div class="public-container public-about-grid">
+          <div class="public-about-image"><img src="./01.png" alt="ทีมดูแลระบบ IT Support"></div>
+          <div class="public-about-copy"><div class="public-eyebrow">เกี่ยวกับพุน IT Support</div><h2>ดูแลระบบอย่างต่อเนื่องและเข้าใจธุรกิจ</h2><p>ทีมพุน IT Support ดูแลระบบตั้งแต่ตรวจสอบปัญหา การอัปเดต สำรองข้อมูล ไปจนถึงการวางแผนป้องกัน เพื่อให้ธุรกิจทำงานได้ต่อเนื่องและลดความเสี่ยงที่ไม่คาดคิด</p><ul class="public-checks"><li>ตอบสนองเร่งด่วน</li><li>วางแผนดูแลประจำ</li><li>สำรองข้อมูล</li><li>ตรวจสอบความปลอดภัย</li><li>รายงานสถานะ</li><li>บริการระยะยาว</li></ul></div>
+        </div>
+      </section>
+      <section class="public-section" id="support-contact">
+        <div class="public-container public-contact-grid">
+          <div class="public-contact-copy"><div class="public-eyebrow">เปิดตั๋วแจ้งปัญหา</div><h2>พบปัญหาด้านเทคนิค?</h2><p>กรอกข้อมูลอาการที่พบ ทีมสนับสนุนจะบันทึกตั๋วและแจ้งขั้นตอนถัดไปจากฟอร์มตัวอย่างนี้</p></div>
+          <form class="public-form" id="supportTicketForm"><div class="public-form-row"><label>ชื่อผู้แจ้ง<input name="name" required></label><label>เบอร์โทร<input name="phone" type="tel" required></label></div><div class="public-form-row"><label>ประเภทปัญหา<select name="type"><option>เครื่องคอมพิวเตอร์</option><option>อินเทอร์เน็ต / เครือข่าย</option><option>เซิร์ฟเวอร์</option><option>สำรองข้อมูล</option><option>ความปลอดภัย</option></select></label><label>ระดับความเร่งด่วน<select name="priority"><option>เร่งด่วน</option><option>สูง</option><option>ปานกลาง</option><option>ปกติ</option></select></label></div><label>อาการหรือรายละเอียด<textarea name="detail" required placeholder="อธิบายอาการ เวลาเกิดปัญหา และผลกระทบ"></textarea></label><button class="public-btn" type="submit">เปิดตั๋วแจ้งปัญหา</button><div class="public-form-status" id="supportTicketStatus" role="status"></div></form>
+        </div>
+      </section>
+      <footer class="public-footer"><div class="public-footer-inner"><span>© <span id="supportYear"></span> พุน IT Support</span><span>ดูแลระบบอย่างต่อเนื่อง</span></div></footer>
+    </div>
+    <div id="publicCarDemo" class="car-demo" hidden>
+      <nav class="public-nav" aria-label="เมนูซื้อขายรถยนต์มือสอง">
+        <div class="public-nav-inner">
+          <a class="public-brand" href="#car-home"><span class="public-brand-mark">รถ</span><span>รถดีมือสอง</span></a>
+          <div class="public-menu" id="carMenu">
+            <a href="#car-home">หน้าแรก</a><a href="#car-list">รถมือสอง</a><a href="#car-about">เกี่ยวกับเรา</a><a href="#car-sell">ขายรถของคุณ</a><a href="#car-contact">ติดต่อ</a>
+          </div>
+          <a class="public-contact" href="#car-list">ค้นหารถ</a>
+          <button class="public-menu-toggle" id="carMenuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+        </div>
+      </nav>
+      <section class="public-hero" id="car-home">
+        <div class="public-hero-inner">
+          <div>
+            <div class="public-eyebrow">รถมือสองคุณภาพ ตรวจสภาพครบ</div>
+            <h1>ค้นหารถที่ใช่<br><span>ในราคาที่คุณพอใจ</span></h1>
+            <p>รถดีมือสองคัดสรรรถยนต์หลากหลายรุ่น ตรวจสภาพเครื่องยนต์และเอกสารครบ พร้อมให้คำปรึกษาและบริการจัดไฟแนนซ์</p>
+            <div class="public-hero-actions"><a class="public-btn" href="#car-list">ดูรถทั้งหมด</a><a class="public-btn ghost" href="#car-sell">ขายรถกับเรา</a></div>
+          </div>
+          <div class="public-hero-card"><small>รถคุณภาพ ตรวจสภาพครบ</small><strong>เลือกดูรถง่าย ตัดสินใจมั่นใจ</strong><p>ค้นหาตามรุ่น ปี และช่วงราคา พร้อมรายละเอียดรถครบถ้วน</p></div>
+        </div>
+      </section>
+      <section class="public-container car-search" id="car-search">
+        <label>ประเภทรถ<select id="carTypeSearch"><option value="ทั้งหมด">ทุกประเภท</option><option>รถเก๋ง</option><option>รถ SUV</option></select></label>
+        <label>ยี่ห้อ<select id="carBrandSearch"><option value="ทั้งหมด">ทุกยี่ห้อ</option><option>Honda</option><option>Toyota</option><option>Ford</option></select></label>
+        <label>ช่วงราคา<select id="carPriceSearch"><option value="ทั้งหมด">ทุกช่วงราคา</option><option value="ต่ำกว่า 600000">ต่ำกว่า 600,000 บาท</option><option value="600000-900000">600,000 - 900,000 บาท</option><option value="มากกว่า 900000">มากกว่า 900,000 บาท</option></select></label>
+        <button class="public-btn" id="carSearchButton" type="button">ค้นหารถมือสอง</button>
+      </section>
+      <section class="public-trust"><div class="public-trust-inner"><div class="public-trust-item"><strong>ตรวจสภาพครบ</strong><span>เครื่องยนต์และระบบใช้งาน</span></div><div class="public-trust-item"><strong>เอกสารชัดเจน</strong><span>ทะเบียนและประวัติรถ</span></div><div class="public-trust-item"><strong>ไฟแนนซ์ง่าย</strong><span>ประเมินและจัดสินเชื่อ</span></div><div class="public-trust-item"><strong>รับประกัน</strong><span>เงื่อนไขตามรถที่เลือก</span></div></div></section>
+      <section class="public-section soft" id="car-list">
+        <div class="public-container"><div class="public-section-head"><div class="public-eyebrow">รถมือสองคัดสรร</div><h2>รถที่แนะนำวันนี้</h2><p>เลือกดูรถตามประเภทหรือใช้ตัวกรองด้านบนเพื่อค้นหารถที่ตรงกับความต้องการ</p></div>
+          <div class="car-filters" id="carFilters"><button class="active" type="button" data-car-filter="ทั้งหมด">ทั้งหมด</button><button type="button" data-car-filter="รถเก๋ง">รถเก๋ง</button><button type="button" data-car-filter="รถ SUV">รถ SUV</button></div>
+          <div class="car-grid" id="carGrid"></div>
+        </div>
+      </section>
+      <section class="public-section" id="car-about">
+        <div class="public-container public-about-grid">
+          <div class="public-about-image"><img src="./assets/car-suv-new.jpg" alt="รถมือสองคุณภาพ"></div>
+          <div class="public-about-copy"><div class="public-eyebrow">เกี่ยวกับรถดีมือสอง</div><h2>รถมือสองที่ตรวจสภาพและเลือกสรรอย่างดี</h2><p>เราคัดสรรรถที่ผ่านการตรวจสภาพเครื่องยนต์ ระบบเบรก ไฟฟ้า และเอกสาร เพื่อให้ลูกค้าสามารถตัดสินใจได้อย่างมั่นใจ พร้อมบริการประเมินและจัดไฟแนนซ์</p><ul class="public-checks"><li>ตรวจสภาพครบ</li><li>เอกสารชัดเจน</li><li>ราคายุติธรรม</li><li>ไฟแนนซ์ง่าย</li><li>รับเทิร์นรถ</li><li>ให้คำปรึกษา</li></ul></div>
+        </div>
+      </section>
+      <section class="public-section soft" id="car-sell">
+        <div class="public-container public-contact-grid">
+          <div class="public-contact-copy"><div class="public-eyebrow">ขายรถของคุณ</div><h2>ต้องการขายรถมือสอง?</h2><p>แจ้งข้อมูลรถเบื้องต้น ทีมงานจะติดต่อเพื่อประเมินราคาและนัดตรวจสภาพ</p></div>
+          <form class="public-form" id="carSellForm"><div class="public-form-row"><label>ชื่อผู้ขาย<input name="name" required></label><label>เบอร์โทร<input name="phone" type="tel" required></label></div><div class="public-form-row"><label>ยี่ห้อรถ<input name="brand" required placeholder="เช่น Toyota"></label><label>รุ่นรถ<input name="model" required placeholder="เช่น Camry"></label></div><div class="public-form-row"><label>ปีรถ<input name="year" type="number" required></label><label>เลขไมล์<input name="mileage" required placeholder="เช่น 80,000 กม."></label></div><label>รายละเอียดรถ<textarea name="detail" required placeholder="ระบุสี ระบบเกียร์ และอุปกรณ์พิเศษ"></textarea></label><button class="public-btn" type="submit">ขอประเมินราคารถ</button><div class="public-form-status" id="carSellStatus" role="status"></div></form>
+        </div>
+      </section>
+      <section class="public-section" id="car-contact">
+        <div class="public-container public-contact-grid">
+          <div class="public-contact-copy"><div class="public-eyebrow">สอบถามรถที่สนใจ</div><h2>นัดดูรถหรือขอรายละเอียดเพิ่มเติม</h2><p>เลือกรถที่สนใจและกรอกข้อมูล ทีมงานจะติดต่อกลับเพื่อยืนยินวันนัดดูรถ</p></div>
+          <form class="public-form" id="carContactForm"><div class="public-form-row"><label>ชื่อผู้ติดต่อ<input name="name" required></label><label>เบอร์โทร<input name="phone" type="tel" required></label></div><label>รถที่สนใจ<select name="car" id="carContactSelect"><option>Honda Civic 2021</option><option>Toyota Camry 2020</option><option>Ford Expedition 2022</option><option>Honda CR-V 2021</option></select></label><label>ข้อความ<textarea name="detail" required placeholder="ระบุวันเวลาที่สะดวกหรือคำถามเพิ่มเติม"></textarea></label><button class="public-btn" type="submit">ส่งคำขอนัดดูรถ</button><div class="public-form-status" id="carContactStatus" role="status"></div></form>
+        </div>
+      </section>
+      <footer class="public-footer"><div class="public-footer-inner"><span>© <span id="carYear"></span> รถดีมือสอง</span><span>รถคุณภาพ เลือกดูรถอย่างมั่นใจ</span></div></footer>
+    </div>
+    <div id="publicPetDemo" class="pet-demo" hidden>
+      <nav class="public-nav" aria-label="เมนูร้านขายอาหารสัตว์เลี้ยง">
+        <div class="public-nav-inner">
+          <a class="public-brand" href="#pet-home"><span class="public-brand-mark">เพ็ท</span><span>เพ็ทดีช็อป</span></a>
+          <div class="public-menu" id="petMenu">
+            <a href="#pet-home">หน้าแรก</a><a href="#pet-products">สินค้า</a><a href="#pet-about">เกี่ยวกับเรา</a><a href="#pet-contact">ติดต่อ</a>
+          </div>
+          <a class="public-contact" href="#pet-products">เลือกซื้อสินค้า</a>
+          <button class="public-menu-toggle" id="petMenuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+        </div>
+      </nav>
+      <section class="public-hero" id="pet-home">
+        <div class="public-hero-inner">
+          <div>
+            <div class="public-eyebrow">อาหารและของใช้สำหรับสัตว์เลี้ยง</div>
+            <h1>สุขภาพดีเริ่มจาก<br><span>อาหารที่ใช่</span></h1>
+            <p>เพ็ทดีช็อปคัดสรรอาหารสุนัข อาหารแมว และของใช้ที่ปลอดภัย เพื่อให้สัตว์เลี้ยงของคุณมีสุขภาพดีและสุขใจทุกวัน</p>
+            <div class="public-hero-actions"><a class="public-btn" href="#pet-products">ดูสินค้าทั้งหมด</a><a class="public-btn ghost" href="#pet-contact">ปรึกษาเรื่องอาหาร</a></div>
+          </div>
+          <div class="public-hero-card"><small>อาหารคุณภาพสำหรับสัตว์เลี้ยง</small><strong>คัดสรรดี เลือกง่าย</strong><p>เลือกอาหารตามชนิดสัตว์และช่วงวัย พร้อมสั่งซื้อและจัดส่งถึงบ้าน</p></div>
+        </div>
+      </section>
+      <section class="public-trust"><div class="public-trust-inner"><div class="public-trust-item"><strong>อาหารคัดสรร</strong><span>คุณภาพและสารอาหารครบ</span></div><div class="public-trust-item"><strong>สำหรับสุนัขและแมว</strong><span>เลือกตามช่วงวัย</span></div><div class="public-trust-item"><strong>จัดส่งรวดเร็ว</strong><span>พร้อมติดตามคำสั่งซื้อ</span></div><div class="public-trust-item"><strong>ปรึกษาได้</strong><span>แนะนำอาหารที่เหมาะสม</span></div></div></section>
+      <section class="public-section soft" id="pet-products">
+        <div class="public-container"><div class="public-section-head"><div class="public-eyebrow">สินค้าคัดสรร</div><h2>อาหารและของใช้สำหรับสัตว์เลี้ยง</h2><p>กรองตามประเภทสัตว์และเพิ่มสินค้าลงตะกร้าเพื่อทดลองระบบสั่งซื้อ</p></div>
+          <div class="pet-filter" id="petFilters"><button class="active" type="button" data-pet-filter="ทั้งหมด">ทั้งหมด</button><button type="button" data-pet-filter="สุนัข">สำหรับสุนัข</button><button type="button" data-pet-filter="แมว">สำหรับแมว</button><button type="button" data-pet-filter="ของใช้">ของใช้สัตว์เลี้ยง</button></div>
+          <div class="pet-grid" id="petGrid"></div>
+        </div>
+      </section>
+      <section class="public-section" id="pet-about">
+        <div class="public-container public-about-grid">
+          <div class="public-about-image"><img src="./assets/pet-dog.jpg" alt="สัตว์เลี้ยงที่มีสุขภาพดี"></div>
+          <div class="public-about-copy"><div class="public-eyebrow">เกี่ยวกับเพ็ทดีช็อป</div><h2>ดูแลสัตว์เลี้ยงเหมือนสมาชิกในครอบครัว</h2><p>เพ็ทดีช็อปคัดสรรอาหารและของใช้ที่มีคุณภาพ เพื่อช่วยให้สัตว์เลี้ยงได้รับสารอาหารที่ครบถ้วน มีสุขภาพดี และใช้ชีวิตอย่างมีความสุข</p><ul class="public-checks"><li>อาหารคุณภาพ</li><li>คัดสรรปลอดภัย</li><li>เลือกตามช่วงวัย</li><li>ของใช้ครบครัน</li><li>จัดส่งถึงบ้าน</li><li>ให้คำปรึกษา</li></ul></div>
+        </div>
+      </section>
+      <section class="public-section soft" id="pet-contact">
+        <div class="public-container public-contact-grid">
+          <div class="public-contact-copy"><div class="public-eyebrow">สั่งซื้อและปรึกษา</div><h2>สั่งอาหารสัตว์เลี้ยงถึงบ้าน</h2><p>กรอกข้อมูลผู้รับและรายละเอียดสัตว์เลี้ยง ทีมร้านจะยืนยันคำสั่งซื้อและแนะนำอาหารที่เหมาะสม</p></div>
+          <form class="public-form" id="petCheckoutForm"><div class="public-form-row"><label>ชื่อผู้รับ<input name="name" required></label><label>เบอร์โทร<input name="phone" type="tel" required></label></div><div class="public-form-row"><label>ชนิดสัตว์<select name="pet"><option>สุนัข</option><option>แมว</option><option>สัตว์เลี้ยงอื่น ๆ</option></select></label><label>ช่วงวัย<select name="age"><option>ลูกสัตว์</option><option>โตเต็มวัย</option><option>สูงวัย</option></select></label></div><label>ที่อยู่จัดส่ง<textarea name="address" required placeholder="ระบุบ้านเลขที่ ถนน ตำบล/แขวง อำเภอ/เขต จังหวัด"></textarea></label><button class="public-btn" type="submit">ยืนยันคำสั่งซื้อ</button><div class="public-form-status" id="petCheckoutStatus" role="status"></div></form>
+        </div>
+      </section>
+      <footer class="public-footer"><div class="public-footer-inner"><span>© <span id="petYear"></span> เพ็ทดีช็อป</span><span>อาหารดี สุขภาพดี สำหรับสัตว์เลี้ยง</span></div></footer>
+      <button class="pet-cart" id="petCartButton" type="button">ตะกร้าสินค้า <span class="pet-cart-count" id="petCartCount">0</span></button>
+      <div class="store-cart-panel" id="petCartPanel" hidden><section class="store-cart-card"><div class="store-cart-head"><h2>ตะกร้าสินค้า</h2><button class="store-cart-close" id="petCartClose" type="button" aria-label="ปิด">×</button></div><div class="store-cart-list" id="petCartList"></div><div class="store-cart-total"><span>ยอดรวม</span><strong id="petCartTotal">฿0</strong></div><button class="public-btn" id="petCheckoutButton" type="button">ไปยืนยันคำสั่งซื้อ</button></section></div>
+    </div>
+    <section class="hero">
+      <div class="hero-inner">
+        <div><div class="eyebrow" id="demoEyebrow"></div><h1 id="demoTitle"></h1><p id="demoIntro"></p></div>
+        <div class="hero-image"><img id="demoHeroImage" alt=""></div>
+      </div>
+    </section>
+    <section class="workspace-section">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Interactive Demo</div><h2>ทดลองใช้งานระบบจำลอง</h2><p>เลือกเมนู ค้นหา กรองข้อมูล และกดปุ่มเครื่องมือเพื่อทดลองการทำงานแบบหน้าเว็บจริง</p></div>
+        <div class="workspace">
+          <div class="workspace-top">
+            <div class="workspace-brand"><span class="workspace-logo" id="workspaceLogo">P</span><span id="workspaceName"></span></div>
+            <div class="workspace-tools">
+              <input class="search" id="searchInput" type="search" placeholder="ค้นหาในระบบ..." aria-label="ค้นหา">
+              <button class="tool-btn" id="exportBtn" type="button">ส่งออกข้อมูล</button>
+              <button class="primary-btn" id="addBtn" type="button">เพิ่มรายการ</button>
+            </div>
+          </div>
+          <div class="workspace-body">
+            <aside class="sidebar"><div class="sidebar-label">เมนูระบบ</div><nav class="menu-list" id="menuList"></nav></aside>
+            <div class="main">
+              <div class="main-head"><div><h3 id="panelTitle"></h3><p id="panelDescription"></p></div><span class="status-pill">ระบบพร้อมใช้งาน</span></div>
+              <div class="stats" id="statsGrid"></div>
+              <div class="content-grid">
+                <section class="panel"><div class="panel-head"><strong>ภาพรวมการใช้งาน</strong><small>ข้อมูลตัวอย่าง 7 วัน</small></div><div class="chart" id="chart"></div></section>
+                <section class="panel"><div class="panel-head"><strong>เครื่องมือด่วน</strong><small>กดเพื่อทดลอง</small></div><div class="quick-grid" id="quickTools"></div></section>
+              </div>
+              <div class="table-wrap"><table><thead><tr><th>รายการ</th><th>หมวดหมู่</th><th>สถานะ</th><th>อัปเดตล่าสุด</th><th>จัดการ</th></tr></thead><tbody id="dataRows"></tbody></table></div>
+            </div>
+          </div>
+        </div>
+        <div class="detail-grid" id="detailGrid"></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container"><span>© <span id="year"></span> Pun Digital Solution</span><span>Interactive Portfolio Demo</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const cases = {
+      "business-website": {
+        title:"ปาปัตยา คาเฟ่", eyebrow:"กาแฟพิเศษและช่วงเวลอบอุ่น", intro:"กาแฟพิเศษ เครื่องดื่มชื่นใจ ของหวาน และบรรยากาศอบอุ่นสำหรับทุกช่วงเวลา",
+        accent:"#8a4f2b", accent2:"#d49a5a", image:"./assets/papatya-preview.jpg", logo:"P",
+        menus:["ภาพรวม","หน้าเว็บไซต์","เนื้อหา","SEO","สื่อและรูปภาพ"],
+        stats:[["หน้าทั้งหมด","12","เพิ่ม 2 หน้า"],["ผู้เข้าชม","8,420","+18%"],["การติดต่อ","186","+12%"],["คะแนน SEO","92","ดีมาก"]],
+        tools:["แก้ไขหน้าแรก","เพิ่มบทความ","ตรวจ SEO","ดูตัวอย่าง"],
+        records:[["หน้าแรก","เว็บไซต์","ใช้งาน","วันนี้"],["บริการ","เว็บไซต์","ใช้งาน","เมื่อวาน"],["ผลงาน","เว็บไซต์","ร่าง","2 วันก่อน"],["ติดต่อเรา","เว็บไซต์","ใช้งาน","3 วันก่อน"]],
+        details:[["01","โครงสร้างเนื้อหา","จัดลำดับข้อมูลให้ลูกค้าหาคำตอบได้เร็ว"],["02","Responsive","แสดงผลสวยงามทุกหน้าจอ"],["03","Conversion","วางจุดติดต่อและปุ่มเรียกดำเนินการให้ชัดเจน"]]
+      },
+      "application-experience": {
+        title:"ร้านอาหารทะเล", eyebrow:"อาหารทะเลสดและรสชาติไทย", intro:"ร้านอาหารทะเลที่คัดสรรวัตถุดิบสดใหม่ เสิร์ฟเมนูร้อนและอาหารทะเลตามฤดูกาล",
+        accent:"#087f93", accent2:"#42c7d3", image:"./assets/seafood-preview.jpg", logo:"ท",
+        menus:["ภาพรวม","เมนูอาหาร","จองโต๊ะ","คำสั่งซื้อ","ลูกค้า"],
+        stats:[["เมนูทั้งหมด","48","เพิ่ม 6 เมนู"],["คำสั่งซื้อ","326","+14%"],["โต๊ะจอง","84","+9%"],["ลูกค้าซ้ำ","72%","ดีมาก"]],
+        tools:["เพิ่มเมนู","สร้างโปรโมชั่น","ตรวจคำสั่งซื้อ","ดูรายงาน"],
+        records:[["ปลาแซลมอนย่าง","เมนูอาหาร","พร้อมเสิร์ฟ","วันนี้"],["กุ้งอบวุ้นเส้น","เมนูอาหาร","แนะนำ","เมื่อวาน"],["คำสั่งซื้อ #1268","คำสั่งซื้อ","กำลังปรุง","10 นาที"],["โต๊ะจอง #12","จองโต๊ะ","ยืนยืน","20 นาที"]],
+        details:[["01","วัตถุดิบสด","คัดสรรอาหารทะเลจากแหล่งที่เชื่อถือได้"],["02","เมนูหลากหลาย","ครอบคลุมอาหารร้อน เครื่องดื่ม และเมนูแนะนำ"],["03","บริการรวดเร็ว","จองโต๊ะและสั่งกลับบ้านได้ง่าย"]]
+      },
+      "business-automation": {
+        title:"ร้านค้าออนไลน์", eyebrow:"ช้อปสินค้าและจัดส่งถึงบ้าน", intro:"ร้านค้าออนไลน์สำหรับสินค้าแฟชั่น อุปกรณ์ และของแต่งบ้าน พร้อมตะกร้าและยืนยันคำสั่งซื้อ",
+        accent:"#6c3fc5", accent2:"#c048b8", image:"./assets/shop-fashion.jpg", logo:"ส",
+        menus:["ภาพรวม","สินค้า","คำสั่งซื้อ","ลูกค้า","รายงาน"],
+        stats:[["สินค้าทั้งหมด","128","เพิ่ม 12 รายการ"],["คำสั่งซื้อ","842","+18%"],["ลูกค้าใหม่","326","+12%"],["ยอดขาย","฿284K","+24%"]],
+        tools:["เพิ่มสินค้า","สร้างโปรโมชั่น","ตรวจคำสั่งซื้อ","ดูรายงาน"],
+        records:[["นาฬิกาข้อมือ","สินค้า","มีสินค้า","วันนี้"],["รองเท้าแฟชั่น","สินค้า","เหลือน้อย","วันนี้"],["คำสั่งซื้อ #2048","คำสั่งซื้อ","รอจัดส่ง","10 นาที"],["ลูกค้าใหม่","ลูกค้า","ลงทะเบียน","20 นาที"]],
+        details:[["01","สินค้า","จัดหมวดหมู่และจัดการสต็อก"],["02","ตะกร้า","เพิ่มและแก้ไขสินค้าได้ง่าย"],["03","คำสั่งซื้อ","ยืนยันและติดตามสถานะ"]]
+      },
+      "it-maintenance": {
+        title:"IT Support", eyebrow:"ดูแลระบบและแก้ปัญหาทางเทคนิค", intro:"บริการดูแลเครื่องคอมพิวเตอร์ เซิร์ฟเวอร์ เครือข่าย และระบบงานอย่างต่อเนื่อง",
+        accent:"#087f93", accent2:"#36c6e8", image:"./assets/pdf-it-maintenance-hires.png", logo:"IT",
+        menus:["ภาพรวม","เครื่องคอมพิวเตอร์","เครือข่าย","สำรองข้อมูล","รายงาน"],
+        stats:[["ระบบออนไลน์","99.98%","เสถียร"],["ตั๋วเปิด","6","ลดลง"],["สำรองข้อมูล","24 ครั้ง","ครบ"],["อัปเดต","12","ล่าสุด"]],
+        tools:["สำรองทันที","ตรวจระบบ","เปิดตั๋ว","ดูรายงาน"],
+        records:[["Server-Web-01","เซิร์ฟเวอร์","ออนไลน์","1 นาที"],["เครื่องสำนักงาน","คอมพิวเตอร์","ใช้งาน","3 นาที"],["สำรองข้อมูลรายสัปดาห์","สำรองข้อมูล","สำเร็จ","06:00"],["อัปเดตความปลอดภัย","อัปเดต","เรียบร้อย","เมื่อวาน"]],
+        details:[["01","ตรวจสอบ","ติดตามสถานะและวิเคราะห์ปัญหา"],["02","สำรอง","สำรองและวางแผนกู้คืน"],["03","สนับสนุน","แก้ปัญหาและอัปเดตอย่างต่อเนื่อง"]]
+      },
+      "digital-infrastructure": {
+        title:"ซื้อขายรถยนต์มือสอง", eyebrow:"รถมือสองคุณภาพ ตรวจสภาพครบ", intro:"ค้นหา รถมือสองคัดสรร พร้อมข้อมูลสภาพ ราคา และบริการขายรถของคุณ",
+        accent:"#c45a22", accent2:"#f2a24b", image:"./assets/car-hero.jpg", logo:"รถ",
+        menus:["ภาพรวม","รถมือสอง","ขายรถ","ลูกค้า","รายงาน"],
+        stats:[["รถทั้งหมด","148","เพิ่ม 18 คัน"],["รถขายแล้ว","326","+12%"],["ลูกค้าใหม่","184","+9%"],["ยอดขาย","฿18M","+15%"]],
+        tools:["เพิ่มรถ","ตรวจสภาพ","ประเมินราคารถ","ดูรายงาน"],
+        records:[["Honda Civic 2021","รถมือสอง","พร้อมขาย","วันนี้"],["Toyota Camry 2020","รถมือสอง","จองดูรถ","เมื่อวาน"],["คำขอขายรถ","ขายรถ","รอประเมิน","10 นาที"],["ลูกค้าใหม่","ลูกค้า","นัดดูรถ","20 นาที"]],
+        details:[["01","ตรวจสภาพ","ตรวจเครื่องยนต์ ระบบเบรก และไฟฟ้า"],["02","เอกสาร","ตรวจทะเบียนและประวัติรถ"],["03","บริการ","จัดไฟแนนซ์และนัดดูรถ"]]
+      },
+      "online-commerce": {
+        title:"ร้านขายอาหารสัตว์เลี้ยง", eyebrow:"อาหารและของใช้สำหรับสัตว์เลี้ยง", intro:"ร้านขายอาหารสัตว์เลี้ยงพร้อมคัดสรรอาหารสุนัข แมว และของใช้สำหรับสัตว์เลี้ยง",
+        accent:"#4f8a3a", accent2:"#83c95b", image:"./assets/pet-hero.jpg", logo:"เพ็ท",
+        menus:["ภาพรวม","สินค้า","คำสั่งซื้อ","ลูกค้า","รายงาน"],
+        stats:[["สินค้าทั้งหมด","96","เพิ่ม 8 รายการ"],["คำสั่งซื้อ","742","+20%"],["ลูกค้าใหม่","286","+14%"],["ยอดขาย","฿186K","+18%"]],
+        tools:["เพิ่มสินค้า","สร้างโปรโมชั่น","ตรวจคำสั่งซื้อ","ดูรายงาน"],
+        records:[["อาหารสุนัขโตเต็มวัย","สินค้า","มีสินค้า","วันนี้"],["อาหารแมววัยผู้ใหญ่","สินค้า","เหลือน้อย","วันนี้"],["คำสั่งซื้อ #3092","คำสั่งซื้อ","รอจัดส่ง","10 นาที"],["ลูกค้าใหม่","ลูกค้า","ลงทะเบียน","20 นาที"]],
+        details:[["01","สินค้า","คัดสรรอาหารและของใช้สำหรับสัตว์เลี้ยง"],["02","ตะกร้า","เลือกและเพิ่มสินค้าลงตะกร้า"],["03","จัดส่ง","ยืนยันคำสั่งซื้อและจัดส่งถึงบ้าน"]]
+      }
+    };
+
+    const key = new URLSearchParams(location.search).get("case");
+    const data = cases[key] || cases["business-website"];
+    const publicWebsiteDemo = document.getElementById("publicWebsiteDemo");
+    const publicSeafoodDemo = document.getElementById("publicSeafoodDemo");
+    const publicStoreDemo = document.getElementById("publicStoreDemo");
+    const publicSupportDemo = document.getElementById("publicSupportDemo");
+    const publicCarDemo = document.getElementById("publicCarDemo");
+    const publicPetDemo = document.getElementById("publicPetDemo");
+    if (key === "business-website") {
+      document.body.classList.add("public-demo-mode");
+      publicWebsiteDemo.hidden = false;
+      document.getElementById("publicYear").textContent = new Date().getFullYear();
+
+      const publicMenu = document.getElementById("publicMenu");
+      const publicMenuToggle = document.getElementById("publicMenuToggle");
+      publicMenuToggle.addEventListener("click", () => {
+        const open = publicMenu.classList.toggle("open");
+        publicMenuToggle.setAttribute("aria-expanded", String(open));
+        publicMenuToggle.textContent = open ? "×" : "☰";
+      });
+      publicMenu.addEventListener("click", (event) => {
+        if (event.target.tagName === "A") {
+          publicMenu.classList.remove("open");
+          publicMenuToggle.setAttribute("aria-expanded", "false");
+          publicMenuToggle.textContent = "☰";
+        }
+      });
+
+      const articleData = {
+        coffee: {
+          title:"กาแฟดีในบรรยากาศสงบ",
+          image:"./assets/papatya-hero.jpg",
+          text:"ปาปัตยา คาเฟ่เน้นประสบการณ์กาแฟที่ใส่ใจ ตั้งแต่การคัดเลือกเมล็ด การบดสด จนถึงการชงต่อแก้ว เพื่อให้รสชาติหอมละมุนและสมดุลในทุกแก้ว มุมนั่งสบายช่วยให้คุณพักผ่อน พบเพื่อน หรือทำงานได้อย่างเป็นธรรมชาติ"
+        },
+        drinks: {
+          title:"เครื่องดื่มที่สดและเข้มข้น",
+          image:"./assets/papatya-preview.jpg",
+          text:"เลือกสรรทั้งกาแฟร้อน กาแฟเย็น เครื่องดื่มช็อกโกแลต น้ำผลไม้ และเมนูพิเศษตามฤดูกาล ทุกเมนูออกแบบให้สดชื่นและตอบโจทย์ช่วงเวลาต่าง ๆ ของวัน"
+        },
+        desserts: {
+          title:"ของหวานคู่กาแฟ",
+          image:"./assets/papatya-dessert.jpg",
+          text:"เค้กและขนมอบสดที่เหมาะกับการจับคู่กับกาแฟ ทั้งรสหวานละมุนและรสเข้มข้น ช่วยให้ช่วงพักของคุณน่าจดจำยิ่งขึ้น"
+        }
+      };
+      const modal = document.getElementById("publicArticleModal");
+      const modalTitle = document.getElementById("publicModalTitle");
+      const modalText = document.getElementById("publicModalText");
+      const modalImage = document.getElementById("publicModalImage");
+      const closeModal = () => { modal.hidden = true; document.body.style.overflow = ""; };
+      document.querySelectorAll("[data-article]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const article = articleData[button.dataset.article];
+          modalTitle.textContent = article.title;
+          modalText.textContent = article.text;
+          modalImage.src = article.image;
+          modalImage.alt = article.title;
+          modal.hidden = false;
+          document.body.style.overflow = "hidden";
+        });
+      });
+      document.getElementById("publicModalClose").addEventListener("click", closeModal);
+      modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !modal.hidden) closeModal(); });
+
+      document.querySelectorAll("[data-menu]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.getElementById("publicMenuSelect").value = button.dataset.menu;
+          document.getElementById("public-contact").scrollIntoView({ behavior:"smooth" });
+        });
+      });
+
+      const contactForm = document.getElementById("publicContactForm");
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = new FormData(contactForm).get("name");
+        document.getElementById("publicFormStatus").textContent = "ขอบคุณ " + name + " ได้รับคำสั่ง / จองโต๊ะของคุณแล้ว";
+        contactForm.reset();
+      });
+    }
+    if (key === "application-experience") {
+      document.body.classList.add("public-demo-mode");
+      publicSeafoodDemo.hidden = false;
+      document.getElementById("seafoodYear").textContent = new Date().getFullYear();
+
+      const seafoodMenu = document.getElementById("seafoodMenu");
+      const seafoodMenuToggle = document.getElementById("seafoodMenuToggle");
+      seafoodMenuToggle.addEventListener("click", () => {
+        const open = seafoodMenu.classList.toggle("open");
+        seafoodMenuToggle.setAttribute("aria-expanded", String(open));
+        seafoodMenuToggle.textContent = open ? "×" : "☰";
+      });
+      seafoodMenu.addEventListener("click", (event) => {
+        if (event.target.tagName === "A") {
+          seafoodMenu.classList.remove("open");
+          seafoodMenuToggle.setAttribute("aria-expanded", "false");
+          seafoodMenuToggle.textContent = "☰";
+        }
+      });
+
+      const seafoodArticleData = {
+        fresh: {
+          title:"อาหารทะเลเสิร์ฟร้อน",
+          image:"./assets/seafood-preview.jpg",
+          text:"เราเลือกวัตถุดิบสดและปรุงต่อคำสั่ง เพื่อให้ทุกจานเสิร์ฟร้อน รสชาติอร่อย และกลิ่นหอมของอาหารทะเลคงอยู่ครบถ้วน"
+        },
+        view: {
+          title:"นั่งสบายกับวิวทะเล",
+          image:"./assets/seafood-restaurant.jpg",
+          text:"บรรยากาศร้านออกแบบให้ผ่อนคลาย เหมาะกับครอบครัว คู่รัก และกลุ่มเพื่อน พร้อมมุมนั่งที่มองเห็นวิวทะเล"
+        },
+        family: {
+          title:"ชุดอาหารสำหรับครอบครัว",
+          image:"./assets/seafood-preview.jpg",
+          text:"ชุดอาหารพร้อมแชร์ประกอบด้วยเมนูอาหารทะเลหลากหลาย จัดสรรสำหรับครอบครัวและกลุ่มคนที่ต้องการมื้อพิเศษ"
+        }
+      };
+      const seafoodModal = document.getElementById("seafoodArticleModal");
+      const seafoodModalTitle = document.getElementById("seafoodModalTitle");
+      const seafoodModalText = document.getElementById("seafoodModalText");
+      const seafoodModalImage = document.getElementById("seafoodModalImage");
+      const closeSeafoodModal = () => { seafoodModal.hidden = true; document.body.style.overflow = ""; };
+      document.querySelectorAll("[data-seafood-article]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const article = seafoodArticleData[button.dataset.seafoodArticle];
+          seafoodModalTitle.textContent = article.title;
+          seafoodModalText.textContent = article.text;
+          seafoodModalImage.src = article.image;
+          seafoodModalImage.alt = article.title;
+          seafoodModal.hidden = false;
+          document.body.style.overflow = "hidden";
+        });
+      });
+      document.getElementById("seafoodModalClose").addEventListener("click", closeSeafoodModal);
+      seafoodModal.addEventListener("click", (event) => { if (event.target === seafoodModal) closeSeafoodModal(); });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !seafoodModal.hidden) closeSeafoodModal(); });
+
+      document.querySelectorAll("[data-seafood-menu]").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.getElementById("seafoodMenuSelect").value = button.dataset.seafoodMenu;
+          document.getElementById("seafood-contact").scrollIntoView({ behavior:"smooth" });
+        });
+      });
+
+      const seafoodContactForm = document.getElementById("seafoodContactForm");
+      seafoodContactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = new FormData(seafoodContactForm).get("name");
+        document.getElementById("seafoodFormStatus").textContent = "ขอบคุณ " + name + " ได้รับคำสั่ง / จองโต๊ะของคุณแล้ว";
+        seafoodContactForm.reset();
+      });
+    }
+    if (key === "business-automation") {
+      document.body.classList.add("public-demo-mode");
+      publicStoreDemo.hidden = false;
+      document.getElementById("storeYear").textContent = new Date().getFullYear();
+
+      const storeMenu = document.getElementById("storeMenu");
+      const storeMenuToggle = document.getElementById("storeMenuToggle");
+      storeMenuToggle.addEventListener("click", () => {
+        const open = storeMenu.classList.toggle("open");
+        storeMenuToggle.setAttribute("aria-expanded", String(open));
+        storeMenuToggle.textContent = open ? "×" : "☰";
+      });
+      storeMenu.addEventListener("click", (event) => {
+        if (event.target.tagName === "A") {
+          storeMenu.classList.remove("open");
+          storeMenuToggle.setAttribute("aria-expanded", "false");
+          storeMenuToggle.textContent = "☰";
+        }
+      });
+
+      const storeProducts = [
+        { name:"นาฬิกาข้อมือคลาสสิก", category:"อุปกรณ์", price:1290, image:"./assets/shop-watch.jpg", description:"ดีไซน์เรียบหรู ใช้งานได้ทุกวัน" },
+        { name:"รองเท้าแฟชั่น", category:"แฟชั่น", price:1890, image:"./assets/shop-shoes.jpg", description:"รองเท้าสบาย น้ำหนักเบา และเข้ากับทุกลุค" },
+        { name:"เสื้อผ้าแฟชั่นประจำวัน", category:"แฟชั่น", price:890, image:"./assets/shop-fashion.jpg", description:"ผ้านุ่มสวมใส่สบาย เหมาะกับการใช้งานทุกวัน" },
+        { name:"ของตกแต่งบ้านมินิมอล", category:"บ้านและของตกแต่ง", price:690, image:"./assets/shop-home.jpg", description:"เพิ่มบรรยากาศอบอุ่นให้มุมบ้านของคุณ" }
+      ];
+      const cart = [];
+      const storeProductGrid = document.getElementById("storeProductGrid");
+      const storeCartCount = document.getElementById("storeCartCount");
+      const storeCartList = document.getElementById("storeCartList");
+      const storeCartTotal = document.getElementById("storeCartTotal");
+      const storeCartPanel = document.getElementById("storeCartPanel");
+
+      const formatPrice = (price) => "฿" + price.toLocaleString("th-TH");
+      const renderProducts = (filter = "ทั้งหมด") => {
+        const products = filter === "ทั้งหมด" ? storeProducts : storeProducts.filter((product) => product.category === filter);
+        storeProductGrid.innerHTML = products.map((product) => `
+          <article class="store-product">
+            <img src="${product.image}" alt="${product.name}">
+            <div><h3>${product.name}</h3><p>${product.description}</p><div class="store-price"><strong>${formatPrice(product.price)}</strong><button class="store-add" type="button" data-product="${product.name}">เพิ่มลงตะกร้า</button></div></div>
+          </article>
+        `).join("");
+      };
+      const renderCart = () => {
+        storeCartCount.textContent = cart.length;
+        storeCartList.innerHTML = cart.length ? cart.map((item,index) => `
+          <div class="store-cart-item"><div><strong>${item.name}</strong><br><span>${formatPrice(item.price)}</span></div><button type="button" data-remove="${index}" aria-label="ลบสินค้า">ลบ</button></div>
+        `).join("") : `<p>ยังไม่มีสินค้าในตะกร้า</p>`;
+        storeCartTotal.textContent = formatPrice(cart.reduce((total,item) => total + item.price,0));
+      };
+      document.getElementById("storeFilters").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-filter]");
+        if (!button) return;
+        document.querySelectorAll("[data-filter]").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        renderProducts(button.dataset.filter);
+      });
+      storeProductGrid.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-product]");
+        if (!button) return;
+        const product = storeProducts.find((item) => item.name === button.dataset.product);
+        cart.push(product);
+        renderCart();
+      });
+      storeCartList.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-remove]");
+        if (!button) return;
+        cart.splice(Number(button.dataset.remove),1);
+        renderCart();
+      });
+      document.getElementById("storeCartButton").addEventListener("click", () => { storeCartPanel.hidden = false; document.body.style.overflow = "hidden"; });
+      document.getElementById("storeCartClose").addEventListener("click", () => { storeCartPanel.hidden = true; document.body.style.overflow = ""; });
+      storeCartPanel.addEventListener("click", (event) => { if (event.target === storeCartPanel) { storeCartPanel.hidden = true; document.body.style.overflow = ""; } });
+      document.getElementById("storeCheckoutButton").addEventListener("click", () => {
+        storeCartPanel.hidden = true;
+        document.body.style.overflow = "";
+        document.getElementById("store-contact").scrollIntoView({ behavior:"smooth" });
+      });
+      const storeCheckoutForm = document.getElementById("storeCheckoutForm");
+      storeCheckoutForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = new FormData(storeCheckoutForm).get("name");
+        document.getElementById("storeCheckoutStatus").textContent = "ขอบคุณ " + name + " ได้รับคำสั่งซื้อของคุณแล้ว";
+        storeCheckoutForm.reset();
+      });
+      renderProducts();
+      renderCart();
+    }
+    if (key === "it-maintenance") {
+      document.body.classList.add("public-demo-mode");
+      publicSupportDemo.hidden = false;
+      document.getElementById("supportYear").textContent = new Date().getFullYear();
+
+      const supportMenu = document.getElementById("supportMenu");
+      const supportMenuToggle = document.getElementById("supportMenuToggle");
+      supportMenuToggle.addEventListener("click", () => {
+        const open = supportMenu.classList.toggle("open");
+        supportMenuToggle.setAttribute("aria-expanded", String(open));
+        supportMenuToggle.textContent = open ? "×" : "☰";
+      });
+      supportMenu.addEventListener("click", (event) => {
+        if (event.target.tagName === "A") {
+          supportMenu.classList.remove("open");
+          supportMenuToggle.setAttribute("aria-expanded", "false");
+          supportMenuToggle.textContent = "☰";
+        }
+      });
+
+      const supportTicketForm = document.getElementById("supportTicketForm");
+      supportTicketForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const formData = new FormData(supportTicketForm);
+        const name = formData.get("name");
+        const type = formData.get("type");
+        document.getElementById("supportTicketStatus").textContent = "ขอบคุณ " + name + " เปิดตั๋วเรื่อง " + type + " เรียบร้อยแล้ว";
+        supportTicketForm.reset();
+      });
+    }
+    if (key === "digital-infrastructure") {
+      document.body.classList.add("public-demo-mode");
+      publicCarDemo.hidden = false;
+      document.getElementById("carYear").textContent = new Date().getFullYear();
+
+      const carMenu = document.getElementById("carMenu");
+      const carMenuToggle = document.getElementById("carMenuToggle");
+      carMenuToggle.addEventListener("click", () => {
+        const open = carMenu.classList.toggle("open");
+        carMenuToggle.setAttribute("aria-expanded", String(open));
+        carMenuToggle.textContent = open ? "×" : "☰";
+      });
+      carMenu.addEventListener("click", (event) => {
+        if (event.target.tagName === "A") {
+          carMenu.classList.remove("open");
+          carMenuToggle.setAttribute("aria-expanded", "false");
+          carMenuToggle.textContent = "☰";
+        }
+      });
+
+      const cars = [
+        { name:"Honda Civic 2021", type:"รถเก๋ง", brand:"Honda", price:829000, image:"./assets/car-sedan.jpg", detail:"อัตโนมัติ · 42,000 กม. · สีเทา" },
+        { name:"Toyota Camry 2020", type:"รถเก๋ง", brand:"Toyota", price:949000, image:"./assets/car-hero.jpg", detail:"อัตโนมัติ · 58,000 กม. · สีดำ" },
+        { name:"Ford Expedition 2022", type:"รถ SUV", brand:"Ford", price:899000, image:"./assets/car-suv-new.jpg", detail:"อัตโนมัติ · 35,000 กม. · สีขาว" },
+        { name:"Honda CR-V 2021", type:"รถ SUV", brand:"Honda", price:1099000, image:"./assets/car-suv-new.jpg", detail:"อัตโนมัติ · 46,000 กม. · สีขาว" }
+      ];
+      const carGrid = document.getElementById("carGrid");
+      const carContactSelect = document.getElementById("carContactSelect");
+      const formatPrice = (price) => "฿" + price.toLocaleString("th-TH");
+      const renderCars = (filter = "ทั้งหมด") => {
+        const filtered = filter === "ทั้งหมด" ? cars : cars.filter((car) => car.type === filter);
+        carGrid.innerHTML = filtered.map((car) => `
+          <article class="car-card">
+            <img src="${car.image}" alt="${car.name}">
+            <div><h3>${car.name}</h3><p>${car.detail}</p><div class="car-card-footer"><strong>${formatPrice(car.price)}</strong><button type="button" data-contact-car="${car.name}">ขอดูรถ</button></div></div>
+          </article>
+        `).join("");
+      };
+      document.getElementById("carFilters").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-car-filter]");
+        if (!button) return;
+        document.querySelectorAll("[data-car-filter]").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        renderCars(button.dataset.carFilter);
+      });
+      carGrid.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-contact-car]");
+        if (!button) return;
+        carContactSelect.value = button.dataset.contactCar;
+        document.getElementById("car-contact").scrollIntoView({ behavior:"smooth" });
+      });
+      document.getElementById("carSearchButton").addEventListener("click", () => {
+        const type = document.getElementById("carTypeSearch").value;
+        const brand = document.getElementById("carBrandSearch").value;
+        const price = document.getElementById("carPriceSearch").value;
+        const filtered = cars.filter((car) =>
+          (type === "ทั้งหมด" || car.type === type) &&
+          (brand === "ทั้งหมด" || car.brand === brand) &&
+          (price === "ทั้งหมด" || (price === "ต่ำกว่า 600000" && car.price < 600000) || (price === "600000-900000" && car.price >= 600000 && car.price <= 900000) || (price === "มากกว่า 900000" && car.price > 900000))
+        );
+        carGrid.innerHTML = filtered.length ? filtered.map((car) => `
+          <article class="car-card"><img src="${car.image}" alt="${car.name}"><div><h3>${car.name}</h3><p>${car.detail}</p><div class="car-card-footer"><strong>${formatPrice(car.price)}</strong><button type="button" data-contact-car="${car.name}">ขอดูรถ</button></div></div></article>
+        `).join("") : `<p>ไม่พบรถที่ตรงกับเงื่อนไขที่ค้นหา</p>`;
+        document.getElementById("car-list").scrollIntoView({ behavior:"smooth" });
+      });
+      const carSellForm = document.getElementById("carSellForm");
+      carSellForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = new FormData(carSellForm).get("name");
+        document.getElementById("carSellStatus").textContent = "ขอบคุณ " + name + " ได้รับข้อมูลรถของคุณแล้ว ทีมงานจะติดต่อประเมินราคา";
+        carSellForm.reset();
+      });
+      const carContactForm = document.getElementById("carContactForm");
+      carContactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = new FormData(carContactForm).get("name");
+        document.getElementById("carContactStatus").textContent = "ขอบคุณ " + name + " ได้รับคำขอนัดดูรถแล้ว";
+        carContactForm.reset();
+      });
+      renderCars();
+    }
+    if (key === "online-commerce") {
+      document.body.classList.add("public-demo-mode");
+      publicPetDemo.hidden = false;
+      document.getElementById("petYear").textContent = new Date().getFullYear();
+
+      const petMenu = document.getElementById("petMenu");
+      const petMenuToggle = document.getElementById("petMenuToggle");
+      petMenuToggle.addEventListener("click", () => {
+        const open = petMenu.classList.toggle("open");
+        petMenuToggle.setAttribute("aria-expanded", String(open));
+        petMenuToggle.textContent = open ? "×" : "☰";
+      });
+      petMenu.addEventListener("click", (event) => {
+        if (event.target.tagName === "A") {
+          petMenu.classList.remove("open");
+          petMenuToggle.setAttribute("aria-expanded", "false");
+          petMenuToggle.textContent = "☰";
+        }
+      });
+
+      const petProducts = [
+        { name:"อาหารสุนัขโตเต็มวัย", category:"สุนัข", price:590, image:"./assets/pet-hero.jpg", description:"อาหารครบสารอาหารสำหรับสุนัขโตเต็มวัย" },
+        { name:"อาหารแมววัยผู้ใหญ่", category:"แมว", price:420, image:"./assets/pet-cat.jpg", description:"สูตรอร่อยและสมดุลสำหรับแมววัยผู้ใหญ่" },
+        { name:"อาหารลูกสุนัข", category:"สุนัข", price:480, image:"./assets/pet-dog.jpg", description:"สนับสนุนการเจริญเติบโตและระบบภูมิคุ้มกัน" },
+        { name:"ของเล่นและของใช้", category:"ของใช้", price:290, image:"./assets/pet-dog.jpg", description:"ของใช้ที่ปลอดภัย เหมาะกับการเล่นและดูแล" }
+      ];
+      const petCart = [];
+      const petGrid = document.getElementById("petGrid");
+      const petCartCount = document.getElementById("petCartCount");
+      const petCartList = document.getElementById("petCartList");
+      const petCartTotal = document.getElementById("petCartTotal");
+      const petCartPanel = document.getElementById("petCartPanel");
+      const formatPetPrice = (price) => "฿" + price.toLocaleString("th-TH");
+
+      const renderPetProducts = (filter = "ทั้งหมด") => {
+        const products = filter === "ทั้งหมด" ? petProducts : petProducts.filter((product) => product.category === filter);
+        petGrid.innerHTML = products.map((product) => `
+          <article class="pet-card"><img src="${product.image}" alt="${product.name}"><div><h3>${product.name}</h3><p>${product.description}</p><div class="pet-card-footer"><strong>${formatPetPrice(product.price)}</strong><button type="button" data-pet-product="${product.name}">เพิ่มลงตะกร้า</button></div></div></article>
+        `).join("");
+      };
+      const renderPetCart = () => {
+        petCartCount.textContent = petCart.length;
+        petCartList.innerHTML = petCart.length ? petCart.map((item,index) => `
+          <div class="store-cart-item"><div><strong>${item.name}</strong><br><span>${formatPetPrice(item.price)}</span></div><button type="button" data-pet-remove="${index}" aria-label="ลบสินค้า">ลบ</button></div>
+        `).join("") : `<p>ยังไม่มีสินค้าในตะกร้า</p>`;
+        petCartTotal.textContent = formatPetPrice(petCart.reduce((total,item) => total + item.price,0));
+      };
+      document.getElementById("petFilters").addEventListener("click", (event) => {
+        const button = event.target.closest("[data-pet-filter]");
+        if (!button) return;
+        document.querySelectorAll("[data-pet-filter]").forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        renderPetProducts(button.dataset.petFilter);
+      });
+      petGrid.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-pet-product]");
+        if (!button) return;
+        const product = petProducts.find((item) => item.name === button.dataset.petProduct);
+        petCart.push(product);
+        renderPetCart();
+      });
+      petCartList.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-pet-remove]");
+        if (!button) return;
+        petCart.splice(Number(button.dataset.petRemove),1);
+        renderPetCart();
+      });
+      document.getElementById("petCartButton").addEventListener("click", () => { petCartPanel.hidden = false; document.body.style.overflow = "hidden"; });
+      document.getElementById("petCartClose").addEventListener("click", () => { petCartPanel.hidden = true; document.body.style.overflow = ""; });
+      petCartPanel.addEventListener("click", (event) => { if (event.target === petCartPanel) { petCartPanel.hidden = true; document.body.style.overflow = ""; } });
+      document.getElementById("petCheckoutButton").addEventListener("click", () => {
+        petCartPanel.hidden = true;
+        document.body.style.overflow = "";
+        document.getElementById("pet-contact").scrollIntoView({ behavior:"smooth" });
+      });
+      const petCheckoutForm = document.getElementById("petCheckoutForm");
+      petCheckoutForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const name = new FormData(petCheckoutForm).get("name");
+        document.getElementById("petCheckoutStatus").textContent = "ขอบคุณ " + name + " ได้รับคำสั่งซื้อสินค้าสัตว์เลี้ยงแล้ว";
+        petCheckoutForm.reset();
+      });
+      renderPetProducts();
+      renderPetCart();
+    }
+    document.documentElement.style.setProperty("--accent", data.accent);
+    document.documentElement.style.setProperty("--accent2", data.accent2);
+    document.title = key === "business-website" || key === "application-experience" || key === "business-automation" || key === "it-maintenance" || key === "digital-infrastructure" || key === "online-commerce"
+      ? data.title + " — Website Demo"
+      : data.title + " — ตัวอย่างใช้งาน | Pun Digital Solution";
+    document.getElementById("demoEyebrow").textContent = data.eyebrow;
+    document.getElementById("demoTitle").textContent = data.title;
+    document.getElementById("demoIntro").textContent = data.intro;
+    document.getElementById("workspaceLogo").textContent = data.logo;
+    document.getElementById("workspaceName").textContent = data.title + " Demo Workspace";
+    document.getElementById("demoHeroImage").src = data.image;
+    document.getElementById("demoHeroImage").alt = data.title;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const menuList = document.getElementById("menuList");
+    const panelTitle = document.getElementById("panelTitle");
+    const panelDescription = document.getElementById("panelDescription");
+    const statsGrid = document.getElementById("statsGrid");
+    const chart = document.getElementById("chart");
+    const quickTools = document.getElementById("quickTools");
+    const dataRows = document.getElementById("dataRows");
+    const searchInput = document.getElementById("searchInput");
+    const toast = document.getElementById("toast");
+    let activeMenu = data.menus[0];
+
+    const showToast = (message) => {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+    };
+
+    const renderMenu = () => {
+      menuList.innerHTML = data.menus.map((name,index) => `<button class="menu-btn${name === activeMenu ? " active" : ""}" type="button" data-menu="${name}"><span class="menu-icon">${["◫","▤","✎","◉","⚙"][index] || "•"}</span>${name}</button>`).join("");
+    };
+
+    const renderStats = () => {
+      statsGrid.innerHTML = data.stats.map(([label,value,note]) => `<article class="stat"><small>${label}</small><strong>${value}</strong><em>${note}</em></article>`).join("");
+    };
+
+    const renderChart = () => {
+      const values = [42,58,49,74,63,86,72,92,68,84,76,96];
+      chart.innerHTML = values.map(v => `<span class="bar" style="height:${v}%"></span>`).join("");
+    };
+
+    const renderTools = () => {
+      quickTools.innerHTML = data.tools.map((tool,index) => `<button class="quick-btn" type="button" data-tool="${tool}">${["＋","↗","✓","◉"][index] || "•"}　${tool}</button>`).join("");
+    };
+
+    const renderRows = (query = "") => {
+      const rows = data.records.filter(row => row.join(" ").toLowerCase().includes(query.toLowerCase()));
+      dataRows.innerHTML = rows.length ? rows.map((row,index) => `<tr><td>${row[0]}</td><td>${row[1]}</td><td><span class="row-status">${row[2]}</span></td><td>${row[3]}</td><td><button class="row-action" type="button" data-row="${row[0]}">เปิด</button></td></tr>`).join("") : `<tr><td colspan="5">ไม่พบข้อมูลที่ค้นหา</td></tr>`;
+    };
+
+    const renderPanel = () => {
+      panelTitle.textContent = activeMenu;
+      panelDescription.textContent = "ตัวอย่างหน้าจอ " + activeMenu + " สำหรับ " + data.title;
+      renderMenu();
+      renderStats();
+      renderChart();
+      renderTools();
+      renderRows(searchInput.value);
+    };
+
+    menuList.addEventListener("click",(event) => {
+      const button = event.target.closest("[data-menu]");
+      if (!button) return;
+      activeMenu = button.dataset.menu;
+      renderPanel();
+      showToast("เปิดเมนู " + activeMenu);
+    });
+    quickTools.addEventListener("click",(event) => {
+      const button = event.target.closest("[data-tool]");
+      if (button) showToast("ดำเนินการ: " + button.dataset.tool);
+    });
+    dataRows.addEventListener("click",(event) => {
+      const button = event.target.closest("[data-row]");
+      if (button) showToast("เปิดรายการ " + button.dataset.row);
+    });
+    searchInput.addEventListener("input",() => renderRows(searchInput.value));
+    document.getElementById("exportBtn").addEventListener("click",() => showToast("ส่งออกข้อมูลตัวอย่างเรียบร้อย"));
+    document.getElementById("addBtn").addEventListener("click",() => {
+      data.records.unshift(["รายการใหม่","" + activeMenu,"ร่าง","เมื่อสักครู่"]);
+      renderRows(searchInput.value);
+      showToast("เพิ่มรายการใหม่แล้ว");
+    });
+    document.getElementById("detailGrid").innerHTML = data.details.map(([no,title,text]) => `<article class="detail-card"><span>${no}</span><h3>${title}</h3><p>${text}</p></article>`).join("");
+    renderPanel();
+  </script>
+</body>
+</html>
