@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#061b35">
   <meta name="description" content="ส่งข้อความปรึกษา Pun Digital Solution">
   <title>เขียนข้อความปรึกษา — Pun Digital Solution</title>
+  <link rel="stylesheet" href="./language.css">
+  <script src="./language.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -160,7 +162,13 @@
       <a class="brand" href="./index.html#home" aria-label="Pun Digital Solution หน้าแรก">
         <img src="./assets/pun-logo.png" alt="Pun Digital Solution" width="1100" height="275">
       </a>
-      <a class="back-link" href="./index.html#home">กลับหน้าแรก</a>
+      <div class="contact-header-actions">
+        <a class="back-link" href="./index.html#home">กลับหน้าแรก</a>
+        <div class="language-switch" role="group" aria-label="เลือกภาษา">
+          <button type="button" data-language="th" lang="th" aria-pressed="true">TH</button>
+          <button type="button" data-language="en" lang="en" aria-pressed="false">ENG</button>
+        </div>
+      </div>
     </div>
   </header>
   <main>
@@ -209,11 +217,12 @@
       const email = String(formData.get("email")).trim();
       const subject = String(formData.get("subject")).trim();
       const message = String(formData.get("message")).trim();
+      const isEnglish = document.documentElement.lang === "en";
       const body = [
-        `ชื่อ: ${name}`,
-        `อีเมลสำหรับติดต่อกลับ: ${email}`,
+        `${isEnglish ? "Name" : "ชื่อ"}: ${name}`,
+        `${isEnglish ? "Reply email" : "อีเมลสำหรับติดต่อกลับ"}: ${email}`,
         "",
-        "ข้อความ:",
+        isEnglish ? "Message:" : "ข้อความ:",
         message
       ].join("\n");
       const gmailUrl = new URL("https://mail.google.com/mail/");
@@ -223,11 +232,13 @@
       gmailUrl.searchParams.set("su", subject);
       gmailUrl.searchParams.set("body", body);
 
-      mailStatus.textContent = "กำลังเปิดหน้าเขียนอีเมลใน Gmail...";
+      mailStatus.textContent = isEnglish ? "Opening a new message in Gmail..." : "กำลังเปิดหน้าเขียนอีเมลใน Gmail...";
       const gmailWindow = window.open(gmailUrl.toString(), "_blank");
       if (gmailWindow) {
         gmailWindow.opener = null;
-        mailStatus.textContent = "เปิด Gmail แล้ว กรุณากดส่งใน Gmail เพื่อส่งข้อความ";
+        mailStatus.textContent = isEnglish
+          ? "Gmail is open. Press Send in Gmail to deliver your message."
+          : "เปิด Gmail แล้ว กรุณากดส่งใน Gmail เพื่อส่งข้อความ";
       } else {
         window.location.href = gmailUrl.toString();
       }

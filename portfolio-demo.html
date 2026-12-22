@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ตัวอย่างผลงาน | Pun Digital Solution</title>
   <link rel="stylesheet" href="./contact-modal.css">
+  <link rel="stylesheet" href="./language.css">
   <script src="./contact-modal.js" defer></script>
+  <script src="./language.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -332,7 +334,7 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="./"><span class="brand-mark">P</span><span>Pun Digital Solution</span></a>
-      <div class="top-actions"><a class="top-link" href="./#portfolio">กลับไปดูผลงาน</a><a class="top-link" href="./contact.html">ปรึกษาฟรี</a></div>
+      <div class="top-actions"><a class="top-link" href="./#portfolio">กลับไปดูผลงาน</a><a class="top-link" href="./contact.html">ปรึกษาฟรี</a><div class="language-switch" role="group" aria-label="เลือกภาษา"><button type="button" data-language="th" lang="th" aria-pressed="true">TH</button><button type="button" data-language="en" lang="en" aria-pressed="false">ENG</button></div></div>
     </div>
   </header>
   <main>
@@ -1238,7 +1240,12 @@
     };
 
     const renderRows = (query = "") => {
-      const rows = data.records.filter(row => row.join(" ").toLowerCase().includes(query.toLowerCase()));
+      const normalizedQuery = query.toLowerCase();
+      const rows = data.records.filter((row) => {
+        const sourceText = row.join(" ").toLowerCase();
+        const translatedText = row.map((value) => window.siteTranslateText ? window.siteTranslateText(value) : value).join(" ").toLowerCase();
+        return sourceText.includes(normalizedQuery) || translatedText.includes(normalizedQuery);
+      });
       dataRows.innerHTML = rows.length ? rows.map((row,index) => `<tr><td>${row[0]}</td><td>${row[1]}</td><td><span class="row-status">${row[2]}</span></td><td>${row[3]}</td><td><button class="row-action" type="button" data-row="${row[0]}">เปิด</button></td></tr>`).join("") : `<tr><td colspan="5">ไม่พบข้อมูลที่ค้นหา</td></tr>`;
     };
 
