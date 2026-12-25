@@ -1,18 +1,6 @@
 <!doctype html>
 <html lang="th">
 <head>
-    <script>
-      if (!window.location.hash) {
-        window.addEventListener("load", () => {
-          const featuredCard = document.querySelector("#portfolio .portfolio-card:nth-child(4)");
-          if (!featuredCard) return;
-          const headerHeight = document.querySelector(".topbar").getBoundingClientRect().height;
-          const top = featuredCard.getBoundingClientRect().top + window.scrollY - headerHeight - 8;
-          window.scrollTo({ top, behavior: "instant" });
-        }, { once: true });
-      }
-    </script>
-
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#061b35">
